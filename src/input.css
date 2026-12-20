@@ -27,6 +27,7 @@
   --animate-dune-a: dune-a 7s ease-in-out infinite;
   --animate-dune-b: dune-b 9s ease-in-out infinite;
   --animate-muncul-turun: munculTurun 0.4s ease-out forwards;
+  --animate-text-jalan: text-jalan 50s linear infinite;
 
   @keyframes dune-a {
     0%,
@@ -65,6 +66,14 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+  @keyframes text-jalan {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
     }
   }
 }

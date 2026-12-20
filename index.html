@@ -163,8 +163,7 @@
           class="relative z-10 shrink-0 flex flex-col items-center text-center text-nila px-6 max-md:px-5 pt-[clamp(20px,4.5vh,52px)]"
         >
           <h1
-            class="font-unbounded font-black leading-[0.96] tracking-[-0.03em]"
-            style="font-size: clamp(2.25rem, min(7vw, 10.5vh), 6.25rem)"
+            class="font-unbounded font-black leading-[0.96] tracking-[-0.03em] text-[clamp(2.25rem,min(7vw,10.5vh),6.25rem)]"
             data-i18n="hero_title"
           >
             TALK<br class="hidden max-md:block" />
@@ -172,21 +171,16 @@
             THE LOCALS DO
           </h1>
           <p
-            class="font-medium"
-            style="
-              margin-top: clamp(10px, 2.2vh, 28px);
-              font-size: clamp(0.95rem, min(1.6vw, 2.4vh), 1.375rem);
-            "
+            class="font-medium mt-[clamp(10px,2.2vh,28px)] text-[clamp(0.95rem,min(1.6vw,2.4vh),1.375rem)]"
             data-i18n="hero_subtitle"
           >
             Real phrases. Real places. Real manners.
           </p>
           <div
-            class="flex flex-wrap max-md:flex-col max-md:w-full justify-center gap-3 max-md:text-sm"
-            style="margin-top: clamp(14px, 2.6vh, 30px)"
+            class="flex flex-wrap max-md:flex-col max-md:w-full justify-center gap-3 max-md:text-sm mt-[clamp(14px,2.6vh,30px)]"
           >
             <a
-              href=""
+              href="#situations-section"
               class="flex items-center justify-center gap-2.5 rounded-full bg-nila px-6 py-3 font-bold text-white max-md:w-full max-md:py-2.5"
             >
               <span data-i18n="hero_explorer_button">Start exploring</span>
@@ -204,14 +198,12 @@
           </div>
         </div>
         <div
-          class="relative flex-1 w-full pointer-events-none select-none"
-          style="min-height: 0"
+          class="relative flex-1 w-full pointer-events-none select-none min-h-0"
         >
           <svg
             viewBox="0 0 1360 930"
             role="img"
-            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-auto max-w-none"
-            style="overflow: visible; height: min(202%, 155vw)"
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-auto max-w-none overflow-visible h-[min(202%,155vw)]"
           >
             <defs>
               <clipPath id="mouth">
@@ -506,6 +498,52 @@
         id="main-content"
         class="relative -mt-10 z-10 bg-krem rounded-t-5xl w-full px-0"
       >
+        <div
+          class="absolute z-10 w-[120vw] left-[-10vw] top-[-3vh] -rotate-3 overflow-hidden bg-terakota h-20 flex items-center"
+        >
+          <div class="flex w-max animate-text-jalan">
+            <div class="flex shrink-0 items-center">
+              <span
+                class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6"
+              >
+                LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱
+                SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱ SIX PLACES,
+                REAL WORDS ✱ NO SIGN-UP ✱
+              </span>
+            </div>
+            <div class="flex shrink-0 items-center">
+              <span
+                class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6"
+              >
+                LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱
+                SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱ SIX PLACES,
+                REAL WORDS ✱ NO SIGN-UP ✱
+              </span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="absolute z-9 w-[120vw] left-[-10vw] top-[-3vh] rotate-3 overflow-hidden bg-matahari h-20 flex items-center"
+        >
+          <div class="flex w-max animate-text-jalan">
+            <div class="flex shrink-0 items-center">
+              <span
+                class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6"
+              >
+                HOW MUCH IS THIS? ✱ EXCUSE ME, QUICK QUESTION? ✱ THANK YOU,
+                MA'AM! ✱ CAN IT BE CHEAPER? ✱ THANK YOU! ✱ SEE YOU AROUND ✱
+              </span>
+            </div>
+            <div class="flex shrink-0 items-center">
+              <span
+                class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6"
+              >
+                HOW MUCH IS THIS? ✱ EXCUSE ME, QUICK QUESTION? ✱ THANK YOU,
+                MA'AM! ✱ CAN IT BE CHEAPER? ✱ THANK YOU! ✱ SEE YOU AROUND ✱
+              </span>
+            </div>
+          </div>
+        </div>
         <section
           id="situations-section"
           class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5"
@@ -799,7 +837,7 @@
               </a>
             </div>
             <a
-              href="/situations.html  "
+              href="/situations.html"
               class="px-5 py-3 items-center gap-2 rounded-full border-[1.5px] border-nila/50 text-nila font-semibold w-full justify-center hidden max-md:flex hover:bg-nila hover:text-white transition-colors"
             >
               <span data-i18n="sit_see_all">See all 6 situations</span>
@@ -846,15 +884,10 @@
               <button
                 type="button"
                 data-step-btn="1"
-                style="
-                  background-color: var(--color-nila, #243b7a);
-                  color: #ffffff;
-                "
-                class="how-step-btn flex gap-4 items-center text-left px-6 py-5 rounded-3xl max-md:flex-col max-md:items-start max-md:gap-1 max-md:py-3 max-md:px-4 max-md:justify-center max-sm:px-3 max-sm:rounded-2xl w-full cursor-pointer transition-all duration-300"
+                class="bg-nila text-white how-step-btn flex gap-4 items-center text-left px-6 py-5 rounded-3xl max-md:flex-col max-md:items-start max-md:gap-1 max-md:py-3 max-md:px-4 max-md:justify-center max-sm:px-3 max-sm:rounded-2xl w-full cursor-pointer transition-all duration-300"
               >
                 <p
-                  class="step-num font-unbounded font-black text-2xl max-sm:text-xl"
-                  style="color: #ffffff"
+                  class="step-num font-unbounded font-black text-2xl max-sm:text-xl text-white"
                 >
                   1
                 </p>
@@ -863,11 +896,10 @@
                     class="font-bold text-xl max-md:text-base max-sm:text-sm leading-snug"
                     data-i18n="how_step1_title"
                   >
-                    Pick your place
+                    Pick <span class="max-md:hidden">your place</span>
                   </h3>
                   <p
-                    class="step-desc text-sm max-md:hidden mt-0.5"
-                    style="color: rgba(255, 255, 255, 0.85)"
+                    class="step-desc text-sm max-md:hidden mt-0.5 text-white"
                     data-i18n="how_step1_desc"
                   >
                     Warung, school, angkot — choose the situation you are in.
@@ -878,15 +910,10 @@
               <button
                 type="button"
                 data-step-btn="2"
-                style="
-                  background-color: #ffffff;
-                  color: var(--color-nila, #243b7a);
-                "
-                class="how-step-btn flex gap-4 items-center text-left px-6 py-5 rounded-3xl max-md:flex-col max-md:items-start max-md:gap-1 max-md:py-3 max-md:px-4 max-md:justify-center max-sm:px-3 max-sm:rounded-2xl w-full cursor-pointer transition-all duration-300"
+                class="how-step-btn bg-white color-nila flex gap-4 items-center text-left px-6 py-5 rounded-3xl max-md:flex-col max-md:items-start max-md:gap-1 max-md:py-3 max-md:px-4 max-md:justify-center max-sm:px-3 max-sm:rounded-2xl w-full cursor-pointer transition-all duration-300"
               >
                 <p
-                  class="step-num font-unbounded font-black text-2xl max-sm:text-xl text-terakota"
-                  style="color: var(--color-terakota, #b54927)"
+                  class="step-num text-terakota font-unbounded font-black text-2xl max-sm:text-xl"
                 >
                   2
                 </p>
@@ -898,8 +925,7 @@
                     Listen &amp; repeat
                   </h3>
                   <p
-                    class="step-desc text-sm max-md:hidden mt-0.5"
-                    style="color: rgba(36, 59, 122, 0.75)"
+                    class="step-desc text-sm max-md:hidden mt-0.5 text-nila/80"
                     data-i18n="how_step2_desc"
                   >
                     Play it, slow it down if you need, then say it out loud.
@@ -910,15 +936,10 @@
               <button
                 type="button"
                 data-step-btn="3"
-                style="
-                  background-color: #ffffff;
-                  color: var(--color-nila, #243b7a);
-                "
-                class="how-step-btn flex gap-4 items-center text-left px-6 py-5 rounded-3xl max-md:flex-col max-md:items-start max-md:gap-1 max-md:py-3 max-md:px-4 max-md:justify-center max-sm:px-3 max-sm:rounded-2xl w-full cursor-pointer transition-all duration-300"
+                class="how-step-btn flex gap-4 items-center text-left px-6 py-5 rounded-3xl max-md:flex-col max-md:items-start max-md:gap-1 max-md:py-3 max-md:px-4 max-md:justify-center max-sm:px-3 max-sm:rounded-2xl w-full cursor-pointer transition-all duration-300 bg-white text-nila"
               >
                 <p
                   class="step-num font-unbounded font-black text-2xl max-sm:text-xl text-hijau"
-                  style="color: var(--color-hijau, #1f6f54)"
                 >
                   3
                 </p>
@@ -927,11 +948,10 @@
                     class="font-bold text-xl max-md:text-base max-sm:text-sm leading-snug"
                     data-i18n="how_step3_title"
                   >
-                    Quiz with Gali
+                    Ask Gali
                   </h3>
                   <p
-                    class="step-desc text-sm max-md:hidden mt-0.5"
-                    style="color: rgba(36, 59, 122, 0.75)"
+                    class="step-desc text-sm max-md:hidden mt-0.5 text-nila/80"
                     data-i18n="how_step3_desc"
                   >
                     Short rounds to make it stick, plus the manners behind it.
@@ -1030,12 +1050,10 @@
 
             <div
               data-step-panel="2"
-              style="display: none"
               class="how-step-panel p-10 hidden flex-col justify-center gap-5 bg-white w-full rounded-4xl max-lg:p-8 max-md:p-6 max-sm:p-5 max-sm:gap-4"
             >
               <p
                 class="text-xs font-bold tracking-wider text-terakota uppercase"
-                style="color: var(--color-terakota, #b54927)"
               >
                 STEP 2 · LISTEN &amp; REPEAT
               </p>
@@ -1049,17 +1067,12 @@
               </p>
 
               <div
-                style="border: 1px solid var(--color-terakota, #b54927)"
-                class="w-full rounded-full p-1.5 flex items-center gap-4 max-sm:gap-3 bg-white my-1"
+                class="w-full rounded-full p-1.5 flex items-center gap-4 max-sm:gap-3 bg-white my-1 border border-terakota"
               >
                 <button
                   id="how-audio-play"
                   type="button"
-                  style="
-                    background-color: var(--color-terakota, #b54927);
-                    color: #ffffff;
-                  "
-                  class="shrink-0 w-11 h-11 max-sm:w-10 max-sm:h-10 rounded-full flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer border-0"
+                  class="shrink-0 w-11 h-11 max-sm:w-10 max-sm:h-10 rounded-full flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer border-0 bg-terakota text-white"
                   aria-label="Play"
                 >
                   <i id="how-audio-icon" class="ph-fill ph-play text-lg"></i>
@@ -1071,72 +1084,55 @@
                   aria-hidden="true"
                 >
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 14px"
+                    class="wave-bar w-1 h-3.5 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 24px"
+                    class="wave-bar w-1 h-6 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 18px"
+                    class="wave-bar w-1 h-4.5 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 30px"
+                    class="wave-bar w-1 h-7.5 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 20px"
+                    class="wave-bar w-1 h-5 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 28px"
+                    class="wave-bar w-1 h-7 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 14px"
+                    class="wave-bar w-1 h-3.5 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 24px"
+                    class="wave-bar w-1 h-6 rounded-full bg-terakota shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 16px; opacity: 0.3"
+                    class="wave-bar w-1 h-4 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 26px; opacity: 0.3"
+                    class="wave-bar w-1 h-6.5 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 18px; opacity: 0.3"
+                    class="wave-bar w-1 h-4.5 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 28px; opacity: 0.3"
+                    class="wave-bar w-1 h-7 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 14px; opacity: 0.3"
+                    class="wave-bar w-1 h-3.5 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 22px; opacity: 0.3"
+                    class="wave-bar w-1 h-5.5 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 16px; opacity: 0.3"
+                    class="wave-bar w-1 h-4 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 24px; opacity: 0.3"
+                    class="wave-bar w-1 h-6 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                   <span
-                    class="wave-bar rounded-full bg-terakota shrink-0"
-                    style="width: 4px; height: 12px; opacity: 0.3"
+                    class="wave-bar w-1 h-3 rounded-full bg-terakota opacity-30 shrink-0"
                   ></span>
                 </div>
               </div>
@@ -1145,24 +1141,14 @@
                 <button
                   type="button"
                   data-speed="1"
-                  style="
-                    background-color: var(--color-terakota, #b54927);
-                    color: #ffffff;
-                    border: none;
-                  "
-                  class="how-speed-btn rounded-full w-11 h-11 font-bold text-sm flex items-center justify-center cursor-pointer transition-colors"
+                  class="how-speed-btn border-none text-white bg-terakota rounded-full w-11 h-11 font-bold text-sm flex items-center justify-center cursor-pointer transition-colors"
                 >
                   1x
                 </button>
                 <button
                   type="button"
                   data-speed="0.5"
-                  style="
-                    background-color: transparent;
-                    color: var(--color-nila, #243b7a);
-                    border: 1px solid rgba(36, 59, 122, 0.5);
-                  "
-                  class="how-speed-btn rounded-full font-semibold text-sm h-11 px-4 flex items-center justify-center cursor-pointer transition-colors"
+                  class="how-speed-btn bg-transparent text-nila border border-nila/60 rounded-full font-semibold text-sm h-11 px-4 flex items-center justify-center cursor-pointer transition-colors"
                 >
                   0.5x slow
                 </button>
@@ -1171,13 +1157,9 @@
 
             <div
               data-step-panel="3"
-              style="display: none"
               class="how-step-panel p-10 hidden flex-col justify-center gap-5 bg-white w-full rounded-4xl max-lg:p-8 max-md:p-6 max-sm:p-5 max-sm:gap-4"
             >
-              <p
-                class="text-xs font-bold tracking-wider text-hijau uppercase"
-                style="color: var(--color-hijau, #1f6f54)"
-              >
+              <p class="text-xs font-bold tracking-wider text-hijau uppercase">
                 STEP 3 · QUIZ WITH GALI
               </p>
               <h3
@@ -1191,16 +1173,11 @@
                   type="button"
                   data-quiz-option
                   data-correct="true"
-                  style="
-                    border: 1px solid rgba(36, 59, 122, 0.5);
-                    color: var(--color-nila, #243b7a);
-                  "
-                  class="how-quiz-opt w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
+                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
                 >
                   <span>Berapa harganya?</span>
                   <i
-                    style="display: none"
-                    class="quiz-check ph-fill ph-check-circle text-2xl shrink-0"
+                    class="quiz-check ph-fill ph-check-circle text-2xl shrink-0 hidden"
                   ></i>
                 </button>
 
@@ -1208,16 +1185,11 @@
                   type="button"
                   data-quiz-option
                   data-correct="false"
-                  style="
-                    border: 1px solid rgba(36, 59, 122, 0.5);
-                    color: var(--color-nila, #243b7a);
-                  "
-                  class="how-quiz-opt w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
+                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
                 >
                   <span>Di mana toiletnya?</span>
                   <i
-                    style="display: none"
-                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0"
+                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0 hidden"
                   ></i>
                 </button>
 
@@ -1225,24 +1197,18 @@
                   type="button"
                   data-quiz-option
                   data-correct="false"
-                  style="
-                    border: 1px solid rgba(36, 59, 122, 0.5);
-                    color: var(--color-nila, #243b7a);
-                  "
-                  class="how-quiz-opt w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
+                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
                 >
                   <span>Boleh kurang, Bu?</span>
                   <i
-                    style="display: none"
-                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0"
+                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0 hidden"
                   ></i>
                 </button>
               </div>
 
               <div
                 id="quiz-feedback-correct"
-                style="display: none"
-                class="items-center gap-2 pt-1 flex-wrap"
+                class="items-center gap-2 pt-1 flex-wrap hidden"
               >
                 <span
                   class="px-4 py-2 rounded-full bg-matahari text-nila font-bold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
@@ -1263,8 +1229,7 @@
 
               <div
                 id="quiz-feedback-wrong"
-                style="display: none"
-                class="items-center gap-2 pt-1 flex-wrap"
+                class="items-center gap-2 pt-1 flex-wrap hidden"
               >
                 <span
                   class="px-4 py-2 rounded-full bg-matahari text-nila font-bold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
@@ -1399,7 +1364,7 @@
             <div class="flex flex-col gap-5 w-full max-w-4xl">
               <h3
                 id="potd-phrase"
-                class="font-unbounded font-black text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl leading-tight text-krem break-words"
+                class="font-unbounded font-black text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl leading-tight text-krem wrap-break-word"
               >
                 Terima kasih banyak!
               </h3>
@@ -1425,16 +1390,11 @@
 
         <section
           id="ai-buddy-section"
-          style="background-color: var(--color-pasir, #efd3af)"
-          class="mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:p-9 max-lg:flex-col max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-md:p-7 max-sm:mx-5 max-sm:p-5 p-12 rounded-4xl flex items-center justify-between gap-12"
+          class="bg-pasir mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:p-9 max-lg:flex-col max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-md:p-7 max-sm:mx-5 max-sm:p-5 p-12 rounded-4xl flex items-center justify-between gap-12"
         >
           <div class="flex flex-col gap-5 w-1/2 max-lg:w-full">
             <p
-              style="
-                background-color: rgba(36, 59, 122, 0.12);
-                color: var(--color-nila, #243b7a);
-              "
-              class="px-3.5 py-1.5 rounded-full w-fit font-bold tracking-wider uppercase text-xs"
+              class="px-3.5 py-1.5 rounded-full w-fit font-bold tracking-wider uppercase text-xs bg-nila/20 text-nila"
               data-i18n="ai_label"
             >
               AI BUDDY
@@ -1445,8 +1405,7 @@
             >
               <span data-i18n="ai_title_1">Stuck? Just ask </span><br />
               <span
-                style="color: var(--color-biru-aksen, #5b7ec2)"
-                class="font-unbounded font-black"
+                class="text-biru-aksen font-unbounded font-black"
                 data-i18n="ai_title_2"
                 >GALI.</span
               >
@@ -1505,11 +1464,7 @@
               <button
                 type="button"
                 data-open-gali
-                style="
-                  background-color: var(--color-nila, #243b7a);
-                  color: #ffffff;
-                "
-                class="w-fit flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
+                class="bg-nila text-white w-fit flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
               >
                 <i class="ph-fill ph-chat-circle-dots text-lg"></i>
                 <span data-i18n="ai_btn_chat">Start chatting</span>
@@ -1534,8 +1489,7 @@
                     class="text-xs text-nila/65 flex items-center gap-1.5 mt-0.5"
                   >
                     <span
-                      style="background-color: var(--color-hijau, #1f6f54)"
-                      class="w-2 h-2 rounded-full inline-block"
+                      class="bg-hijau w-2 h-2 rounded-full inline-block"
                     ></span>
                     Online · replies in EN &amp; ID
                   </p>
@@ -1545,10 +1499,9 @@
                 type="button"
                 id="inline-gali-reset"
                 title="Reset chat"
-                style="background-color: var(--color-krem, #f8f1e5)"
-                class="w-8 h-8 rounded-full text-nila flex items-center justify-center hover:opacity-80 cursor-pointer text-sm font-bold shrink-0"
+                class="bg-krem w-8 h-8 rounded-full text-nila flex items-center justify-center hover:opacity-80 cursor-pointer text-sm font-bold shrink-0"
               >
-                ✕
+                <i class="ph-bold ph-arrow-clockwise"></i>
               </button>
             </div>
             <div
@@ -1563,25 +1516,19 @@
                 id="inline-gali-input"
                 type="text"
                 placeholder="Ask Gali anything..."
-                style="background-color: var(--color-krem, #f8f1e5)"
-                class="w-full px-4 py-2.5 rounded-full text-sm text-nila placeholder:text-nila/45 outline-none"
+                class="bg-krem w-full px-4 py-2.5 rounded-full text-sm text-nila placeholder:text-nila/45 outline-none"
               />
               <button
                 type="button"
                 data-gali-mic="inline"
-                style="background-color: var(--color-krem, #f8f1e5)"
-                class="w-10 h-10 shrink-0 rounded-full text-nila flex items-center justify-center hover:opacity-80 cursor-pointer"
+                class="bg-krem w-10 h-10 shrink-0 rounded-full text-nila flex items-center justify-center hover:opacity-80 cursor-pointer"
                 aria-label="Voice input"
               >
                 <i class="ph ph-microphone text-base"></i>
               </button>
               <button
                 type="submit"
-                style="
-                  background-color: var(--color-nila, #243b7a);
-                  color: #ffffff;
-                "
-                class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center hover:opacity-90 cursor-pointer"
+                class="bg-nila text-white w-10 h-10 shrink-0 rounded-full flex items-center justify-center hover:opacity-90 cursor-pointer"
                 aria-label="Send message"
               >
                 <i class="ph ph-arrow-right text-base"></i>
