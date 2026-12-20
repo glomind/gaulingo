@@ -157,11 +157,7 @@ RESPONSE RULES FOR VALID REQUESTS:
   const startTime = Date.now();
 
   try {
-<<<<<<< HEAD
-    const models = [GEMINI_MODEL, "gemini-2.5-flash-lite"];
-=======
     const models = [GEMINI_MODEL, "gemini-2.0-flash", "gemini-flash-latest"];
->>>>>>> f690b611e017c475fcecd0ba45a2e999f9aabce7
     const payload = {
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents,
@@ -184,17 +180,17 @@ RESPONSE RULES FOR VALID REQUESTS:
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: "POST",
-<<<<<<< HEAD
-          signal: AbortSignal.timeout(20000),
-=======
           signal: AbortSignal.timeout(8000),
->>>>>>> f690b611e017c475fcecd0ba45a2e999f9aabce7
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(cfg),
         },
       ).catch((err) => {
         lastMessage = `${model}: ${err.name === "TimeoutError" ? "tidak ada respons dalam 8 detik" : err.message}`;
-        console.error("Gemini fetch failed:", lastMessage, err.cause?.code || "");
+        console.error(
+          "Gemini fetch failed:",
+          lastMessage,
+          err.cause?.code || "",
+        );
         return null;
       });
       if (!upstream) continue;
@@ -227,8 +223,14 @@ RESPONSE RULES FOR VALID REQUESTS:
     try {
       reply = JSON.parse(rawText);
     } catch (parseError) {
-      console.error("Gali JSON parse error:", result?.candidates?.[0]?.finishReason, rawText);
-      return sendJson(res, 502, { error: "Jawaban Gali terpotong. Coba lagi." });
+      console.error(
+        "Gali JSON parse error:",
+        result?.candidates?.[0]?.finishReason,
+        rawText,
+      );
+      return sendJson(res, 502, {
+        error: "Jawaban Gali terpotong. Coba lagi.",
+      });
     }
 
     console.log("Gali response time:", Date.now() - startTime, "ms");
