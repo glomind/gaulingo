@@ -5416,6 +5416,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })();
 
+<<<<<<< HEAD
 // --- Button Manual Kiri + Animasi Masuk Smooth untuk Panel Kanan ---
 (() => {
   if (!document.getElementById("hiw-clean-anim")) {
@@ -5755,3 +5756,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initSmartSearch();
   }
 })();
+=======
+>>>>>>> f690b611e017c475fcecd0ba45a2e999f9aabce7
