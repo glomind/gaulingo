@@ -157,7 +157,7 @@ RESPONSE RULES FOR VALID REQUESTS:
   const startTime = Date.now();
 
   try {
-    const models = [GEMINI_MODEL, "gemini-2.0-flash", "gemini-flash-latest"];
+    const models = [GEMINI_MODEL, "gemini-2.5-flash-lite"];
     const payload = {
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents,
@@ -180,7 +180,7 @@ RESPONSE RULES FOR VALID REQUESTS:
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: "POST",
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(20000),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(cfg),
         },
