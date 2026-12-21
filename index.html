@@ -946,15 +946,13 @@
                 <div>
                   <h3
                     class="font-bold text-xl max-md:text-base max-sm:text-sm leading-snug"
-                    data-i18n="how_step3_title"
                   >
                     Ask Gali
                   </h3>
                   <p
                     class="step-desc text-sm max-md:hidden mt-0.5 text-nila/80"
-                    data-i18n="how_step3_desc"
                   >
-                    Short rounds to make it stick, plus the manners behind it.
+                    Stuck? Ask how to say it, or whether it sounds polite.
                   </p>
                 </div>
               </button>
@@ -1158,194 +1156,9 @@
             <div
               data-step-panel="3"
               class="how-step-panel p-10 hidden flex-col justify-center gap-5 bg-white w-full rounded-4xl max-lg:p-8 max-md:p-6 max-sm:p-5 max-sm:gap-4"
-            >
-              <p class="text-xs font-bold tracking-wider text-hijau uppercase">
-                STEP 3 · QUIZ WITH GALI
-              </p>
-              <h3
-                class="text-3xl max-md:text-2xl max-sm:text-xl font-bold text-nila"
-              >
-                Which one asks for the price?
-              </h3>
-
-              <div class="flex flex-col gap-3 my-1">
-                <button
-                  type="button"
-                  data-quiz-option
-                  data-correct="true"
-                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
-                >
-                  <span>Berapa harganya?</span>
-                  <i
-                    class="quiz-check ph-fill ph-check-circle text-2xl shrink-0 hidden"
-                  ></i>
-                </button>
-
-                <button
-                  type="button"
-                  data-quiz-option
-                  data-correct="false"
-                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
-                >
-                  <span>Di mana toiletnya?</span>
-                  <i
-                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0 hidden"
-                  ></i>
-                </button>
-
-                <button
-                  type="button"
-                  data-quiz-option
-                  data-correct="false"
-                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
-                >
-                  <span>Boleh kurang, Bu?</span>
-                  <i
-                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0 hidden"
-                  ></i>
-                </button>
-              </div>
-
-              <div
-                id="quiz-feedback-correct"
-                class="items-center gap-2 pt-1 flex-wrap hidden"
-              >
-                <span
-                  class="px-4 py-2 rounded-full bg-matahari text-nila font-bold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Nice one!
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-pasir text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  +10 points
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-biru-muda text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Streak kept
-                </span>
-              </div>
-
-              <div
-                id="quiz-feedback-wrong"
-                class="items-center gap-2 pt-1 flex-wrap hidden"
-              >
-                <span
-                  class="px-4 py-2 rounded-full bg-matahari text-nila font-bold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Oops!
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-pasir text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  +0 points
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-biru-muda text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Streak lost
-                </span>
-              </div>
-            </div>
+            ></div>
           </div>
         </section>
-
-        <section
-          class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5 mb-4 flex flex-col gap-5"
-        >
-          <div
-            class="flex items-center gap-3 w-full max-w-2xl px-5 py-3 max-sm:px-4 max-sm:py-2.5 rounded-full bg-white border border-nila/20 shadow-sm"
-          >
-            <i
-              class="ph-bold ph-magnifying-glass text-nila text-lg shrink-0"
-            ></i>
-            <input
-              type="text"
-              id="input-cari-frasa"
-              placeholder="Cari kata kerja (misal: makan, minum, pergi, tidur, beli)..."
-              class="w-full bg-transparent outline-none text-nila text-sm font-medium"
-            />
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span
-              class="text-xs font-bold text-nila/50 tracking-wider mr-2 uppercase"
-              >Daerah:</span
-            >
-            <button
-              type="button"
-              data-daerah="Minang"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover: shadow-sm cursor-pointer transition-colors"
-            >
-              Minang
-            </button>
-            <button
-              type="button"
-              data-daerah="Bali"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Bali
-            </button>
-            <button
-              type="button"
-              data-daerah="Sunda"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Sunda
-            </button>
-            <button
-              type="button"
-              data-daerah="Bugis"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Bugis
-            </button>
-            <button
-              type="button"
-              data-daerah="Jawa"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Jawa
-            </button>
-            <button
-              type="button"
-              data-daerah="Batak"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Batak
-            </button>
-            <button
-              type="button"
-              data-daerah="Betawi"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Betawi
-            </button>
-            <button
-              type="button"
-              data-daerah="Banjar"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Banjar
-            </button>
-            <button
-              type="button"
-              data-daerah="Papua"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Papua
-            </button>
-            <button
-              type="button"
-              data-daerah="Makassar"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Makassar
-            </button>
-          </div>
-        </section>
-
         <section
           class="mt-10 mx-25 max-lg:mx-12 max-md:mx-10 max-sm:mx-5 px-10 py-14 min-h-90 max-md:min-h-0 max-md:px-7 max-md:py-10 max-sm:px-6 max-sm:py-8 bg-nila rounded-4xl flex flex-col justify-center"
         >
@@ -1369,11 +1182,11 @@
                 Terima kasih banyak!
               </h3>
               <div
-                class="flex gap-4 max-sm:gap-3 items-center flex-wrap text-white"
+                class="flex gap-4 max-sm:gap-1 items-center flex-wrap text-white"
               >
                 <p
                   id="potd-pronunciation"
-                  class="px-4 py-2 max-sm:px-3.5 max-sm:py-1.5 max-sm:text-sm border border-white rounded-full"
+                  class="px-4 py-2 max-md:px-2 max-md:py-1 max-md:text-sm border border-white/20 text-matahari rounded-full max-md:-py-3"
                 >
                   teh-REE-mah KAH-see BAH-nyak
                 </p>
@@ -1385,6 +1198,7 @@
                 </p>
               </div>
             </div>
+            
           </div>
         </section>
 
