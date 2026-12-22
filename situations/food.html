@@ -172,15 +172,19 @@
               >Situations</a
             >
             <i class="ph-bold ph-caret-right"></i>
-            <a href="#" class="font-medium">Food</a>
+            <a href="#" class="font-medium" data-i18n="food_crumb">Food</a>
           </div>
           <h1
             class="font-unbounded max-sm:text-3xl leading-[1.02] font-black tracking-tight uppercase max-md:text-4xl text-6xl"
+            data-i18n="food_hero_title"
           >
             Food
           </h1>
 
-          <p class="max-w-xl text-base max-sm:text-sm leading-relaxed">
+          <p
+            class="max-w-xl text-base max-sm:text-sm leading-relaxed"
+            data-i18n="food_hero_desc"
+          >
             Ordering a meal, asking what is in it, and saying it was good.
           </p>
           <div class="flex flex-wrap gap-2">
@@ -221,6 +225,7 @@
             <hgroup class="flex flex-wrap justify-between items-center gap-4">
               <div
                 class="text-nila text-3xl font-bold leading-8 max-md:text-2xl"
+                data-i18n="food_list_heading"
               >
                 Phrases for eating
               </div>
@@ -310,7 +315,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Permisi Pak?', this);
+                      playGaliAudio('Nggak pedas, ya.', 1, this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -360,7 +365,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Boleh kurang?', this);
+                      playGaliAudio('Ada yang tanpa daging?', 1, this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -410,7 +415,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Saya mau yang ini.', this);
+                      playGaliAudio('Saya pesan satu, ya.', 1, this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -460,7 +465,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Nggak pedas, ya.', this);
+                      playGaliAudio('Ini isinya apa?', 1, this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -510,7 +515,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Totalnya berapa?', this);
+                      playGaliAudio('Minumnya es teh.', 1, this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -560,7 +565,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Terima kasih, Bu!', this);
+                      playGaliAudio('Enak banget!', 1, this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -587,20 +592,32 @@
                 </h3>
               </div>
               <div class="pt-1 pb-4 flex flex-col gap-1.5">
-                <p class="text-lg font-bold leading-6 max-md:text-base">
+                <p
+                  class="text-lg font-bold leading-6 max-md:text-base"
+                  data-i18n="food_tip1_title"
+                >
                   Nggak pedas is relative
                 </p>
-                <p class="font-medium leading-6 max-md:text-sm">
+                <p
+                  class="font-medium leading-6 max-md:text-sm"
+                  data-i18n="food_tip1_desc"
+                >
                   Not spicy still often arrives with some chilli. Add sedikit
                   saja if you want almost none.
                 </p>
               </div>
               <div class="h-px w-full bg-nila/20 max-lg:hidden"></div>
               <div class="pt-4 flex flex-col gap-1.5 max-lg:pt-2">
-                <p class="text-lg font-bold leading-6 max-md:text-base">
+                <p
+                  class="text-lg font-bold leading-6 max-md:text-base"
+                  data-i18n="food_tip2_title"
+                >
                   Eat with your right hand
                 </p>
-                <p class="font-medium leading-6 max-md:text-sm">
+                <p
+                  class="font-medium leading-6 max-md:text-sm"
+                  data-i18n="food_tip2_desc"
+                >
                   If you eat without cutlery, use your right hand only. The left
                   is kept for other things.
                 </p>
@@ -648,10 +665,14 @@
                 <div class="flex flex-col gap-1">
                   <h4
                     class="text-xl font-black font-unbounded uppercase leading-5 max-md:text-lg"
+                    data-i18n="food_also1_title"
                   >
                     Stall
                   </h4>
-                  <p class="text-sm font-medium leading-5 max-md:text-xs">
+                  <p
+                    class="text-sm font-medium leading-5 max-md:text-xs"
+                    data-i18n="food_also1_desc"
+                  >
                     Snacks and prices
                   </p>
                 </div>
@@ -666,10 +687,14 @@
                 <div class="flex flex-col gap-1">
                   <h4
                     class="text-xl font-black font-unbounded uppercase leading-5 max-md:text-lg"
+                    data-i18n="food_also2_title"
                   >
                     small talk
                   </h4>
-                  <p class="text-sm font-medium leading-5 max-md:text-xs">
+                  <p
+                    class="text-sm font-medium leading-5 max-md:text-xs"
+                    data-i18n="food_also2_desc"
+                  >
                     Eating together
                   </p>
                 </div>
@@ -684,10 +709,14 @@
                 <div class="flex flex-col gap-1">
                   <h4
                     class="text-xl font-black font-unbounded uppercase leading-5 max-md:text-lg"
+                    data-i18n="food_also3_title"
                   >
                     MINIBUS
                   </h4>
-                  <p class="text-sm font-medium leading-5 max-md:text-xs">
+                  <p
+                    class="text-sm font-medium leading-5 max-md:text-xs"
+                    data-i18n="food_also3_desc"
+                  >
                     Getting there
                   </p>
                 </div>
@@ -720,6 +749,7 @@
                 </p>
                 <p
                   class="text-nila text-4xl font-black uppercase font-unbounded leading-8 max-lg:text-2xl max-lg:leading-7"
+                  data-i18n="food_prev_title"
                 >
                   Small talk
                 </p>
@@ -741,6 +771,7 @@
                 </p>
                 <p
                   class="text-nila text-4xl font-black uppercase font-unbounded leading-8 max-lg:text-2xl max-lg:leading-7"
+                  data-i18n="food_next_title"
                 >
                   Emergency
                 </p>
@@ -828,9 +859,9 @@
               <div>
                 <p class="text-xs text-nila/60 font-medium mb-1">Email</p>
                 <a
-                  href="mailto:halo@gaulingo.id"
+                  href="mailto:gaulingoadz@.gmail.com"
                   class="text-2xl max-md:text-xl font-bold underline underline-offset-4 decoration-nila/40 hover:decoration-nila hover:text-biru-aksen transition-all break-all"
-                  >halo@gaulingo.id</a
+                  >gaulingoadz@.gmail.com</a
                 >
               </div>
               <div>

@@ -54,9 +54,9 @@ const translations = {
     how_title_1: "Three steps to your first ",
     how_title_2: "CONVERSATION",
     how_desc: "Start from the left. Each step takes just seconds.",
-    how_step1_title: 'Pick <span class="max-md:hidden">your place</span>',
+    how_step1_title: "Pick your place",
     how_step1_desc: "Warung, school, angkot — choose the situation you are in.",
-    how_step2_title: 'Listen <span class="max-md:hidden">& repeat</span>',
+    how_step2_title: "Listen & repeat",
     how_step2_desc: "Play it, slow it down if you need, then say it out loud.",
     how_step3_title: 'Ask <span class="max-md:hidden">Gali</span>',
     how_step3_desc: "Stuck? Ask how to say it, or whether it sounds polite.",
@@ -366,6 +366,13 @@ const setLanguage = (lang) => {
     const key = el.getAttribute("data-i18n");
     if (translations[lang] && translations[lang][key]) {
       el.innerHTML = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (translations[lang] && translations[lang][key]) {
+      el.placeholder = translations[lang][key];
     }
   });
 
@@ -5095,6 +5102,122 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const uiDict = {
     en: {
+      about_hero_title: "WE BUILT THIS<br />FOR THE PAUSE",
+      about_hero_subtitle:
+        "For the second you know what to say and the words won't come.",
+      about_story_label: "The Story",
+      about_story_title: "Phrasebooks teach the wrong sentences.",
+      about_story_desc:
+        "Phrasebooks teach “Where is the train station?”. What you need every day is asking a price, saying “not spicy”, and saying thanks like a person. We built Gaulingo after watching exchange students go quiet at the stall next door.",
+      about_story_quote:
+        "“The grammar was never the hard part. Knowing which hand to use was.”",
+      about_story_quote_author: "Exchange student, one week in Bogor",
+      about_stat1_title: "situations",
+      about_stat1_desc: "Where visitors get stuck",
+      about_stat2_title: "phrases",
+      about_stat2_desc: "Checked by native speakers",
+      about_stat3_title: "languages",
+      about_stat3_desc: "Indonesian, Sundanese, ETC.",
+      about_team_label: "THE TEAM",
+      about_team_title: "Three students, one school",
+      about_check_label: "HOW WE CHECKED IT",
+      about_check_title: "Vetted for real-life conversations.",
+      about_check_1: "Taken from real-life situations, not a dictionary.",
+      about_check_2: "Read aloud and refined by a native speaker.",
+      about_check_3: "Cultural tips verified by a teacher.",
+      about_built_label: "BUILT WITH",
+      about_built_desc: "Deployed straight from GitHub via Vercel.",
+      about_built_btn: "See the repository",
+      marquee_terakota:
+        "LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱",
+      marquee_matahari:
+        "HOW MUCH IS THIS? ✱ EXCUSE ME, QUICK QUESTION? ✱ THANK YOU, MA'AM! ✱ CAN IT BE CHEAPER? ✱ THANK YOU! ✱ SEE YOU AROUND ✱",
+      em_crumb: "Emergency",
+      em_hero_title: "Emergency",
+      em_hero_desc:
+        "When you need help fast and there is no time to look a word up.",
+      em_list_heading: "Phrases for emergencies",
+      em_tip1_title: "112 works nationwide",
+      em_tip1_desc:
+        "112 reaches emergency services anywhere in Indonesia, free, from any phone.",
+      em_tip2_title: "Say tolong first",
+      em_tip2_desc:
+        "Tolong is the word people react to. Say it before you try to explain anything else.",
+      em_also1_title: "MINIBUS",
+      em_also1_desc: "If you are lost",
+      em_also2_title: "SCHOOL",
+      em_also2_desc: "Asking staff",
+      em_also3_title: "SMALL TALK",
+      em_also3_desc: "Asking a stranger",
+      em_prev_title: "Food",
+      em_next_title: "Stall",
+      mb_crumb: "Minibus",
+      mb_hero_title: "Minibus",
+      mb_hero_desc:
+        "Crossing town by angkot and ojek, and getting off at the right corner.",
+      mb_list_heading: "Phrases for minibus",
+      mb_tip1_title: "Kiri means stop",
+      mb_tip1_desc:
+        "Drivers listen for kiri, not for stop. Say it one corner early so you are not carried past.",
+      mb_tip2_title: "Keep small notes",
+      mb_tip2_desc:
+        "Fares are small and exact change is expected. Coins and small notes save everyone time.",
+      mb_also1_title: "EMERGENCY",
+      mb_also1_desc: "If you get lost",
+      mb_also2_title: "STALL",
+      mb_also2_desc: "Buying on the way",
+      mb_also3_title: "SMALL TALK",
+      mb_also3_desc: "Chatting on board",
+      mb_prev_title: "School",
+      mb_next_title: "Small talk",
+      food_crumb: "Food",
+      food_hero_title: "Food",
+      food_hero_desc:
+        "Ordering a meal, asking what is in it, and saying it was good.",
+      food_list_heading: "Phrases for eating",
+      food_tip1_title: "Nggak pedas is relative",
+      food_tip1_desc:
+        "Not spicy still often arrives with some chilli. Add sedikit saja if you want almost none.",
+      food_tip2_title: "Eat with your right hand",
+      food_tip2_desc:
+        "If you eat without cutlery, use your right hand only. The left is kept for other things.",
+      food_also1_title: "STALL",
+      food_also1_desc: "Snacks and prices",
+      food_also2_title: "SMALL TALK",
+      food_also2_desc: "Eating together",
+      food_also3_title: "MINIBUS",
+      food_also3_desc: "Getting there",
+      food_prev_title: "Small talk",
+      food_next_title: "Emergency",
+      st_crumb: "Small talk",
+      st_hero_title: "Small talk",
+      st_hero_desc:
+        "The first two minutes with someone new, and how to keep it going.",
+      st_list_heading: "Phrases for small talk",
+      st_p1_meaning: "“Nice to meet you, I am Sam.”",
+      st_p2_meaning: "“Where are you from?”",
+      st_p3_meaning: "“Have you been here long?”",
+      st_p4_meaning: "“It is fun here, is it not.”",
+      st_p5_meaning: "“Can I get your contact?”",
+      st_p6_meaning: "“See you again!”",
+      st_tag_opening: "Opening",
+      st_tag_asking: "Asking",
+      st_tag_smalltalk: "Small talk",
+      st_tag_closing: "Closing",
+      st_tip1_title: "Dari mana is friendly",
+      st_tip1_desc:
+        "Being asked where you are from is warmth, not an interrogation. Answer short and ask it back.",
+      st_tip2_title: "Kakak and adik",
+      st_tip2_desc:
+        "Call someone slightly older kakak and someone younger adik. It softens a first meeting.",
+      st_also1_title: "SCHOOL",
+      st_also1_desc: "Classmates",
+      st_also2_title: "FOOD",
+      st_also2_desc: "Eating together",
+      st_also3_title: "STALL",
+      st_also3_desc: "Chat at the shop",
+      st_prev_title: "Minibus",
+      st_next_title: "Food",
       filter_all: "All",
       filter_everyday: "Everyday",
       filter_travel: "Travel",
@@ -5160,6 +5283,123 @@ document.addEventListener("DOMContentLoaded", () => {
       school_next_title: "Minibus",
     },
     id: {
+      // About Page
+      about_hero_title: "KAMI MEMBUAT INI<br />UNTUK JEDA ITU",
+      about_hero_subtitle:
+        "Untuk detik saat kamu tahu ingin bicara apa, tapi kata-katanya tak kunjung keluar.",
+      about_story_label: "Ceritanya",
+      about_story_title: "Buku frasa mengajarkan kalimat yang salah.",
+      about_story_desc:
+        "Buku frasa mengajarkan “Di mana stasiun kereta?”. Padahal yang kamu butuhkan setiap hari adalah menanyakan harga, bilang “tidak pedas”, dan berterima kasih dengan tulus. Kami membangun Gaulingo setelah melihat pelajar pertukaran terdiam di warung sebelah.",
+      about_story_quote:
+        "“Tata bahasa tidak pernah jadi bagian tersulit. Tahu tangan mana yang harus dipakai, itu yang sulit.”",
+      about_story_quote_author: "Pelajar pertukaran, seminggu di Bogor",
+      about_stat1_title: "situasi",
+      about_stat1_desc: "Tempat pengunjung sering bingung",
+      about_stat2_title: "frasa",
+      about_stat2_desc: "Dicek langsung oleh penutur asli",
+      about_stat3_title: "bahasa",
+      about_stat3_desc: "Indonesia, Sunda, dll.",
+      about_team_label: "TIM KAMI",
+      about_team_title: "Tiga siswa, satu sekolah",
+      about_check_label: "CARA KAMI MENGECEKNYA",
+      about_check_title: "Teruji untuk obrolan nyata.",
+      about_check_1: "Diambil dari situasi sehari-hari, bukan kamus.",
+      about_check_2: "Dibaca lantang dan disempurnakan penutur asli.",
+      about_check_3: "Tips budaya diverifikasi oleh guru.",
+      about_built_label: "DIBANGUN DENGAN",
+      about_built_desc: "Di-deploy langsung dari GitHub lewat Vercel.",
+      about_built_btn: "Lihat repositori",
+      marquee_terakota:
+        "AYO NGOBROL ✱ ENAM TEMPAT, KATA ASLI ✱ TANPA DAFTAR ✱ AYO NGOBROL ✱ ENAM TEMPAT, KATA ASLI ✱ TANPA DAFTAR ✱ AYO NGOBROL ✱ ENAM TEMPAT, KATA ASLI ✱ TANPA DAFTAR ✱",
+      marquee_matahari:
+        "BERAPA HARGANYA? ✱ PERMISI, MAU TANYA? ✱ TERIMA KASIH, BU! ✱ BOLEH KURANG? ✱ MAKASIH YA! ✱ SAMPAI JUMPA ✱",
+      em_crumb: "Darurat",
+      em_hero_title: "Darurat",
+      em_hero_desc:
+        "Saat kamu butuh bantuan cepat dan tidak ada waktu mencari kata.",
+      em_list_heading: "Frasa saat darurat",
+      em_tip1_title: "112 berlaku nasional",
+      em_tip1_desc:
+        "112 menghubungi layanan darurat di mana saja di Indonesia, gratis, dari ponsel mana pun.",
+      em_tip2_title: "Ucapkan tolong duluan",
+      em_tip2_desc:
+        "Tolong adalah kata yang paling cepat direspons orang. Ucapkan sebelum menjelaskan hal lain.",
+      em_also1_title: "ANGKOT",
+      em_also1_desc: "Kalau tersesat",
+      em_also2_title: "SEKOLAH",
+      em_also2_desc: "Bertanya ke staf",
+      em_also3_title: "OBROLAN RINGAN",
+      em_also3_desc: "Bertanya ke orang asing",
+      em_prev_title: "Makanan",
+      em_next_title: "Warung",
+      mb_crumb: "Angkot",
+      mb_hero_title: "Angkot",
+      mb_hero_desc:
+        "Menyeberangi kota naik angkot dan ojek, lalu turun di persimpangan yang tepat.",
+      mb_list_heading: "Frasa saat naik angkot",
+      mb_tip1_title: '"Kiri" artinya berhenti',
+      mb_tip1_desc:
+        "Sopir mendengarkan kata kiri, bukan stop. Ucapkan satu tikungan lebih awal supaya tidak kelewatan.",
+      mb_tip2_title: "Siapkan uang kecil",
+      mb_tip2_desc:
+        "Ongkosnya kecil dan biasanya butuh uang pas. Koin dan pecahan kecil menghemat waktu semua orang.",
+      mb_also1_title: "DARURAT",
+      mb_also1_desc: "Kalau tersesat",
+      mb_also2_title: "WARUNG",
+      mb_also2_desc: "Beli di jalan",
+      mb_also3_title: "OBROLAN RINGAN",
+      mb_also3_desc: "Ngobrol di dalam",
+      mb_prev_title: "Sekolah",
+      mb_next_title: "Obrolan ringan",
+      food_crumb: "Makanan",
+      food_hero_title: "Makanan",
+      food_hero_desc:
+        "Memesan makanan, menanyakan isinya, dan memuji rasanya enak.",
+      food_list_heading: "Frasa saat makan",
+      food_tip1_title: '"Nggak pedas" itu relatif',
+      food_tip1_desc:
+        'Tidak pedas sering kali masih ada sedikit cabai. Tambahkan "sedikit saja" kalau ingin hampir tanpa cabai.',
+      food_tip2_title: "Makan dengan tangan kanan",
+      food_tip2_desc:
+        "Kalau makan tanpa sendok garpu, gunakan tangan kanan saja. Tangan kiri dipakai untuk hal lain.",
+      food_also1_title: "WARUNG",
+      food_also1_desc: "Camilan dan harga",
+      food_also2_title: "OBROLAN RINGAN",
+      food_also2_desc: "Makan bersama",
+      food_also3_title: "ANGKOT",
+      food_also3_desc: "Perjalanan ke sana",
+      food_prev_title: "Obrolan ringan",
+      food_next_title: "Darurat",
+      st_crumb: "Obrolan ringan",
+      st_hero_title: "Obrolan ringan",
+      st_hero_desc:
+        "Dua menit pertama saat bertemu orang baru, dan cara menjaganya tetap mengalir.",
+      st_list_heading: "Frasa untuk obrolan ringan",
+      st_p1_meaning: "“Nepangkeun, abdi Sam.” (Sunda)",
+      st_p2_meaning: "“Ti mana kawitna?” (Sunda)",
+      st_p3_meaning: "“Tos lami di dieu?” (Sunda)",
+      st_p4_meaning: "“Ramé nya di dieu.” (Sunda)",
+      st_p5_meaning: "“Kénging nyuhunkeun kontak?” (Sunda)",
+      st_p6_meaning: "“Pendak deui engké!” (Sunda)",
+      st_tag_opening: "Pembuka",
+      st_tag_asking: "Bertanya",
+      st_tag_smalltalk: "Basa-basi",
+      st_tag_closing: "Penutup",
+      st_tip1_title: '"Dari mana" itu ramah',
+      st_tip1_desc:
+        "Ditanya asal daerah adalah bentuk keramahan, bukan interogasi. Jawab singkat lalu tanya balik.",
+      st_tip2_title: "Kakak dan adik",
+      st_tip2_desc:
+        "Panggil orang yang sedikit lebih tua dengan kakak dan yang lebih muda dengan adik agar suasana lebih akrab.",
+      st_also1_title: "SEKOLAH",
+      st_also1_desc: "Teman sekelas",
+      st_also2_title: "MAKANAN",
+      st_also2_desc: "Makan bersama",
+      st_also3_title: "WARUNG",
+      st_also3_desc: "Ngobrol di warung",
+      st_prev_title: "Angkot",
+      st_next_title: "Makanan",
       filter_all: "Semua",
       filter_everyday: "Sehari-hari",
       filter_travel: "Perjalanan",
@@ -5330,7 +5570,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (pack[key]) {
-        el.textContent = pack[key];
+        el.innerHTML = pack[key]; // <-- Ubah dari textContent ke innerHTML
       }
     });
 
@@ -5465,6 +5705,26 @@ document.addEventListener("DOMContentLoaded", () => {
         transform: scale(0.98);
       }
 
+// --- Button Manual Kiri + Animasi Masuk Smooth untuk Panel Kanan ---
+(() => {
+  if (!document.getElementById("hiw-clean-anim")) {
+    const style = document.createElement("style");
+    style.id = "hiw-clean-anim";
+    style.textContent = 
+      /* Tombol kiri: responsif saat hover & klik */
+      .how-step-btn {
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 0.25s ease,
+                    color 0.25s ease,
+                    box-shadow 0.25s ease;
+      };
+      .how-step-btn:hover {
+        transform: translateX(4px);
+      };
+      .how-step-btn:active {
+        transform: scale(0.98);
+      }
+
       /* Animasi masuk panel kanan */
       .how-step-panel.hiw-enter {
         animation: hiwPanelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -5544,48 +5804,48 @@ document.addEventListener("DOMContentLoaded", () => {
         title: "STALL",
         sub: "Warung, kiosk and small shops · 6 phrases",
         keywords: "warung stall toko beli jajan price harga",
-        icon: "🏪",
-        href: "#warung",
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M9 20v-5h6v5"/></svg>`,
+        href: "/situations/stall.html",
       },
       {
         id: "sekolah",
         title: "SCHOOL",
         sub: "In class, with teachers and classmates",
         keywords: "sekolah school kelas guru teacher belajar",
-        icon: "🎓",
-        href: "#sekolah",
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10l-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>`,
+        href: "/situations/school.html",
       },
       {
         id: "angkot",
         title: "MINIBUS",
         sub: "Angkot, ojek and buses · 6 phrases",
         keywords: "angkot minibus ojek bus transport perjalanan",
-        icon: "🚐",
-        href: "#angkot",
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 11h18"/><path d="M7 18v2"/><path d="M17 18v2"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>`,
+        href: "/situations/minibus.html",
       },
       {
         id: "makanan",
         title: "FOOD",
         sub: "Warung makan and food stalls · 6 phrases",
         keywords: "makanan food makan warung pedas order pesan",
-        icon: "🍽️",
-        href: "#makanan",
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>`,
+        href: "/situations/food.html",
       },
       {
         id: "ngobrol",
         title: "SMALL TALK",
         sub: "Meeting new people · 10 phrases",
         keywords: "ngobrol santai small talk perkenalan kenalan",
-        icon: "💬",
-        href: "#ngobrol",
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+        href: "/situations/small-talk.html",
       },
       {
         id: "darurat",
-        title: "URGENT",
-        sub: "When you need help · 6 phrases",
-        keywords: "darurat urgent tolong help bahaya",
-        icon: "⚠️",
-        href: "#darurat",
+        title: "EMERGENCY",
+        sub: "When you need help, fast · 6 phrases",
+        keywords: "darurat urgent emergency tolong help bahaya",
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+        href: "/situations/emergency.html",
       },
     ],
     phrases: [
@@ -5876,11 +6136,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function highlightText(text, query) {
     if (!query) return text;
     const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return text.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+    return text.replace(
+      new RegExp(`(${escaped})`, "gi"),
+      '<strong class="font-bold text-nila">$1</strong>',
+    );
   }
 
   function initSmartSearch() {
     const input =
+      document.getElementById("search") ||
+      document.querySelector('input[type="search"]') ||
       document.querySelector('input[placeholder*="Search"]') ||
       document.querySelector('input[placeholder*="Cari"]');
     if (!input) return;
@@ -5888,178 +6153,291 @@ document.addEventListener("DOMContentLoaded", () => {
     const anchor = input.closest("form") || input.parentElement;
     if (!anchor) return;
 
-    anchor.classList.add("relative", "overflow-visible");
-    anchor.classList.remove("overflow-hidden");
-    if (anchor.parentElement) {
-      anchor.parentElement.classList.remove("overflow-hidden");
-    }
-
     const dropdown = document.createElement("div");
     dropdown.className =
-      "sit-highlight sit-drop-in hidden absolute top-full mt-2.5 left-0 right-0 z-50 max-h-[70vh] overflow-y-auto rounded-2xl sm:rounded-[20px] bg-white p-3 text-left shadow-xl border border-nila/15";
-    anchor.appendChild(dropdown);
+      "hidden fixed z-[99999] rounded-3xl border border-nila/10 bg-white p-5 shadow-2xl max-h-[65vh] overflow-y-auto";
+    dropdown.style.backgroundColor = "#ffffff";
+    dropdown.setAttribute("data-lenis-prevent", "");
+    dropdown.setAttribute("data-lenis-prevent-wheel", "");
+    dropdown.setAttribute("data-lenis-prevent-touch", "");
+    dropdown.style.overscrollBehavior = "contain";
+    document.body.appendChild(dropdown);
 
-    function openAskGali(query) {
+    const setPageScroll = (locked) => {
+      document.documentElement.style.overflow = locked ? "hidden" : "";
+      if (typeof lenis !== "undefined" && lenis) {
+        locked ? lenis.stop() : lenis.start();
+      }
+    };
+
+    const stopWheelOutside = (e) => {
+      if (
+        !dropdown.classList.contains("hidden") &&
+        !dropdown.contains(e.target)
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener("wheel", stopWheelOutside, {
+      capture: true,
+      passive: false,
+    });
+    window.addEventListener("touchmove", stopWheelOutside, {
+      capture: true,
+      passive: false,
+    });
+
+    const positionDropdown = () => {
+      const rect = anchor.getBoundingClientRect();
+      dropdown.style.top = `${rect.bottom + 12}px`;
+      dropdown.style.left = `${rect.left}px`;
+      dropdown.style.width = `${rect.width}px`;
+    };
+
+    const closeDropdown = () => {
       dropdown.classList.add("hidden");
-      const galiBtn = Array.from(document.querySelectorAll("button, a")).find(
-        (el) => /tanya gali|ask gali/i.test(el.textContent),
-      );
-      if (galiBtn) galiBtn.click();
-      else alert(`Tanya Gali tentang "${query}"`);
-    }
+      setPageScroll(false);
+    };
 
-    function renderResults(rawQuery) {
+    const openDropdown = () => {
+      positionDropdown();
+      dropdown.classList.remove("hidden");
+      setPageScroll(true);
+    };
+
+    const renderResults = (rawQuery) => {
       const q = rawQuery.trim().toLowerCase();
-      if (q.length < 2) {
-        dropdown.classList.add("hidden");
+      if (!q) {
+        dropdown.innerHTML = "";
+        closeDropdown();
         return;
       }
 
-      const matchedCities = SEARCH_DATA.cities
-        .filter(
-          (c) =>
-            c.keywords.includes(q) ||
-            c.city.toLowerCase().includes(q) ||
-            c.lang.toLowerCase().includes(q),
-        )
-        .slice(0, 3);
+      const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
 
-      const matchedSituations = SEARCH_DATA.situations
-        .filter(
-          (s) =>
-            s.title.toLowerCase().includes(q) ||
-            s.sub.toLowerCase().includes(q) ||
-            s.keywords.includes(q),
-        )
-        .slice(0, 3);
+      const sitIdMap = {
+        warung: {
+          title: "WARUNG",
+          sub: "Warung, kios, dan toko kecil · 6 frasa",
+        },
+        sekolah: { title: "SEKOLAH", sub: "Di kelas, bersama guru dan teman" },
+        angkot: { title: "ANGKOT", sub: "Angkot, ojek, dan bus · 6 frasa" },
+        makanan: {
+          title: "MAKANAN",
+          sub: "Warung makan dan jajanan · 6 frasa",
+        },
+        ngobrol: {
+          title: "NGOBROL SANTAI",
+          sub: "Kenalan dengan orang baru · 10 frasa",
+        },
+        darurat: {
+          title: "DARURAT",
+          sub: "Saat butuh bantuan cepat · 6 frasa",
+        },
+      };
 
-      const matchedPhrases = SEARCH_DATA.phrases
-        .filter(
-          (p) =>
-            p.id.toLowerCase().includes(q) ||
-            p.en.toLowerCase().includes(q) ||
-            p.keywords.includes(q),
-        )
-        .slice(0, 3);
+      const tagIdMap = {
+        STALL: "WARUNG",
+        SCHOOL: "SEKOLAH",
+        MINIBUS: "ANGKOT",
+        FOOD: "MAKANAN",
+        "SMALL TALK": "NGOBROL",
+        URGENT: "DARURAT",
+        EVERYWHERE: "UMUM",
+      };
 
-      const hasAny =
-        matchedCities.length ||
-        matchedSituations.length ||
-        matchedPhrases.length;
+      const matchedCities = SEARCH_DATA.cities.filter((c) =>
+        `${c.city} ${c.lang} ${c.desc} ${c.keywords}`.toLowerCase().includes(q),
+      );
+      const matchedSituations = SEARCH_DATA.situations.filter((s) =>
+        `${s.title} ${s.sub} ${s.keywords}`.toLowerCase().includes(q),
+      );
+      const matchedPhrases = SEARCH_DATA.phrases.filter((p) =>
+        `${p.id} ${p.en} ${p.tag} ${p.keywords}`.toLowerCase().includes(q),
+      );
 
-      if (!hasAny) {
+      if (
+        !matchedCities.length &&
+        !matchedSituations.length &&
+        !matchedPhrases.length
+      ) {
         dropdown.innerHTML = `
-          <div class="px-3 pt-3.5 pb-2">
-            <div class="mb-3 flex items-center gap-3">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xl">🧑🏽</div>
-              <div>
-                <div class="text-sm font-bold leading-tight text-blue-950">Nothing for "${rawQuery}" yet</div>
-                <div class="mt-0.5 text-xs text-slate-600">Gaulingo covers six situations for now. Gali can still help you say it.</div>
-              </div>
-            </div>
-            <button type="button" data-ask="${rawQuery}" class="rounded-full bg-blue-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-800">
-              💬 Ask Gali about "${rawQuery}"
-            </button>
-            <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-              <span>Try:</span>
-              <button type="button" data-try="angkot" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">angkot</button>
-              <button type="button" data-try="how much" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">how much</button>
-              <button type="button" data-try="Bandung" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">Bandung</button>
-              <button type="button" data-try="Jogja" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">Jogja</button>
-            </div>
+          <div class="py-6 text-center text-sm text-nila/60">
+            ${isId ? "Tidak ada hasil untuk" : "No results found for"} "<span class="font-semibold text-nila">${rawQuery}</span>"
           </div>
         `;
-        dropdown.classList.remove("hidden");
+        openDropdown();
         return;
       }
 
-      let html = "";
+      let html = '<div class="flex flex-col gap-4">';
 
+      // 1. LOCAL LANGUAGE
       if (matchedCities.length) {
-        html += `<div class="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">LOCAL LANGUAGE</div>`;
-        matchedCities.forEach((c) => {
-          html += `
-            <div class="flex cursor-pointer items-center gap-3 rounded-xl p-2.5 text-blue-900 transition hover:bg-slate-100">
-              <div class="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm text-blue-900">📍</div>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-bold leading-tight text-blue-950">${highlightText(c.lang, rawQuery)}</div>
-                <div class="mt-0.5 text-xs text-slate-600 sm:truncate">${highlightText(c.desc, rawQuery)}</div>
+        html += `<div class="flex flex-col gap-2">`;
+        html += `<p class="text-[11px] font-bold uppercase tracking-wider text-nila/60 px-1">${isId ? "Bahasa Daerah" : "Local Language"}</p>`;
+        html += matchedCities
+          .slice(0, 2)
+          .map((c) => {
+            const descText = isId
+              ? `Dipakai di ${c.city}. Menampilkan bahasa ${c.lang} di semua 6 situasi.`
+              : c.desc;
+            return `
+          <div style="background-color: #F8F1E5; border: none;" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl">
+            <div class="flex items-center gap-3 min-w-0">
+              <div style="background-color: #DCE5F5;" class="w-10 h-10 rounded-xl text-nila flex items-center justify-center shrink-0">
+                <i class="ph ph-map-pin text-lg"></i>
               </div>
-              <button type="button" data-use-lang="${c.lang}" class="shrink-0 rounded-full bg-blue-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800">Use ${c.lang}</button>
-            </div>`;
-        });
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-nila">${c.lang}</p>
+                <p class="text-xs text-nila/75 truncate">${highlightText(descText, rawQuery)}</p>
+              </div>
+            </div>
+            <button type="button" data-city="${c.lang}" style="background-color: #243B7A; color: #FFFFFF; padding: 8px 16px;" class="rounded-full text-xs font-semibold shrink-0 hover:opacity-90 transition-opacity cursor-pointer">
+              ${isId ? `Pakai ${c.lang}` : `Use ${c.lang}`}
+            </button>
+          </div>
+        `;
+          })
+          .join("");
+        html += `</div>`;
       }
 
+      // 2. SITUATIONS
       if (matchedSituations.length) {
-        html += `<div class="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">SITUATIONS</div>`;
-        matchedSituations.forEach((s) => {
-          html += `
-            <a href="${s.href}" class="flex items-center gap-3 rounded-xl p-2.5 text-blue-900 no-underline transition hover:bg-slate-100">
-              <div class="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm">${s.icon}</div>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-bold leading-tight text-blue-950">${highlightText(s.title, rawQuery)}</div>
-                <div class="mt-0.5 text-xs text-slate-600 sm:truncate">${highlightText(s.sub, rawQuery)}</div>
-              </div>
-              <span class="text-slate-500">↗</span>
-            </a>`;
-        });
+        html += `<div class="flex flex-col gap-2">`;
+        html += `<p class="text-[11px] font-bold uppercase tracking-wider text-nila/60 px-1">${isId ? "Situasi" : "Situations"}</p>`;
+        html += matchedSituations
+          .slice(0, 3)
+          .map((s) => {
+            const title =
+              isId && sitIdMap[s.id] ? sitIdMap[s.id].title : s.title;
+            const sub = isId && sitIdMap[s.id] ? sitIdMap[s.id].sub : s.sub;
+            return `
+          <a href="${s.href}" class="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-nila/5 transition-colors">
+            <div style="background-color: #DCE5F5;" class="w-10 h-10 rounded-xl text-nila flex items-center justify-center shrink-0">
+              ${s.icon}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-bold text-sm text-nila">${highlightText(title, rawQuery)}</p>
+              <p class="text-xs text-nila/70 truncate">${highlightText(sub, rawQuery)}</p>
+            </div>
+          </a>
+        `;
+          })
+          .join("");
+        html += `</div>`;
       }
 
+      // 3. PHRASES
       if (matchedPhrases.length) {
-        html += `<div class="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">PHRASES</div>`;
-        matchedPhrases.forEach((p, idx) => {
-          const activeClass =
-            idx === 0 && !matchedCities.length && !matchedSituations.length
-              ? "bg-slate-100"
-              : "";
-          html += `
-            <div class="flex cursor-pointer items-center gap-3 rounded-xl p-2.5 text-blue-900 transition hover:bg-slate-100 ${activeClass}">
-              <div class="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-blue-900 text-[11px] text-white">▶</div>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-bold leading-tight text-blue-950">${highlightText(p.id, rawQuery)}</div>
-                <div class="mt-0.5 text-xs text-slate-600 sm:truncate">${highlightText(p.en, rawQuery)}</div>
+        const phraseLabel = matchedCities.length
+          ? isId
+            ? `Frasa dalam ${matchedCities[0].lang}`
+            : `Phrases in ${matchedCities[0].lang}`
+          : isId
+            ? "Frasa"
+            : "Phrases";
+        html += `<div class="flex flex-col gap-2">`;
+        html += `<p class="text-[11px] font-bold uppercase tracking-wider text-nila/60 px-1">${phraseLabel}</p>`;
+        html += matchedPhrases
+          .slice(0, 3)
+          .map((p) => {
+            const tagLabel = isId && tagIdMap[p.tag] ? tagIdMap[p.tag] : p.tag;
+            return `
+          <div class="flex items-center justify-between gap-3 py-2 px-1 rounded-2xl hover:bg-nila/5 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <button type="button" data-search-speak="${p.id.replace(/"/g, "&quot;")}" style="background-color: #243B7A; color: #FFFFFF;" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 hover:opacity-90 cursor-pointer" aria-label="${isId ? "Putar audio" : "Play audio"}">
+                <i class="ph-fill ph-play text-xs"></i>
+              </button>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-nila truncate">${highlightText(p.id, rawQuery)}</p>
+                <p class="text-xs text-nila/70 truncate">${highlightText(p.en, rawQuery)}</p>
               </div>
-              <span class="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold tracking-wide text-slate-700 uppercase">${p.tag}</span>
-            </div>`;
-        });
+            </div>
+            <span style="background-color: #E2E8F5; color: #243B7A; padding: 4px 12px;" class="text-[10px] font-bold rounded-full uppercase shrink-0">${tagLabel}</span>
+          </div>
+        `;
+          })
+          .join("");
+        html += `</div>`;
       }
 
+      // 4. Footer
+      const safeQuery = rawQuery.replace(/"/g, "&quot;");
       html += `
-        <div data-ask="${rawQuery}" class="mt-2 flex cursor-pointer items-center justify-between gap-2 rounded-b-xl border-t border-slate-200 px-3 py-2.5 text-[13px] font-semibold text-blue-900 transition hover:bg-slate-50">
-          <span>💬 Ask Gali about "${rawQuery}"</span>
-          <span class="hidden rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 sm:inline">↵ Enter to see all results</span>
-        </div>`;
+        <div style="padding-top: 14px; margin-top: 4px;" class="border-t border-nila/10 flex items-center justify-between gap-3 text-xs">
+          <button type="button" data-search-ask-gali="${safeQuery}" class="flex items-center gap-2 font-semibold text-nila hover:opacity-75 cursor-pointer">
+            <i class="ph ph-chat-circle-dots text-base"></i>
+            <span>${isId ? `Tanya Gali tentang &ldquo;${rawQuery}&rdquo;` : `Ask Gali about &ldquo;${rawQuery}&rdquo;`}</span>
+          </button>
+          <div class="flex items-center gap-1.5 text-nila/55 text-[11px] font-medium shrink-0">
+            <kbd style="background-color: #F8F1E5; color: #243B7A; padding: 3px 10px;" class="rounded-md font-semibold">↵ Enter</kbd>
+            <span>${isId ? "untuk lihat semua hasil" : "to see all results"}</span>
+          </div>
+        </div>
+      </div>`;
 
       dropdown.innerHTML = html;
-      dropdown.classList.remove("hidden");
-    }
+      openDropdown();
+    };
 
     input.addEventListener("input", (e) => renderResults(e.target.value));
-    input.addEventListener("focus", (e) => {
-      if (e.target.value.trim().length >= 2) renderResults(e.target.value);
+    input.addEventListener("focus", () => {
+      if (input.value.trim()) renderResults(input.value);
+    });
+    anchor.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (input.value.trim()) renderResults(input.value);
+    });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!dropdown.classList.contains("hidden")) positionDropdown();
+      },
+      { passive: true },
+    );
+    window.addEventListener("resize", () => {
+      if (!dropdown.classList.contains("hidden")) positionDropdown();
     });
 
     dropdown.addEventListener("click", (e) => {
-      const tryChip = e.target.closest("[data-try]");
-      if (tryChip) {
-        input.value = tryChip.dataset.try;
-        renderResults(input.value);
+      const speakBtn = e.target.closest("[data-search-speak]");
+      if (speakBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.playGaliAudio) {
+          window.playGaliAudio(speakBtn.dataset.searchSpeak, 1, speakBtn);
+        }
         return;
       }
-      const askBtn = e.target.closest("[data-ask]");
-      if (askBtn) {
-        openAskGali(askBtn.dataset.ask);
+
+      const cityBtn = e.target.closest("[data-city]");
+      if (cityBtn) {
+        const lang = cityBtn.dataset.city;
+        if (window.selectDaerah) window.selectDaerah(lang);
+        if (window.applyLocalLangToSituationCards) {
+          window.applyLocalLangToSituationCards(lang);
+        }
+        closeDropdown();
         return;
       }
-      const useLang = e.target.closest("[data-use-lang]");
-      if (useLang) {
-        dropdown.classList.add("hidden");
-        alert(`Bahasa daerah diganti ke: ${useLang.dataset.useLang}`);
+
+      const askGaliBtn = e.target.closest("[data-search-ask-gali]");
+      if (askGaliBtn) {
+        e.preventDefault();
+        closeDropdown();
+        const trigger = document.getElementById("gali-floating-trigger");
+        if (trigger) trigger.click();
       }
     });
 
     document.addEventListener("click", (e) => {
-      if (!anchor.contains(e.target)) dropdown.classList.add("hidden");
+      if (!anchor.contains(e.target) && !dropdown.contains(e.target)) {
+        closeDropdown();
+      }
     });
   }
 
@@ -6067,5 +6445,3306 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("DOMContentLoaded", initSmartSearch);
   } else {
     initSmartSearch();
+  }
+})();
+
+// --- Update 6 Kartu Situasi Sesuai Bahasa Daerah Terpilih ---
+(() => {
+  const SITUATION_CARD_PHRASES = {
+    Betawi: {
+      Stall: ["Berapaan nih harganya?", "Boleh kurang dikit gak?"],
+      School: ["Permisi ye, Pak.", "Boleh pinjem pulpen gak?"],
+      Minibus: ["Kiri, Bang!", "Lewat Pasar Baru gak, Bang?"],
+      "Small Talk": ["Kenalin, gue Dan.", "Lu asal dari mane?"],
+      Food: ["Jangan pedes-pedes ye.", "Ade nyang kagak pake daging?"],
+      Emergency: ["Tolongin dong!", "Rumah sakit di mane ye?"],
+    },
+    Sunda: {
+      Stall: ["Sabaraha hargana?", "Tiasa kirang sakedik?"],
+      School: ["Punten, Pa.", "Kénging nambut pulpen?"],
+      Minibus: ["Kénca, Mang!", "Ngaliwat Pasar Baru teu?"],
+      "Small Talk": ["Nepangkeun, abdi Dan.", "Ti mana kawitna?"],
+      Food: ["Ulah lada teuing, nya.", "Aya nu teu nganggo daging?"],
+      Emergency: ["Tulung!", "Di mana rumah sakit?"],
+    },
+    Jawa: {
+      Stall: ["Pinten regine niki?", "Saged kirang sekedhik?"],
+      School: ["Nuwun sewu, Pak.", "Saged nyilih pulpen?"],
+      Minibus: ["Kiri, Mas!", "Liwat Pasar Baru mboten?"],
+      "Small Talk": ["Tepangaken, kula Dan.", "Saking pundi asalipun?"],
+      Food: ["Ampun pedhes-pedhes nggih.", "Wonten ingkang tanpa daging?"],
+      Emergency: ["Tulung!", "Rumah sakit wonten pundi?"],
+    },
+    Bali: {
+      Stall: ["Kuda aji niki?", "Dados kirangin akidik?"],
+      School: ["Ampura, Pak.", "Dados nyilih pulpen?"],
+      Minibus: ["Kebot, Bli!", "Ngeliwat Pasar Baru ten?"],
+      "Small Talk": ["Tiang Dan.", "Saking dija ragane?"],
+      Food: ["Sampunang lalah-lalah nah.", "Wenten sane ten madaging ulam?"],
+      Emergency: ["Tulung!", "Ring dija wenten rumah sakit?"],
+    },
+    Minang: {
+      Stall: ["Bara haragonyo ko?", "Bisa kurang saketek?"],
+      School: ["Permisi, Pak.", "Buliah pinjam pena?"],
+      Minibus: ["Kida, Da!", "Lewaik Pasar Baru indak?"],
+      "Small Talk": ["Ambo Dan.", "Dari ma asa sanak?"],
+      Food: ["Jan padeh-padeh bana yo.", "Ado nan indak pakai dagiang?"],
+      Emergency: ["Tolong!", "Dima rumah sakik?"],
+    },
+    Batak: {
+      Stall: ["Sadia argana on?", "Boi do moru otik?"],
+      School: ["Santabi, Pak.", "Boi do pinjam pulpen?"],
+      Minibus: ["Hambirang, Bang!", "Mamolus Pasar Baru do on?"],
+      "Small Talk": ["Goarhu si Dan.", "Sian dia do haroroanmu?"],
+      Food: ["Unang pagodanghu pedasna.", "Adong do na so mardaging?"],
+      Emergency: ["Urupi jolo!", "Didia do rumah sakit?"],
+    },
+    Makassar: {
+      Stall: ["Siapa ballinna anne?", "Kulleja' nikurangi sike'de'?"],
+      School: ["Tabe', Pak.", "Kulleja' appinjam pulpen?"],
+      Minibus: ["Kairi, Daeng!", "Lalo ri Pasar Baru ji?"],
+      "Small Talk": ["Arengku Dan.", "Battukemaeki'?"],
+      Food: ["Tea'mi lada dudu.", "Nia' tena daginna?"],
+      Emergency: ["Bantu'ma'!", "Kemae rumah sakika?"],
+    },
+  };
+
+  window.applyLocalLangToSituationCards = (lang) => {
+    const pack = SITUATION_CARD_PHRASES[lang];
+    if (!pack) return;
+
+    localStorage.setItem("gaulingo_local_lang", lang);
+    const uiLang = localStorage.getItem("gaulingo_lang") || "en";
+
+    document.querySelectorAll("#cards-grid .situation-card").forEach((card) => {
+      const title = card.dataset.title;
+      const phrases = pack[title];
+      if (!phrases) return;
+
+      const spans = card.querySelectorAll(".space-y-2\\.5 span");
+      if (spans[0]) spans[0].textContent = phrases[0];
+      if (spans[1]) spans[1].textContent = phrases[1];
+
+      const infoEl = card.querySelector('[data-i18n="stall_info"]');
+      if (infoEl) {
+        infoEl.textContent =
+          uiLang === "id"
+            ? `8 frasa · Indonesia & ${lang}`
+            : `8 phrases · Indonesian & ${lang}`;
+      }
+    });
+  };
+
+  const savedLocal = localStorage.getItem("gaulingo_local_lang");
+  if (savedLocal && SITUATION_CARD_PHRASES[savedLocal]) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () =>
+        window.applyLocalLangToSituationCards(savedLocal),
+      );
+    } else {
+      window.applyLocalLangToSituationCards(savedLocal);
+    }
+  }
+})();
+
+(() => {
+  if (!window.location.pathname.includes("small-talk")) return;
+
+  const smallTalkPhrasesData = {
+    Indonesia: [
+      {
+        phrase: "Kenalin, aku Sam.",
+        phonetic: "keh-NAH-lin AH-koo Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Nepangkeun, abdi Sam.” (Sunda)",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Asalnya dari mana?",
+        phonetic: "ah-SAL-nyah dah-ree MAH-nah",
+        en: "“Where are you from?”",
+        id: "“Ti mana kawitna?” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Sudah lama di sini?",
+        phonetic: "SOO-dah LAH-mah dee SEE-nee",
+        en: "“Have you been here long?”",
+        id: "“Tos lami di dieu?” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Seru, ya, di sini.",
+        phonetic: "seh-ROO yah dee SEE-nee",
+        en: "“It is fun here, is it not.”",
+        id: "“Ramé nya di dieu.” (Sunda)",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Boleh minta kontak?",
+        phonetic: "BO-leh MIN-tah KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Kénging nyuhunkeun kontak?” (Sunda)",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Sampai ketemu lagi!",
+        phonetic: "SAM-pai keh-TEH-moo LAH-gee",
+        en: "“See you again!”",
+        id: "“Pendak deui engké!” (Sunda)",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Minang: [
+      {
+        phrase: "Kenalin, ambo Sam.",
+        phonetic: "keh-NAH-lin AHM-bo Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Dari ma asa sanak?",
+        phonetic: "DAH-ree mah AH-sah SAH-nahk",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Lah lamo di siko?",
+        phonetic: "lah LAH-mo dee SEE-ko",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Rami bana di siko, yo.",
+        phonetic: "RAH-mee BAH-nah dee SEE-ko yo",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Buliah mintak kontak?",
+        phonetic: "BOO-lee-ah MEEN-tahk KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Basuo wak baliak yo!",
+        phonetic: "bah-SOO-oh wahk BAH-lee-ak yo",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Bali: [
+      {
+        phrase: "Tiang Sam, kenken?",
+        phonetic: "TEE-ang Sam KEN-ken",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Saking dija ragane?",
+        phonetic: "SAH-keeng DEE-jah rah-GAH-neh",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Suba makelo iriki?",
+        phonetic: "SOO-bah mah-KEH-lo ee-REE-kee",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Rame pesan iriki, nggih.",
+        phonetic: "RAH-meh PEH-sahn ee-REE-kee nggih",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Dados nunas kontak?",
+        phonetic: "DAH-dos NOO-nahs KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Ketemu buin manian!",
+        phonetic: "keh-TEH-moo BOO-een mah-NEE-ahn",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Sunda: [
+      {
+        phrase: "Nepangkeun, abdi Sam.",
+        phonetic: "neh-PAHNG-kuhn AHB-dee Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Ti mana kawitna?",
+        phonetic: "tee MAH-nah kah-WEET-nah",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Tos lami di dieu?",
+        phonetic: "tos LAH-mee dee DEE-yuh",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ramé nya di dieu.",
+        phonetic: "RAH-may nyah dee DEE-yuh",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Kénging nyuhunkeun kontak?",
+        phonetic: "KAY-ngeeng nyoo-HOON-kuhn KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Pendak deui engké!",
+        phonetic: "PEN-dahk DUH-ee ENG-kay",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Bugis: [
+      {
+        phrase: "Arengku Sam.",
+        phonetic: "ah-RENG-koo Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Polé kega asengmu?",
+        phonetic: "po-LAY KEH-gah ah-SENG-moo",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Maittani monro okkoe?",
+        phonetic: "mah-eet-TAH-nee MON-ro ok-KO-eh",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Marammé ladde' okkoe.",
+        phonetic: "mah-RAHM-may LAHD-deh ok-KO-eh",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Weddikka méllau kontak?",
+        phonetic: "wed-DEEK-kah MEL-low KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Siruntu' paimeng!",
+        phonetic: "see-ROON-too pah-EE-meng",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Jawa: [
+      {
+        phrase: "Tepangaken, kula Sam.",
+        phonetic: "teh-pah-NGAH-ken KOO-law Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Saking pundi asalipun?",
+        phonetic: "SAH-keeng POON-dee ah-sah-lee-POON",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Sampun dangu wonten mriki?",
+        phonetic: "SAHM-poon DAH-ngoo WON-ten MREE-kee",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Rame nggih wonten mriki.",
+        phonetic: "RAH-meh nggeeh WON-ten MREE-kee",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Saged nyuwun kontakipun?",
+        phonetic: "SAH-ged NYOO-woon kon-tah-kee-POON",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Kepanggih malih nggih!",
+        phonetic: "keh-PAHNG-geeh MAH-leeh nggeeh",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Batak: [
+      {
+        phrase: "Goarhu si Sam.",
+        phonetic: "go-AR-hoo see Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Sian dia do haroroanmu?",
+        phonetic: "SEE-ahn DEE-ah do hah-ro-RO-ahn-moo",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Nunga leleng ho dison?",
+        phonetic: "NOO-ngah LEH-leng ho dee-SON",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Rame hian dison, da.",
+        phonetic: "RAH-meh HEE-ahn dee-SON dah",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Boi do pangido kontakmu?",
+        phonetic: "BO-ee do pah-NGEE-do KON-tahk-moo",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Pajumpang muse hita!",
+        phonetic: "pah-JOOM-pahng MOO-seh HEE-tah",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Betawi: [
+      {
+        phrase: "Kenalin, gue Sam.",
+        phonetic: "keh-NAH-lin goo-WEH Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Lu asal dari mane?",
+        phonetic: "loo AH-sahl DAH-ree MAH-neh",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Udah lama di mari?",
+        phonetic: "OO-dah LAH-mah dee MAH-ree",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Seru ye di mari.",
+        phonetic: "seh-ROO yeh dee MAH-ree",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Boleh minta kontak kagak?",
+        phonetic: "BO-leh MEEN-tah KON-tak KAH-gak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Ketemu lagi ye!",
+        phonetic: "keh-TEH-moo LAH-gee yeh",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Banjar: [
+      {
+        phrase: "Ngaran ulun Sam.",
+        phonetic: "NGAH-rahn OO-loon Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Dari mana asal pian?",
+        phonetic: "DAH-ree MAH-nah AH-sahl PEE-ahn",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Sudah lawas kah di sini?",
+        phonetic: "SOO-dah LAH-wahs kah dee SEE-nee",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Rami banar di sini lah.",
+        phonetic: "RAH-mee BAH-nar dee SEE-nee lah",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Kawa lah minta kontak?",
+        phonetic: "KAH-wah lah MEEN-tah KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Batamuan pulang kaina!",
+        phonetic: "bah-tah-MOO-ahn POO-lahng kah-EE-nah",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Papua: [
+      {
+        phrase: "Sa pu nama Sam.",
+        phonetic: "sah poo NAH-mah Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Ko asal dari mana?",
+        phonetic: "ko AH-sahl DAH-ree MAH-nah",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ko su lama di sini?",
+        phonetic: "ko soo LAH-mah dee SEE-nee",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Asik skali di sini e.",
+        phonetic: "AH-seek SKAH-lee dee SEE-nee eh",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Bisa minta kontak ka?",
+        phonetic: "BEE-sah MEEN-tah KON-tak kah",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Nanti tong ketemu lagi!",
+        phonetic: "NAHN-tee tong keh-TEH-moo LAH-gee",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+    Makassar: [
+      {
+        phrase: "Arengku Sam.",
+        phonetic: "ah-RENG-koo Sam",
+        en: "“Nice to meet you, I am Sam.”",
+        id: "“Kenalin, aku Sam.”",
+        tagEn: "Opening",
+        tagId: "Pembuka",
+      },
+      {
+        phrase: "Battukemaeki'?",
+        phonetic: "baht-too-keh-MAH-eh-kee",
+        en: "“Where are you from?”",
+        id: "“Asalnya dari mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Sallomaki' ri anne?",
+        phonetic: "sahl-lo-MAH-kee ree AHN-neh",
+        en: "“Have you been here long?”",
+        id: "“Sudah lama di sini?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Rannu dudu ri anne.",
+        phonetic: "RAHN-noo DOO-doo ree AHN-neh",
+        en: "“It is fun here, is it not.”",
+        id: "“Seru, ya, di sini.”",
+        tagEn: "Small talk",
+        tagId: "Basa-basi",
+      },
+      {
+        phrase: "Kulleja' appala' kontak?",
+        phonetic: "kool-LEH-jah ahp-PAH-lah KON-tak",
+        en: "“Can I get your contact?”",
+        id: "“Boleh minta kontak?”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+      {
+        phrase: "Siruntu' poleki' sallang!",
+        phonetic: "see-ROON-too po-LEH-kee SAHL-lahng",
+        en: "“See you again!”",
+        id: "“Sampai ketemu lagi!”",
+        tagEn: "Closing",
+        tagId: "Penutup",
+      },
+    ],
+  };
+
+  let activeDialect = "Indonesia";
+
+  function getUiLang() {
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
+  }
+
+  function renderSmallTalkPhrases() {
+    const listItems = document.querySelectorAll("main ol > li");
+    if (!listItems.length) return;
+
+    const uiLang = getUiLang();
+    const phrases =
+      smallTalkPhrasesData[activeDialect] || smallTalkPhrasesData.Indonesia;
+
+    listItems.forEach((li, idx) => {
+      const item = phrases[idx];
+      if (!item) return;
+
+      const heading = li.querySelector("h3");
+      const metaPs = li.querySelectorAll("div > div > p");
+      const playBtn = li.querySelector("button");
+
+      if (heading) heading.textContent = item.phrase;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+
+      if (playBtn) {
+        playBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (window.playGaliAudio) {
+            window.playGaliAudio(item.phrase, 1, playBtn);
+          }
+        };
+      }
+    });
+  }
+
+  function initSmallTalkSwitcher() {
+    const btnIndo = document.getElementById("btn-indonesia");
+    const daerahLabel = document.getElementById("daerah-label");
+    const daerahList = document.getElementById("daerah-list");
+
+    if (btnIndo) {
+      btnIndo.addEventListener("click", () => {
+        activeDialect = "Indonesia";
+        renderSmallTalkPhrases();
+      });
+    }
+
+    if (daerahList) {
+      daerahList.addEventListener("click", () => {
+        setTimeout(() => {
+          const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
+          if (smallTalkPhrasesData[picked]) {
+            activeDialect = picked;
+            renderSmallTalkPhrases();
+          }
+        }, 0);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".site-lang__item")) {
+        setTimeout(renderSmallTalkPhrases, 0);
+      }
+    });
+
+    renderSmallTalkPhrases();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSmallTalkSwitcher);
+  } else {
+    initSmallTalkSwitcher();
+  }
+})();
+(() => {
+  if (!window.location.pathname.includes("school")) return;
+
+  const schoolPhrasesData = {
+    Indonesia: [
+      {
+        phrase: "Permisi, Pak.",
+        phonetic: "per-MEE-see pak",
+        en: "“Excuse me, sir.”",
+        id: "“Punten, Pa.” (Sunda)",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Boleh pinjam pulpen?",
+        phonetic: "BO-leh PIN-jam POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Kénging nambut pulpen?” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Saya belum mengerti.",
+        phonetic: "SAH-yah buh-LOOM muh-NGER-tee",
+        en: "“I do not understand yet.”",
+        id: "“Abdi teu acan ngartos.” (Sunda)",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tolong ulangi sekali lagi.",
+        phonetic: "TO-long oo-LAHNG-ee suh-KAH-lee LAH-gee",
+        en: "“Please repeat that once more.”",
+        id: "“Punten balikan deui sakali deui.” (Sunda)",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Totalnya berapa?",
+        phonetic: "toh-TAL-nyah beh-RAH-pah",
+        en: "“What is the total?”",
+        id: "“Jumlahna sabaraha?” (Sunda)",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Terima kasih, Bu!",
+        phonetic: "teh-REE-mah KAH-see boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Hatur nuhun, Bu!” (Sunda)",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Minang: [
+      {
+        phrase: "Permisi, Pak.",
+        phonetic: "per-MEE-see pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Buliah pinjam pena?",
+        phonetic: "BOO-lee-ah PEEN-jahm PEH-nah",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ambo alun mangarati.",
+        phonetic: "AHM-bo AH-loon mah-ngah-RAH-tee",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tolong ulang sakali lai.",
+        phonetic: "TO-long OO-lahng sah-KAH-lee LAH-ee",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Bara sadonyo?",
+        phonetic: "BAH-rah sah-DO-nyo",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Tarimo kasih, Bu!",
+        phonetic: "tah-REE-mo KAH-seeh boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Bali: [
+      {
+        phrase: "Nunas lugra, Pak.",
+        phonetic: "NOO-nahs LOO-grah pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Dados nyilih pulpen?",
+        phonetic: "DAH-dos NYEE-leeh POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Tiang durung resep.",
+        phonetic: "TEE-ahng DOO-roong REH-sep",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Durusang malih pisan.",
+        phonetic: "doo-ROO-sahng MAH-leeh PEE-sahn",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Kuda samian?",
+        phonetic: "KOO-dah sah-MEE-ahn",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Suksma, Bu!",
+        phonetic: "SOOKS-mah boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Sunda: [
+      {
+        phrase: "Punten, Pa.",
+        phonetic: "POON-ten pah",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Kénging nambut pulpen?",
+        phonetic: "KAY-ngeeng NAHM-boot POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Abdi teu acan ngartos.",
+        phonetic: "AHB-dee tuh AH-chahn NGAHR-tos",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Punten balikan deui sakali deui.",
+        phonetic: "POON-ten bah-LEE-kahn DUH-ee sah-KAH-lee DUH-ee",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Jumlahna sabaraha?",
+        phonetic: "JOOM-lah-nah sah-bah-RAH-hah",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Hatur nuhun, Bu!",
+        phonetic: "HAH-toor NOO-hoon boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Bugis: [
+      {
+        phrase: "Tabe', Pak.",
+        phonetic: "TAH-beh pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Weddikka minreng pulpen?",
+        phonetic: "wed-DEEK-kah MEEN-reng POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Dé'pa upahangngi.",
+        phonetic: "DEH-pah oo-pah-HAHNG-ngee",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tulung ulenngi siwali.",
+        phonetic: "TOO-loong oo-LENG-ngee see-WAH-lee",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Siaga maneng?",
+        phonetic: "see-AH-gah MAH-neng",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Kurru sumange', Bu!",
+        phonetic: "KOOR-roo soo-MAH-ngeh boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Jawa: [
+      {
+        phrase: "Nyuwun sewu, Pak.",
+        phonetic: "NYOO-woon SEH-woo pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Angsal ngampil pulpen?",
+        phonetic: "AHNG-sahl NGAHM-peel POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Kula dereng mangertos.",
+        phonetic: "KOO-law DEH-reng mah-NGER-tos",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Nyuwun dipunbaleni malih.",
+        phonetic: "NYOO-woon dee-poon-bah-LEH-nee MAH-leeh",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Sedantenipun pinten?",
+        phonetic: "seh-dahn-teh-nee-POON PEEN-ten",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Matur nuwun, Bu!",
+        phonetic: "MAH-toor NOO-woon boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Batak: [
+      {
+        phrase: "Santabi, Pak.",
+        phonetic: "sahn-TAH-bee pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Boi hupinjam pulpen?",
+        phonetic: "BO-ee hoo-PEEN-jahm POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ndang huantusi dope.",
+        phonetic: "ndahng hoo-ahn-TOO-see DO-peh",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tolong ulahi sahali nari.",
+        phonetic: "TO-long oo-LAH-hee sah-HAH-lee NAH-ree",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Sadia sude?",
+        phonetic: "SAH-dee-ah SOO-deh",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Mauliate, Bu!",
+        phonetic: "mah-oo-lee-AH-teh boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Betawi: [
+      {
+        phrase: "Permisi ye, Pak.",
+        phonetic: "per-MEE-see yeh pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Boleh pinjem pulpen kagak?",
+        phonetic: "BO-leh PEEN-jem POOL-pen KAH-gak",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Aye belon ngarti.",
+        phonetic: "AH-yeh buh-LON NGAHR-tee",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tolong ulangin sekali lagi.",
+        phonetic: "TO-long oo-LAHNG-in suh-KAH-lee LAH-gee",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Semuanya berapaan?",
+        phonetic: "seh-MOO-ah-nyah beh-RAH-pah-an",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Makasih ye, Bu!",
+        phonetic: "mah-KAH-sih yeh boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Banjar: [
+      {
+        phrase: "Permisi, Pa.",
+        phonetic: "per-MEE-see pah",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Kawa lah ulun mahinjam pulpen?",
+        phonetic: "KAH-wah lah OO-loon mah-HEEN-jahm POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ulun balum paham.",
+        phonetic: "OO-loon BAH-loom PAH-hahm",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tulung ulangi sakali lagi.",
+        phonetic: "TOO-loong oo-LAHNG-ee sah-KAH-lee LAH-gee",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Berapa samunyaan?",
+        phonetic: "beh-RAH-pah sah-moo-NYAH-ahn",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Terima kasih, Bu!",
+        phonetic: "teh-REE-mah KAH-see boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Papua: [
+      {
+        phrase: "Permisi, Pak.",
+        phonetic: "per-MEE-see pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Sa boleh pinjam pulpen ka?",
+        phonetic: "sah BO-leh PEEN-jahm POOL-pen kah",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Sa belum mangarti.",
+        phonetic: "sah buh-LOOM mah-NGAHR-tee",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tolong ulang satu kali lagi.",
+        phonetic: "TO-long OO-lahng SAH-too KAH-lee LAH-gee",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Samua barapa?",
+        phonetic: "sah-MOO-ah bah-RAH-pah",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Terima kasih, Bu!",
+        phonetic: "teh-REE-mah KAH-see boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Makassar: [
+      {
+        phrase: "Tabe', Pak.",
+        phonetic: "TAH-beh pak",
+        en: "“Excuse me, sir.”",
+        id: "“Permisi, Pak.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+      {
+        phrase: "Kulleja' amminreng pulpen?",
+        phonetic: "kool-LEH-jah ahm-MEEN-reng POOL-pen",
+        en: "“May I borrow a pen?”",
+        id: "“Boleh pinjam pulpen?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Tenapa kupahangi.",
+        phonetic: "teh-NAH-pah koo-pah-HAH-ngee",
+        en: "“I do not understand yet.”",
+        id: "“Saya belum mengerti.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Tulungki' ulanngi sikali pole.",
+        phonetic: "too-LOONG-kee oo-LAHNG-ngee see-KAH-lee PO-leh",
+        en: "“Please repeat that once more.”",
+        id: "“Tolong ulangi sekali lagi.”",
+        tagEn: "Clarifying",
+        tagId: "Mengklarifikasi",
+      },
+      {
+        phrase: "Siapa ngaseng?",
+        phonetic: "see-AH-pah NGAH-seng",
+        en: "“What is the total?”",
+        id: "“Totalnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Tarima kasi, Bu!",
+        phonetic: "tah-REE-mah KAH-see boo",
+        en: "“Thank you, ma’am!”",
+        id: "“Terima kasih, Bu!”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+  };
+
+  let activeDialect = "Indonesia";
+
+  function getUiLang() {
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
+  }
+
+  function renderSchoolPhrases() {
+    const listItems = document.querySelectorAll("main ol > li");
+    if (!listItems.length) return;
+
+    const uiLang = getUiLang();
+    const phrases =
+      schoolPhrasesData[activeDialect] || schoolPhrasesData.Indonesia;
+
+    listItems.forEach((li, idx) => {
+      const item = phrases[idx];
+      if (!item) return;
+
+      const heading = li.querySelector("h3");
+      const metaPs = li.querySelectorAll("div > div > p");
+      const playBtn = li.querySelector("button");
+
+      if (heading) heading.textContent = item.phrase;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+
+      if (playBtn) {
+        playBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (window.playGaliAudio) {
+            window.playGaliAudio(item.phrase, 1, playBtn);
+          }
+        };
+      }
+    });
+  }
+
+  function initSchoolSwitcher() {
+    const btnIndo = document.getElementById("btn-indonesia");
+    const daerahLabel = document.getElementById("daerah-label");
+    const daerahList = document.getElementById("daerah-list");
+
+    if (btnIndo) {
+      btnIndo.addEventListener("click", () => {
+        activeDialect = "Indonesia";
+        renderSchoolPhrases();
+      });
+    }
+
+    if (daerahList) {
+      daerahList.addEventListener("click", () => {
+        setTimeout(() => {
+          const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
+          if (schoolPhrasesData[picked]) {
+            activeDialect = picked;
+            renderSchoolPhrases();
+          }
+        }, 0);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".site-lang__item")) {
+        setTimeout(renderSchoolPhrases, 0);
+      }
+    });
+
+    renderSchoolPhrases();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSchoolSwitcher);
+  } else {
+    initSchoolSwitcher();
+  }
+})();
+(() => {
+  if (!window.location.pathname.includes("food")) return;
+
+  const foodPhrasesData = {
+    Indonesia: [
+      {
+        phrase: "Nggak pedas, ya.",
+        phonetic: "ngGAK puh-DAHS yah",
+        en: "“Not spicy, please.”",
+        id: "“Teu lada, nya.” (Sunda)",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ada yang tanpa daging?",
+        phonetic: "AH-dah yang TAN-pah DAH-ging",
+        en: "“Is there anything without meat?”",
+        id: "“Aya nu teu nganggo daging?” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Saya pesan satu, ya.",
+        phonetic: "SAH-yah puh-SAN SAH-too yah",
+        en: "“I will order one, please.”",
+        id: "“Abdi mesen hiji, nya.” (Sunda)",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ini isinya apa?",
+        phonetic: "EE-nee ee-SEE-nyah AH-pah",
+        en: "“What is in this?”",
+        id: "“Ieu eusina naon?” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Minumnya es teh.",
+        phonetic: "mee-NOOM-nyah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Eueutna és téh.” (Sunda)",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Enak banget!",
+        phonetic: "eh-NAK BANG-et",
+        en: "“This is really good!”",
+        id: "“Raoseun pisan!” (Sunda)",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Minang: [
+      {
+        phrase: "Jan padeh-padeh, yo.",
+        phonetic: "jahn PAH-deh PAH-deh yo",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ado nan indak pakai dagiang?",
+        phonetic: "AH-do nahn EEN-dahk PAH-kai DAH-gee-ahng",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ambo pasan ciek, yo.",
+        phonetic: "AHM-bo PAH-sahn CHEE-ek yo",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Iko isinyo apo?",
+        phonetic: "EE-ko ee-SEE-nyo AH-po",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Minumnyo es teh.",
+        phonetic: "mee-NOOM-nyo es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Lamak bana!",
+        phonetic: "LAH-mahk BAH-nah",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Bali: [
+      {
+        phrase: "Sampunang lalah, nggih.",
+        phonetic: "sahm-POO-nahng LAH-lah nggih",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Wenten sane ten madaging ulam?",
+        phonetic: "WEN-ten SAH-neh ten mah-DAH-geeng OO-lahm",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Tiang mesen siki, nggih.",
+        phonetic: "TEE-ahng MEH-sen SEE-kee nggih",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Niki dagingnyane napi?",
+        phonetic: "NEE-kee dah-geeng-NYAH-neh NAH-pee",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Inumannyane es teh.",
+        phonetic: "ee-noo-mahn-NYAH-neh es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Jaen pesan!",
+        phonetic: "JAH-en PEH-sahn",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Sunda: [
+      {
+        phrase: "Teu lada, nya.",
+        phonetic: "tuh LAH-dah nyah",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Aya nu teu nganggo daging?",
+        phonetic: "AH-yah noo tuh NGAHNG-go DAH-geeng",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Abdi mesen hiji, nya.",
+        phonetic: "AHB-dee MEH-sen HEE-jee nyah",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ieu eusina naon?",
+        phonetic: "EE-yuh uh-SEE-nah NAH-on",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Eueutna és téh.",
+        phonetic: "UH-uht-nah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Raoseun pisan!",
+        phonetic: "rah-O-suhn PEE-sahn",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Bugis: [
+      {
+        phrase: "Aja' mapedde', di.",
+        phonetic: "AH-jah mah-PED-deh dee",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Engka dé' naoloi juku?",
+        phonetic: "ENG-kah deh nah-o-LO-ee JOO-koo",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Maéloka' mappeseng séddi.",
+        phonetic: "mah-EH-lo-kah mahp-PEH-seng SED-dee",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Aga lise'na iye?",
+        phonetic: "AH-gah lee-SEH-nah EE-yeh",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Minunganna es teh.",
+        phonetic: "mee-noo-NGAHN-nah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Macenning ladde'!",
+        phonetic: "mah-CHEN-neeng LAHD-deh",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Jawa: [
+      {
+        phrase: "Mboten pedhes, nggih.",
+        phonetic: "MBO-ten PEH-des nggeeh",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Wonten ingkang tanpa daging?",
+        phonetic: "WON-ten EENG-kahng TAHN-pah DAH-geeng",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Kula pesen setunggal, nggih.",
+        phonetic: "KOO-law PEH-sen seh-TOONG-gahl nggeeh",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Niki isinipun napa?",
+        phonetic: "NEE-kee ee-see-nee-POON NAH-poh",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Unjukanipun es teh.",
+        phonetic: "oon-joo-kah-nee-POON es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Eco sanget!",
+        phonetic: "EH-choh SAH-nget",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Batak: [
+      {
+        phrase: "Unang pedas, da.",
+        phonetic: "OO-nahng PEH-das dah",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Adong do na so mardaging?",
+        phonetic: "AH-dong do nah so mar-DAH-geeng",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Huorder ma sada, da.",
+        phonetic: "hoo-OR-der mah SAH-dah dah",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Aha do isina on?",
+        phonetic: "AH-hah do ee-SEE-nah on",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Siinumonna es teh.",
+        phonetic: "see-ee-noo-MON-nah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Tabo hian!",
+        phonetic: "TAH-bo HEE-ahn",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Betawi: [
+      {
+        phrase: "Kagak pedes, ye.",
+        phonetic: "KAH-gahk PEH-des yeh",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ade nyang kagak pake daging?",
+        phonetic: "AH-deh nyahng KAH-gahk PAH-keh DAH-geeng",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Aye pesen atu, ye.",
+        phonetic: "AH-yeh PEH-sen AH-too yeh",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ini isinye ape?",
+        phonetic: "EE-nee ee-SEE-nyeh AH-peh",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Minumnye es teh.",
+        phonetic: "mee-NOOM-nyeh es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Sedep bener!",
+        phonetic: "SEH-dep BEH-ner",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Banjar: [
+      {
+        phrase: "Kada padas, lah.",
+        phonetic: "KAH-dah PAH-dahs lah",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ada nang kada badaging?",
+        phonetic: "AH-dah nahng KAH-dah bah-DAH-geeng",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ulun pasan sabuting, lah.",
+        phonetic: "OO-loon PAH-sahn sah-BOO-teeng lah",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ngini isinya apa?",
+        phonetic: "NGEE-nee ee-SEE-nyah AH-pah",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Minumnya es teh.",
+        phonetic: "mee-NOOM-nyah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Nyaman banar!",
+        phonetic: "NYAH-mahn BAH-nar",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Papua: [
+      {
+        phrase: "Tra usah pedis, e.",
+        phonetic: "trah OO-sah PEH-dees eh",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ada yang tra pake daging ka?",
+        phonetic: "AH-dah yahng trah PAH-keh DAH-geeng kah",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Sa pesan satu, e.",
+        phonetic: "sah PEH-sahn SAH-too eh",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Ini de pu isi apa?",
+        phonetic: "EE-nee deh poo EE-see AH-pah",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Minumnya es teh.",
+        phonetic: "mee-NOOM-nyah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Enak skali!",
+        phonetic: "EH-nahk SKAH-lee",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+    Makassar: [
+      {
+        phrase: "Teaki' pedisi, di.",
+        phonetic: "teh-AH-kee peh-DEE-see dee",
+        en: "“Not spicy, please.”",
+        id: "“Nggak pedas, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Nia' tena daginna?",
+        phonetic: "nee-AH TEH-nah dah-GEEN-nah",
+        en: "“Is there anything without meat?”",
+        id: "“Ada yang tanpa daging?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Appesangnga' se're.",
+        phonetic: "ahp-PEH-sahng-ngah SEH-reh",
+        en: "“I will order one, please.”",
+        id: "“Saya pesan satu, ya.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Apa lise'na anne?",
+        phonetic: "AH-pah lee-SEH-nah AHN-neh",
+        en: "“What is in this?”",
+        id: "“Ini isinya apa?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Inunganna es teh.",
+        phonetic: "ee-noo-NGAHN-nah es teh",
+        en: "“Iced tea to drink.”",
+        id: "“Minumnya es teh.”",
+        tagEn: "Ordering",
+        tagId: "Memesan",
+      },
+      {
+        phrase: "Nyaman dudu!",
+        phonetic: "NYAH-mahn DOO-doo",
+        en: "“This is really good!”",
+        id: "“Enak banget!”",
+        tagEn: "Praise",
+        tagId: "Pujian",
+      },
+    ],
+  };
+
+  let activeDialect = "Indonesia";
+
+  function getUiLang() {
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
+  }
+
+  function renderFoodPhrases() {
+    const listItems = document.querySelectorAll("main ol > li");
+    if (!listItems.length) return;
+
+    const uiLang = getUiLang();
+    const phrases = foodPhrasesData[activeDialect] || foodPhrasesData.Indonesia;
+
+    listItems.forEach((li, idx) => {
+      const item = phrases[idx];
+      if (!item) return;
+
+      const heading = li.querySelector("h3");
+      const metaPs = li.querySelectorAll("div > div > p");
+      const playBtn = li.querySelector("button");
+
+      if (heading) heading.textContent = item.phrase;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+
+      if (playBtn) {
+        playBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (window.playGaliAudio) {
+            window.playGaliAudio(item.phrase, 1, playBtn);
+          }
+        };
+      }
+    });
+  }
+
+  function initFoodSwitcher() {
+    const btnIndo = document.getElementById("btn-indonesia");
+    const daerahLabel = document.getElementById("daerah-label");
+    const daerahList = document.getElementById("daerah-list");
+
+    if (btnIndo) {
+      btnIndo.addEventListener("click", () => {
+        activeDialect = "Indonesia";
+        renderFoodPhrases();
+      });
+    }
+
+    if (daerahList) {
+      daerahList.addEventListener("click", () => {
+        setTimeout(() => {
+          const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
+          if (foodPhrasesData[picked]) {
+            activeDialect = picked;
+            renderFoodPhrases();
+          }
+        }, 0);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".site-lang__item")) {
+        setTimeout(renderFoodPhrases, 0);
+      }
+    });
+
+    renderFoodPhrases();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFoodSwitcher);
+  } else {
+    initFoodSwitcher();
+  }
+})();
+// --- Switcher 10 Bahasa Daerah Khusus Halaman Minibus ---
+(() => {
+  if (!window.location.pathname.includes("minibus")) return;
+
+  const minibusPhrasesData = {
+    Indonesia: [
+      {
+        phrase: "Kiri, Bang!",
+        phonetic: "KEE-ree bang",
+        en: "“Stop here, please!”",
+        id: "“Kénca, Mang!” (Sunda)",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lewat Pasar Baru?",
+        phonetic: "LEH-wat PAH-sar BAH-roo",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Ngaliwat Pasar Baru teu?” (Sunda)",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Ongkosnya berapa?",
+        phonetic: "ong-KOS-nyah beh-RAH-pah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosna sabaraha?” (Sunda)",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di depan, ya.",
+        phonetic: "TOO-roon dee deh-PAN yah",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di payun, nya.” (Sunda)",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Masih jauh?",
+        phonetic: "MAH-see JAH-ooh",
+        en: "“Is it still far?”",
+        id: "“Masih tebih teu?” (Sunda)",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Permisi, numpang lewat.",
+        phonetic: "per-MEE-see NOOM-pang LEH-wat",
+        en: "“Excuse me, coming through.”",
+        id: "“Punten, ngiring ngalangkung.” (Sunda)",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Minang: [
+      {
+        phrase: "Kida, Da!",
+        phonetic: "KEE-dah dah",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lewaik Pasar Baru?",
+        phonetic: "LEH-waik PAH-sar BAH-roo",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Bara ongkosnyo?",
+        phonetic: "BAH-rah ong-KOS-nyo",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di muko, yo.",
+        phonetic: "TOO-roon dee MOO-ko yo",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Masih jauah?",
+        phonetic: "MAH-seeh jah-OO-ah",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Permisi, numpang lalu.",
+        phonetic: "per-MEE-see NOOM-pahng LAH-loo",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Bali: [
+      {
+        phrase: "Kebot, Bli!",
+        phonetic: "KEH-bot blee",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Ngeliwat Pasar Baru?",
+        phonetic: "ngeh-LEE-waht PAH-sar BAH-roo",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Kuda ongkosne?",
+        phonetic: "KOO-dah ong-KOS-neh",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun ring ajeng, nggih.",
+        phonetic: "TOO-roon reeng AH-jeng nggih",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Kari doh?",
+        phonetic: "KAH-ree doh",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Ampura, ngelintang dumun.",
+        phonetic: "ahm-POO-rah ngeh-LEEN-tahng DOO-moon",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Sunda: [
+      {
+        phrase: "Kénca, Mang!",
+        phonetic: "KEN-chah mahng",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Ngaliwat Pasar Baru teu?",
+        phonetic: "ngah-LEE-waht PAH-sar BAH-roo tuh",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Ongkosna sabaraha?",
+        phonetic: "ong-KOS-nah sah-bah-RAH-hah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di payun, nya.",
+        phonetic: "TOO-roon dee PAH-yoon nyah",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Masih tebih teu?",
+        phonetic: "MAH-seeh TEH-beeh tuh",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Punten, ngiring ngalangkung.",
+        phonetic: "POON-ten NGEE-reeng ngah-LAHNG-koong",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Bugis: [
+      {
+        phrase: "Kairi, Daeng!",
+        phonetic: "kah-EE-ree DAH-eng",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lalo ri Pasar Baru?",
+        phonetic: "LAH-lo ree PAH-sar BAH-roo",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Siaga ongkosna?",
+        phonetic: "see-AH-gah ong-KOS-nah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Nono' ri olo, di.",
+        phonetic: "NO-no ree O-lo dee",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Mabéla mupa?",
+        phonetic: "mah-BEH-lah MOO-pah",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Tabe', lao riolo.",
+        phonetic: "TAH-beh LAH-oh ree-O-lo",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Jawa: [
+      {
+        phrase: "Kiri, Mas!",
+        phonetic: "KEE-ree mahs",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Liwat Pasar Baru mboten?",
+        phonetic: "LEE-waht PAH-sar BAH-roo MBO-ten",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Ongkosipun pinten?",
+        phonetic: "ong-ko-see-POON PEEN-ten",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Mandhap ngajeng, nggih.",
+        phonetic: "MAHN-dahp NGAH-jeng nggeeh",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Taksih tebih?",
+        phonetic: "TAHK-seeh TEH-beeh",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Nuwun sewu, ndherek langkung.",
+        phonetic: "NOO-woon SEH-woo NDEH-rek LAHNG-koong",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Batak: [
+      {
+        phrase: "Hambirang, Bang!",
+        phonetic: "hahm-BEE-rahng bang",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Mamolus Pasar Baru do on?",
+        phonetic: "mah-MO-loos PAH-sar BAH-roo do on",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Sadia ongkosna?",
+        phonetic: "SAH-dee-ah ong-KOS-nah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di jolo, da.",
+        phonetic: "TOO-roon dee JO-lo dah",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Dao dope?",
+        phonetic: "DAH-oh DO-peh",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Santabi, mamolus jolo.",
+        phonetic: "sahn-TAH-bee mah-MO-loos JO-lo",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Betawi: [
+      {
+        phrase: "Kiri, Bang!",
+        phonetic: "KEE-ree bang",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lewat Pasar Baru kagak?",
+        phonetic: "LEH-waht PAH-sar BAH-roo KAH-gahk",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Ongkosnye berapaan?",
+        phonetic: "ong-KOS-nyeh beh-RAH-pah-ahn",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di depan, ye.",
+        phonetic: "TOO-roon dee deh-PAHN yeh",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Masih jauh kagak?",
+        phonetic: "MAH-seeh JAH-ooh KAH-gahk",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Permisi ye, numpang lewat.",
+        phonetic: "per-MEE-see yeh NOOM-pahng LEH-waht",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Banjar: [
+      {
+        phrase: "Kiwa, Mang!",
+        phonetic: "KEE-wah mahng",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lalu Pasar Baru lah?",
+        phonetic: "LAH-loo PAH-sar BAH-roo lah",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Barapa ongkosnya?",
+        phonetic: "bah-RAH-pah ong-KOS-nyah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di hadapan, lah.",
+        phonetic: "TOO-roon dee hah-DAH-pahn lah",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Masih jauh kah?",
+        phonetic: "MAH-seeh JAH-ooh kah",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Permisi, umpat lalu lah.",
+        phonetic: "per-MEE-see OOM-paht LAH-loo lah",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Papua: [
+      {
+        phrase: "Kiri, Kaka!",
+        phonetic: "KEE-ree KAH-kah",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lewat Pasar Baru ka?",
+        phonetic: "LEH-waht PAH-sar BAH-roo kah",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Ongkos berapa?",
+        phonetic: "ong-KOS beh-RAH-pah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Turun di depan situ, e.",
+        phonetic: "TOO-roon dee deh-PAHN SEE-too eh",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Masih jauh ka?",
+        phonetic: "MAH-seeh JAH-ooh kah",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Permisi e, numpang lewat.",
+        phonetic: "per-MEE-see eh NOOM-pahng LEH-waht",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+    Makassar: [
+      {
+        phrase: "Kairi, Daeng!",
+        phonetic: "kah-EE-ree DAH-eng",
+        en: "“Stop here, please!”",
+        id: "“Kiri, Bang!”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Lalo ri Pasar Baru ji?",
+        phonetic: "LAH-lo ree PAH-sar BAH-roo jee",
+        en: "“Do you pass Pasar Baru?”",
+        id: "“Lewat Pasar Baru?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Siapa ongkosna?",
+        phonetic: "see-AH-pah ong-KOS-nah",
+        en: "“How much is the fare?”",
+        id: "“Ongkosnya berapa?”",
+        tagEn: "Paying",
+        tagId: "Membayar",
+      },
+      {
+        phrase: "Naung ri dallekang, di.",
+        phonetic: "NAH-oong ree dahl-LEH-kahng dee",
+        en: "“Getting off just ahead, please.”",
+        id: "“Turun di depan, ya.”",
+        tagEn: "Stopping",
+        tagId: "Berhenti",
+      },
+      {
+        phrase: "Bellaija?",
+        phonetic: "bel-LAH-ee-jah",
+        en: "“Is it still far?”",
+        id: "“Masih jauh?”",
+        tagEn: "Route",
+        tagId: "Rute",
+      },
+      {
+        phrase: "Tabe', lalo riolo.",
+        phonetic: "TAH-beh LAH-lo ree-O-lo",
+        en: "“Excuse me, coming through.”",
+        id: "“Permisi, numpang lewat.”",
+        tagEn: "Politeness",
+        tagId: "Kesopanan",
+      },
+    ],
+  };
+
+  let activeDialect = "Indonesia";
+
+  function getUiLang() {
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
+  }
+
+  function renderMinibusPhrases() {
+    const listItems = document.querySelectorAll("main ol > li");
+    if (!listItems.length) return;
+
+    const uiLang = getUiLang();
+    const phrases =
+      minibusPhrasesData[activeDialect] || minibusPhrasesData.Indonesia;
+
+    listItems.forEach((li, idx) => {
+      const item = phrases[idx];
+      if (!item) return;
+
+      const heading = li.querySelector("h3");
+      const metaPs = li.querySelectorAll("div > div > p");
+      const playBtn = li.querySelector("button");
+
+      if (heading) heading.textContent = item.phrase;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+
+      if (playBtn) {
+        playBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (window.playGaliAudio) {
+            window.playGaliAudio(item.phrase, 1, playBtn);
+          }
+        };
+      }
+    });
+  }
+
+  function initMinibusSwitcher() {
+    const btnIndo = document.getElementById("btn-indonesia");
+    const daerahLabel = document.getElementById("daerah-label");
+    const daerahList = document.getElementById("daerah-list");
+
+    if (btnIndo) {
+      btnIndo.addEventListener("click", () => {
+        activeDialect = "Indonesia";
+        renderMinibusPhrases();
+      });
+    }
+
+    if (daerahList) {
+      daerahList.addEventListener("click", () => {
+        setTimeout(() => {
+          const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
+          if (minibusPhrasesData[picked]) {
+            activeDialect = picked;
+            renderMinibusPhrases();
+          }
+        }, 0);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".site-lang__item")) {
+        setTimeout(renderMinibusPhrases, 0);
+      }
+    });
+
+    renderMinibusPhrases();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMinibusSwitcher);
+  } else {
+    initMinibusSwitcher();
+  }
+})();
+
+(() => {
+  if (!window.location.pathname.includes("emergency")) return;
+
+  const emergencyPhrasesData = {
+    Indonesia: [
+      {
+        phrase: "Tolong!",
+        phonetic: "TO-long",
+        en: "“Help!”",
+        id: "“Tulung!” (Sunda)",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Saya butuh bantuan.",
+        phonetic: "SAH-yah BOO-tooh ban-TOO-an",
+        en: "“I need help.”",
+        id: "“Abdi peryogi bantosan.” (Sunda)",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Rumah sakit di mana?",
+        phonetic: "ROO-mah SAH-kit dee MAH-nah",
+        en: "“Where is the hospital?”",
+        id: "“Di mana rumah sakit?” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Panggil polisi, tolong.",
+        phonetic: "PANG-gil po-LEE-see TO-long",
+        en: "“Call the police, please.”",
+        id: "“Punten saurkeun pulisi.” (Sunda)",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Saya tersesat.",
+        phonetic: "SAH-yah ter-seh-SAT",
+        en: "“I am lost.”",
+        id: "“Abdi kasasar.” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomor ini.",
+        phonetic: "hoo-BOO-ngee NO-mor EE-nee",
+        en: "“Call this number.”",
+        id: "“Hubungi nomer ieu.” (Sunda)",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Minang: [
+      {
+        phrase: "Tolong!",
+        phonetic: "TO-long",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Ambo paralu bantuan.",
+        phonetic: "AHM-bo pah-RAH-loo ban-TOO-an",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Dima rumah sakik?",
+        phonetic: "dee-MAH ROO-mah SAH-kik",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Panggia polisi, tolong.",
+        phonetic: "PANG-gee-ah po-LEE-see TO-long",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Ambo tasesek.",
+        phonetic: "AHM-bo tah-SEH-sek",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomo iko.",
+        phonetic: "hoo-BOO-ngee NO-mo EE-ko",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Bali: [
+      {
+        phrase: "Tulung!",
+        phonetic: "TOO-loong",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Tiang perlu bantuan.",
+        phonetic: "TEE-ahng PER-loo ban-TOO-an",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Ring dija wenten rumah sakit?",
+        phonetic: "reeng DEE-jah WEN-ten ROO-mah SAH-kit",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Kaukin polisi, tulung.",
+        phonetic: "KOW-keen po-LEE-see TOO-loong",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Tiang paling.",
+        phonetic: "TEE-ahng PAH-leeng",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungin nomer niki.",
+        phonetic: "hoo-BOO-ngeen NO-mer NEE-kee",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Sunda: [
+      {
+        phrase: "Tulung!",
+        phonetic: "TOO-loong",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Abdi peryogi bantosan.",
+        phonetic: "AHB-dee per-YO-gee ban-TO-sahn",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Di mana rumah sakit?",
+        phonetic: "dee MAH-nah ROO-mah SAH-kit",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Punten saurkeun pulisi.",
+        phonetic: "POON-ten sah-OOR-kuhn poo-LEE-see",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Abdi kasasar.",
+        phonetic: "AHB-dee kah-SAH-sahr",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomer ieu.",
+        phonetic: "hoo-BOO-ngee NO-mer EE-yuh",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Bugis: [
+      {
+        phrase: "Tulung!",
+        phonetic: "TOO-loong",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Paralluka' tulung.",
+        phonetic: "pah-rahl-LOO-kah TOO-loong",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Kega monro rumah sakit?",
+        phonetic: "KEH-gah MON-ro ROO-mah SAH-kit",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Ollingi polisi, tulung.",
+        phonetic: "ol-LEE-ngee po-LEE-see TOO-loong",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Pusaka'!",
+        phonetic: "poo-SAH-kah",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomo' iyaé.",
+        phonetic: "hoo-BOO-ngee NO-mo ee-YAH-eh",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Jawa: [
+      {
+        phrase: "Tulung!",
+        phonetic: "TOO-loong",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Kula betah pitulungan.",
+        phonetic: "KOO-law BEH-tah pee-too-LOO-ngahn",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Rumah sakit wonten pundi?",
+        phonetic: "ROO-mah SAH-kit WON-ten POON-dee",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Timbali polisi, nyuwun tulung.",
+        phonetic: "teem-BAH-lee po-LEE-see NYOO-woon TOO-loong",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Kula kesasar.",
+        phonetic: "KOO-law keh-SAH-sahr",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomer niki.",
+        phonetic: "hoo-BOO-ngee NO-mer NEE-kee",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Batak: [
+      {
+        phrase: "Urupi jolo!",
+        phonetic: "oo-ROO-pee JO-lo",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Porlu au pangurupion.",
+        phonetic: "POR-loo ow pah-ngoo-roo-PEE-on",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Didia do rumah sakit?",
+        phonetic: "dee-DEE-ah do ROO-mah SAH-kit",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Jou polisi, tolong.",
+        phonetic: "joh-OO po-LEE-see TO-long",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Liluan au.",
+        phonetic: "lee-LOO-ahn ow",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomer on.",
+        phonetic: "hoo-BOO-ngee NO-mer on",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Betawi: [
+      {
+        phrase: "Tolongin dong!",
+        phonetic: "to-LO-ngeen dong",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Gue butuh bantuan nih.",
+        phonetic: "goo-WEH BOO-tooh ban-TOO-an neeh",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Rumah sakit di mane ye?",
+        phonetic: "ROO-mah SAH-kit dee MAH-neh yeh",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Panggilin polisi, tolong.",
+        phonetic: "pang-GEE-leen po-LEE-see TO-long",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Gue nyasar nih.",
+        phonetic: "goo-WEH NYAH-sahr neeh",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Telepon nomer ini ye.",
+        phonetic: "teh-leh-PON NO-mer EE-nee yeh",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Banjar: [
+      {
+        phrase: "Tulung!",
+        phonetic: "TOO-loong",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Ulun parlu bantuan.",
+        phonetic: "OO-loon PAR-loo ban-TOO-an",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Di mana rumah sakit?",
+        phonetic: "dee MAH-nah ROO-mah SAH-kit",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Kiyau polisi, tulung.",
+        phonetic: "KEE-yow po-LEE-see TOO-loong",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Ulun tasasar.",
+        phonetic: "OO-loon tah-SAH-sahr",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomer ngini.",
+        phonetic: "hoo-BOO-ngee NO-mer NGEE-nee",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Papua: [
+      {
+        phrase: "Tolong e!",
+        phonetic: "TO-long eh",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Sa butuh bantuan ini.",
+        phonetic: "sah BOO-tooh ban-TOO-an EE-nee",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Rumah sakit ada di mana?",
+        phonetic: "ROO-mah SAH-kit AH-dah dee MAH-nah",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Panggil polisi dulu, tolong.",
+        phonetic: "PANG-gil po-LEE-see DOO-loo TO-long",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Sa su tersesat.",
+        phonetic: "sah soo ter-seh-SAT",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomor ini e.",
+        phonetic: "hoo-BOO-ngee NO-mor EE-nee eh",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+    Makassar: [
+      {
+        phrase: "Bantu'ma'!",
+        phonetic: "BAHN-too-mah",
+        en: "“Help!”",
+        id: "“Tolong!”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Parallua' bantuyang.",
+        phonetic: "pah-rahl-LOO-ah ban-TOO-yahng",
+        en: "“I need help.”",
+        id: "“Saya butuh bantuan.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Kemae rumah sakika?",
+        phonetic: "keh-MAH-eh ROO-mah sah-KEE-kah",
+        en: "“Where is the hospital?”",
+        id: "“Rumah sakit di mana?”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Kio'i polisi, tulung.",
+        phonetic: "kee-OH-ee po-LEE-see TOO-loong",
+        en: "“Call the police, please.”",
+        id: "“Panggil polisi, tolong.”",
+        tagEn: "Urgent",
+        tagId: "Mendesak",
+      },
+      {
+        phrase: "Lappasa'ma' ri aganga.",
+        phonetic: "lahp-pah-SAH-mah ree ah-GAHNG-ah",
+        en: "“I am lost.”",
+        id: "“Saya tersesat.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+      {
+        phrase: "Hubungi nomo' anne.",
+        phonetic: "hoo-BOO-ngee NO-mo AHN-neh",
+        en: "“Call this number.”",
+        id: "“Hubungi nomor ini.”",
+        tagEn: "Asking",
+        tagId: "Bertanya",
+      },
+    ],
+  };
+
+  let activeDialect = "Indonesia";
+
+  function getUiLang() {
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
+  }
+
+  function renderEmergencyPhrases() {
+    const listItems = document.querySelectorAll("main ol > li");
+    if (!listItems.length) return;
+
+    const uiLang = getUiLang();
+    const phrases =
+      emergencyPhrasesData[activeDialect] || emergencyPhrasesData.Indonesia;
+
+    listItems.forEach((li, idx) => {
+      const item = phrases[idx];
+      if (!item) return;
+
+      const heading = li.querySelector("h3");
+      const metaPs = li.querySelectorAll("div > div > p");
+      const playBtn = li.querySelector("button");
+
+      if (heading) heading.textContent = item.phrase;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+
+      if (playBtn) {
+        playBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (window.playGaliAudio) {
+            window.playGaliAudio(item.phrase, 1, playBtn);
+          }
+        };
+      }
+    });
+  }
+
+  function initEmergencySwitcher() {
+    const btnIndo = document.getElementById("btn-indonesia");
+    const daerahLabel = document.getElementById("daerah-label");
+    const daerahList = document.getElementById("daerah-list");
+
+    if (btnIndo) {
+      btnIndo.addEventListener("click", () => {
+        activeDialect = "Indonesia";
+        renderEmergencyPhrases();
+      });
+    }
+
+    if (daerahList) {
+      daerahList.addEventListener("click", () => {
+        setTimeout(() => {
+          const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
+          if (emergencyPhrasesData[picked]) {
+            activeDialect = picked;
+            renderEmergencyPhrases();
+          }
+        }, 0);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".site-lang__item")) {
+        setTimeout(renderEmergencyPhrases, 0);
+      }
+    });
+
+    renderEmergencyPhrases();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initEmergencySwitcher);
+  } else {
+    initEmergencySwitcher();
   }
 })();
