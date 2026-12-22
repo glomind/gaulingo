@@ -59,8 +59,7 @@ const translations = {
     how_step2_title: 'Listen <span class="max-md:hidden">& repeat</span>',
     how_step2_desc: "Play it, slow it down if you need, then say it out loud.",
     how_step3_title: 'Ask <span class="max-md:hidden">Gali</span>',
-    how_step3_desc:
-      "Short rounds to make it stick, plus the manners behind it.",
+    how_step3_desc: "Stuck? Ask how to say it, or whether it sounds polite.",
     how_panel_step1: "STEP 1 · PICK YOUR PLACE",
     how_panel_title: "Where are you today?",
     cat_shop: "Local Shop",
@@ -235,14 +234,14 @@ const translations = {
     how_title_1: "Tiga langkah untuk mulai ",
     how_title_2: "NGOBROL",
     how_desc: "Mulai dari kiri. Setiap langkah hanya butuh beberapa detik.",
-    how_step1_title: "Pilih tempatmu",
+    how_step1_title: 'Pilih <span class="max-md:hidden">tempatmu</span>',
     how_step1_desc:
       "Warung, sekolah, angkot — pilih situasi di mana kamu berada.",
-    how_step2_title: "Dengarkan & ulangi",
+    how_step2_title: 'Dengarkan <span class="max-md:hidden">& ulangi</span>',
     how_step2_desc: "Putar, perlambat jika perlu, lalu ucapkan dengan lantang.",
-    how_step3_title: "Kuis bersama Gali",
+    how_step3_title: 'Tanya <span class="max-md:hidden">Gali</span>',
     how_step3_desc:
-      "Ronde singkat agar lebih ingat, plus tata krama di baliknya.",
+      "Bingung? Tanya saja cara mengatakannya, atau apakah terdengar sopan.",
     how_panel_step1: "LANGKAH 1 · PILIH TEMPATMU",
     how_panel_title: "Kamu lagi di mana hari ini?",
     cat_shop: "Warung",
@@ -3592,7 +3591,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let galiAudioUrl = null;
   let galiAudioPlayer = null;
 
-      async function playGaliAudio(text, rateOrButton = 1, maybeButton = null) {
+  async function playGaliAudio(text, rateOrButton = 1, maybeButton = null) {
     if (!text) return;
 
     let rate = 1;
@@ -3664,7 +3663,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-    async function tanyaGeminiGali(userMessage, historyArray) {
+  async function tanyaGeminiGali(userMessage, historyArray) {
     const lang = localStorage.getItem("gaulingo_lang") || "en";
 
     historyArray.push({
@@ -3781,7 +3780,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-    function ensureGaliChatUI() {
+  function ensureGaliChatUI() {
     const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
 
     if (!document.getElementById("gali-floating-trigger")) {
@@ -4021,7 +4020,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const kirimPesanKe = async (container, text, isDrawer = false) => {
       if (!container || !text.trim()) return;
 
-            if (isDrawer && !drawerHasMessages) {
+      if (isDrawer && !drawerHasMessages) {
         drawerHasMessages = true;
         const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
         container.innerHTML = `
@@ -4320,7 +4319,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         startMediaRecorder();
         return;
-
       }
     });
 
@@ -4384,9 +4382,7 @@ document.addEventListener("DOMContentLoaded", () => {
     list.querySelectorAll(".daerah-item").forEach((item) => {
       const active = isDaerah && item.dataset.lang === currentLang;
       item.className = `daerah-item w-full text-left px-3 py-2.5 rounded-xl text-sm flex items-center justify-between transition-colors cursor-pointer ${
-        active
-          ? "bg-nila text-white shadow-xs"
-          : "text-nila hover:bg-nila/5"
+        active ? "bg-nila text-white shadow-xs" : "text-nila hover:bg-nila/5"
       }`;
       item.querySelector(".lang-name").className =
         `lang-name ${active ? "font-semibold" : "font-medium"}`;
@@ -4433,7 +4429,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sit_count_6: "6 situations",
       sort_most_used: "Most used",
       sort_alphabetical: "Alphabetical (A-Z)",
-      sort_newest: "Newest"
+      sort_newest: "Newest",
     },
     id: {
       filter_all: "Semua",
@@ -4443,13 +4439,17 @@ document.addEventListener("DOMContentLoaded", () => {
       sit_count_6: "6 situasi",
       sort_most_used: "Paling sering",
       sort_alphabetical: "Abjad (A-Z)",
-      sort_newest: "Terbaru"
-    }
+      sort_newest: "Terbaru",
+    },
   };
 
   function getActiveLang() {
-    const activeBtn = document.querySelector('.site-lang__item[aria-pressed="true"]');
-    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID" ? "id" : "en";
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
   }
 
   function applySitFilterLang(lang = getActiveLang()) {
@@ -4478,7 +4478,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (countEl) {
       const numMatch = countEl.textContent.match(/\d+/);
       const total = numMatch ? numMatch[0] : "6";
-      countEl.textContent = lang === "id" ? `${total} situasi` : `${total} situations`;
+      countEl.textContent =
+        lang === "id" ? `${total} situasi` : `${total} situations`;
     }
   }
 
@@ -4511,7 +4512,7 @@ document.addEventListener("DOMContentLoaded", () => {
     applySitFilterLang();
   }
 })();
-  (() => {
+(() => {
   const stallPhrasesData = {
     Indonesia: [
       {
@@ -4520,7 +4521,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Sabaraha hargana?” (Sunda)",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Boleh kurang?",
@@ -4528,7 +4529,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Tiasa kirang?” (Sunda)",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Saya mau yang ini.",
@@ -4536,7 +4537,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Abdi hoyong nu ieu.” (Sunda)",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Nggak pedas, ya.",
@@ -4544,7 +4545,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Teu lada, nya.” (Sunda)",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Totalnya berapa?",
@@ -4552,7 +4553,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Jumlahna sabaraha?” (Sunda)",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Terima kasih, Bu!",
@@ -4560,8 +4561,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Hatur nuhun, Bu!” (Sunda)",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Sunda: [
       {
@@ -4570,7 +4571,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Tiasa kirang?",
@@ -4578,7 +4579,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Abdi hoyong nu ieu.",
@@ -4586,7 +4587,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Teu lada, nya.",
@@ -4594,7 +4595,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Jumlahna sabaraha?",
@@ -4602,7 +4603,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Hatur nuhun, Bu!",
@@ -4610,8 +4611,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Jawa: [
       {
@@ -4620,7 +4621,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Saged kirang?",
@@ -4628,7 +4629,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Kula badhe ingkang niki.",
@@ -4636,7 +4637,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Mboten pedhes, nggih.",
@@ -4644,7 +4645,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Sedaya pinten?",
@@ -4652,7 +4653,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Matur nuwun, Bu!",
@@ -4660,8 +4661,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Minang: [
       {
@@ -4670,7 +4671,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Buliah kurang?",
@@ -4678,7 +4679,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Ambo nio nan iko.",
@@ -4686,7 +4687,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Indak padeh, yo.",
@@ -4694,7 +4695,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Bara kasadonyo?",
@@ -4702,7 +4703,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Tarimo kasih, Bu!",
@@ -4710,8 +4711,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Bali: [
       {
@@ -4720,7 +4721,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Dados kirangin?",
@@ -4728,7 +4729,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Tiang kayun sane niki.",
@@ -4736,7 +4737,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Ten lalah, nggih.",
@@ -4744,7 +4745,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Kuda sami?",
@@ -4752,7 +4753,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Suksma, Bu!",
@@ -4760,8 +4761,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Betawi: [
       {
@@ -4770,7 +4771,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Boleh kurang kagak?",
@@ -4778,7 +4779,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Aye mau nyang ini.",
@@ -4786,7 +4787,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Kagak pedes, ye.",
@@ -4794,7 +4795,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Semuanya berapaan?",
@@ -4802,7 +4803,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Makasih ye, Mpok!",
@@ -4810,8 +4811,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Batak: [
       {
@@ -4820,7 +4821,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Boi do morot?",
@@ -4828,7 +4829,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Na on do na huallang.",
@@ -4836,7 +4837,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Unang pola pedas, da.",
@@ -4844,7 +4845,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Sadia sude?",
@@ -4852,7 +4853,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Mauliate, Inang!",
@@ -4860,8 +4861,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Bugis: [
       {
@@ -4870,7 +4871,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Weddingngi rikurang?",
@@ -4878,7 +4879,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Iyae uelo.",
@@ -4886,7 +4887,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Aja mapeddi, di.",
@@ -4894,7 +4895,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Siaga maneng?",
@@ -4902,7 +4903,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Tarima kasi, Indo!",
@@ -4910,8 +4911,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Banjar: [
       {
@@ -4920,7 +4921,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Kawa kurang lah?",
@@ -4928,7 +4929,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Ulun handak nang ini.",
@@ -4936,7 +4937,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Kada padas, lah.",
@@ -4944,7 +4945,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Barapa samunyaan?",
@@ -4952,7 +4953,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Tarima kasih, Acil!",
@@ -4960,8 +4961,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Papua: [
       {
@@ -4970,7 +4971,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Bisa kurang ka?",
@@ -4978,7 +4979,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Sa mau yang ini.",
@@ -4986,7 +4987,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Tra usah pedis, e.",
@@ -4994,7 +4995,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Semua berapa?",
@@ -5002,7 +5003,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Terima kasih, Mama!",
@@ -5010,8 +5011,8 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
+        tagId: "Kesopanan",
+      },
     ],
     Makassar: [
       {
@@ -5020,7 +5021,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“How much is this?”",
         id: "“Berapa harganya?”",
         tagEn: "Asking price",
-        tagId: "Menanyakan harga"
+        tagId: "Menanyakan harga",
       },
       {
         phrase: "Kullei nikurangi?",
@@ -5028,7 +5029,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Can it be cheaper?”",
         id: "“Boleh kurang?”",
         tagEn: "Bargaining",
-        tagId: "Menawar"
+        tagId: "Menawar",
       },
       {
         phrase: "Kueroki anne.",
@@ -5036,7 +5037,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“I would like this one.”",
         id: "“Saya mau yang ini.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Teaki pedisi, di.",
@@ -5044,7 +5045,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Not spicy, please.”",
         id: "“Nggak pedas, ya.”",
         tagEn: "Ordering",
-        tagId: "Memesan"
+        tagId: "Memesan",
       },
       {
         phrase: "Siapa ngaseng?",
@@ -5052,7 +5053,7 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“What is the total?”",
         id: "“Totalnya berapa?”",
         tagEn: "Paying",
-        tagId: "Membayar"
+        tagId: "Membayar",
       },
       {
         phrase: "Tarima kasi, Daeng!",
@@ -5060,9 +5061,9 @@ document.addEventListener("DOMContentLoaded", () => {
         en: "“Thank you, ma’am!”",
         id: "“Terima kasih, Bu!”",
         tagEn: "Politeness",
-        tagId: "Kesopanan"
-      }
-    ]
+        tagId: "Kesopanan",
+      },
+    ],
   };
 
   const regionSubtitles = {
@@ -5076,7 +5077,7 @@ document.addEventListener("DOMContentLoaded", () => {
       Betawi: "Jakarta",
       Banjar: "South Kalimantan",
       Papua: "Papua",
-      Makassar: "South Sulawesi"
+      Makassar: "South Sulawesi",
     },
     id: {
       Minang: "Sumatra Barat",
@@ -5088,8 +5089,8 @@ document.addEventListener("DOMContentLoaded", () => {
       Betawi: "Jakarta",
       Banjar: "Kalimantan Selatan",
       Papua: "Papua",
-      Makassar: "Sulawesi Selatan"
-    }
+      Makassar: "Sulawesi Selatan",
+    },
   };
 
   const uiDict = {
@@ -5104,7 +5105,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sort_newest: "Newest",
       stall_crumb: "Stall",
       stall_hero_title: "Stall",
-      stall_hero_desc: "The small shop on every corner. Snacks, drinks, a quick chat, and the price you ask for yourself.",
+      stall_hero_desc:
+        "The small shop on every corner. Snacks, drinks, a quick chat, and the price you ask for yourself.",
       stall_pill_phrases: "6 phrases",
       stall_pill_langs: "Indonesian + 10 local languages",
       stall_pill_time: "About 4 minutes",
@@ -5112,11 +5114,14 @@ document.addEventListener("DOMContentLoaded", () => {
       stall_local_lang: "Local Language",
       stall_tips_label: "CULTURE TIPS",
       stall_tip1_title: "Use your right hand",
-      stall_tip1_desc:  "Give and take money or goods with your right hand. The left hand is considered impolite.",
+      stall_tip1_desc:
+        "Give and take money or goods with your right hand. The left hand is considered impolite.",
       stall_tip2_title: "Bargain, but gently",
-      stall_tip2_desc: "Asking for a lower price is normal at a traditional market. At a minimarket the price is fixed.",
+      stall_tip2_desc:
+        "Asking for a lower price is normal at a traditional market. At a minimarket the price is fixed.",
       stall_stuck_title: "Stuck on one of these?",
-      stall_stuck_desc: "Ask Gali how to say it your way, or whether it sounds polite.",
+      stall_stuck_desc:
+        "Ask Gali how to say it your way, or whether it sounds polite.",
       stall_stuck_btn: "Ask Gali",
       stall_also_label: "ALSO USEFUL HERE",
       stall_also1_title: "FOOD",
@@ -5136,12 +5141,15 @@ document.addEventListener("DOMContentLoaded", () => {
       stall_next_title: "School",
       school_crumb: "School",
       school_hero_title: "School",
-      school_hero_desc: "In class and in the hallway. Teachers, classmates, and the words that keep it polite.",
+      school_hero_desc:
+        "In class and in the hallway. Teachers, classmates, and the words that keep it polite.",
       school_list_heading: "Phrases for school",
       school_tip1_title: "Use Pak and Bu",
-      school_tip1_desc: "Address any teacher as Pak for a man or Bu for a woman. A first name on its own sounds rude.",
+      school_tip1_desc:
+        "Address any teacher as Pak for a man or Bu for a woman. A first name on its own sounds rude.",
       school_tip2_title: "Say permisi to leave",
-      school_tip2_desc: "Say permisi before stepping out of a classroom, even in the middle of a lesson.",
+      school_tip2_desc:
+        "Say permisi before stepping out of a classroom, even in the middle of a lesson.",
       school_also1_title: "Small Talk",
       school_also1_desc: "Meeting classmates",
       school_also2_title: "STALL",
@@ -5150,7 +5158,6 @@ document.addEventListener("DOMContentLoaded", () => {
       school_also3_desc: "Lunch after class",
       school_prev_title: "Stall",
       school_next_title: "Minibus",
-
     },
     id: {
       filter_all: "Semua",
@@ -5163,7 +5170,8 @@ document.addEventListener("DOMContentLoaded", () => {
       sort_newest: "Terbaru",
       stall_crumb: "Warung",
       stall_hero_title: "Warung",
-      stall_hero_desc: "Toko kecil di setiap sudut jalan. Camilan, minuman, obrolan singkat, dan menawar harga sendiri.",
+      stall_hero_desc:
+        "Toko kecil di setiap sudut jalan. Camilan, minuman, obrolan singkat, dan menawar harga sendiri.",
       stall_pill_phrases: "6 frasa",
       stall_pill_langs: "Bahasa Indonesia + 10 bahasa daerah",
       stall_pill_time: "Sekitar 4 menit",
@@ -5171,11 +5179,14 @@ document.addEventListener("DOMContentLoaded", () => {
       stall_local_lang: "Bahasa Daerah",
       stall_tips_label: "TIPS BUDAYA",
       stall_tip1_title: "Gunakan tangan kanan",
-      stall_tip1_desc: "Berikan dan terima uang atau barang dengan tangan kanan. Tangan kiri dianggap kurang sopan.",
+      stall_tip1_desc:
+        "Berikan dan terima uang atau barang dengan tangan kanan. Tangan kiri dianggap kurang sopan.",
       stall_tip2_title: "Menawar dengan ramah",
-      stall_tip2_desc: "Menawar harga adalah hal wajar di pasar tradisional. Di minimarket, harganya sudah pas.",
+      stall_tip2_desc:
+        "Menawar harga adalah hal wajar di pasar tradisional. Di minimarket, harganya sudah pas.",
       stall_stuck_title: "Bingung sama salah satunya?",
-      stall_stuck_desc: "Tanya Gali cara mengucapkannya dengan gayamu, atau apakah sudah terdengar sopan.",
+      stall_stuck_desc:
+        "Tanya Gali cara mengucapkannya dengan gayamu, atau apakah sudah terdengar sopan.",
       stall_stuck_btn: "Tanya Gali",
       stall_also_label: "BERGUNA JUGA DI SINI",
       stall_also1_title: "MAKANAN",
@@ -5191,16 +5202,19 @@ document.addEventListener("DOMContentLoaded", () => {
       stall_hero_title: "Warung",
       sit_badge_popular: "Paling populer",
       stall_hero_title: "Warung",
-        sit_badge_popular: "Paling populer",
+      sit_badge_popular: "Paling populer",
       stall_next_title: "Sekolah",
       school_crumb: "Sekolah",
       school_hero_title: "Sekolah",
-      school_hero_desc: "Di kelas dan di lorong sekolah. Guru, teman sekelas, dan kata-kata sopan yang dipakai.",
+      school_hero_desc:
+        "Di kelas dan di lorong sekolah. Guru, teman sekelas, dan kata-kata sopan yang dipakai.",
       school_list_heading: "Frasa di sekolah",
       school_tip1_title: "Panggil Pak dan Bu",
-      school_tip1_desc: "Sapa guru laki-laki dengan Pak dan guru perempuan dengan Bu. Memanggil nama langsung dianggap tidak sopan.",
+      school_tip1_desc:
+        "Sapa guru laki-laki dengan Pak dan guru perempuan dengan Bu. Memanggil nama langsung dianggap tidak sopan.",
       school_tip2_title: "Ucapkan permisi saat keluar",
-      school_tip2_desc: "Ucapkan permisi sebelum melangkah keluar kelas, meskipun di tengah pelajaran.",
+      school_tip2_desc:
+        "Ucapkan permisi sebelum melangkah keluar kelas, meskipun di tengah pelajaran.",
       school_also1_title: "Obrolan Ringan",
       school_also1_desc: "Kenalan dengan teman sekelas",
       school_also2_title: "WARUNG",
@@ -5209,14 +5223,18 @@ document.addEventListener("DOMContentLoaded", () => {
       school_also3_desc: "Makan siang sepulang sekolah",
       school_prev_title: "Warung",
       school_next_title: "Angkot",
-    }
+    },
   };
 
   let activeDialect = "Indonesia";
 
   function getActiveUiLang() {
-    const activeBtn = document.querySelector('.site-lang__item[aria-pressed="true"]');
-    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID" ? "id" : "en";
+    const activeBtn = document.querySelector(
+      '.site-lang__item[aria-pressed="true"]',
+    );
+    return activeBtn && activeBtn.textContent.trim().toUpperCase() === "ID"
+      ? "id"
+      : "en";
   }
 
   function renderStallPhrases() {
@@ -5224,7 +5242,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!listItems.length) return;
 
     const uiLang = getActiveUiLang();
-    const phrases = stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
+    const phrases =
+      stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
 
     listItems.forEach((li, idx) => {
       const item = phrases[idx];
@@ -5235,9 +5254,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const playBtn = li.querySelector("button");
 
       if (heading) heading.textContent = item.phrase;
-      if (metaPs[0]) metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
       if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-      if (metaPs[2]) metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
       if (playBtn) {
         playBtn.onclick = (e) => {
           e.stopPropagation();
@@ -5247,38 +5268,40 @@ document.addEventListener("DOMContentLoaded", () => {
         };
       }
 
-        function renderStallPhrases() {
-    const listItems = document.querySelectorAll("main ol > li");
-    if (!listItems.length) return;
+      function renderStallPhrases() {
+        const listItems = document.querySelectorAll("main ol > li");
+        if (!listItems.length) return;
 
-    const uiLang = getUiLang();
-    const phrases = stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
+        const uiLang = getUiLang();
+        const phrases =
+          stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
 
-    listItems.forEach((li, idx) => {
-      const item = phrases[idx];
-      if (!item) return;
+        listItems.forEach((li, idx) => {
+          const item = phrases[idx];
+          if (!item) return;
 
-      const heading = li.querySelector("h3");
-      const metaPs = li.querySelectorAll("div > div > p");
-      const playBtn = li.querySelector("button"); // <-- tambahkan baris ini
+          const heading = li.querySelector("h3");
+          const metaPs = li.querySelectorAll("div > div > p");
+          const playBtn = li.querySelector("button"); // <-- tambahkan baris ini
 
-      if (heading) heading.textContent = item.phrase;
-      if (metaPs[0]) metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
-      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-      if (metaPs[2]) metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+          if (heading) heading.textContent = item.phrase;
+          if (metaPs[0])
+            metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+          if (metaPs[1]) metaPs[1].textContent = item.phonetic;
+          if (metaPs[2])
+            metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
 
-      // <-- TARUH DI SINI
-      if (playBtn) {
-        playBtn.onclick = (e) => {
-          e.stopPropagation();
-          if (window.playGaliAudio) {
-            window.playGaliAudio(item.phrase, 1, playBtn);
+          // <-- TARUH DI SINI
+          if (playBtn) {
+            playBtn.onclick = (e) => {
+              e.stopPropagation();
+              if (window.playGaliAudio) {
+                window.playGaliAudio(item.phrase, 1, playBtn);
+              }
+            };
           }
-        };
+        });
       }
-    });
-  }
-
     });
   }
 
@@ -5287,15 +5310,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!daerahList) return;
     const subMap = regionSubtitles[uiLang] || regionSubtitles.en;
 
-    daerahList.querySelectorAll("button, div[role='option'], a").forEach((row) => {
-      const spans = row.querySelectorAll("span, p");
-      if (spans.length >= 2) {
-        const regionName = spans[0].textContent.trim();
-        if (subMap[regionName]) {
-          spans[1].textContent = subMap[regionName];
+    daerahList
+      .querySelectorAll("button, div[role='option'], a")
+      .forEach((row) => {
+        const spans = row.querySelectorAll("span, p");
+        if (spans.length >= 2) {
+          const regionName = spans[0].textContent.trim();
+          if (subMap[regionName]) {
+            spans[1].textContent = subMap[regionName];
+          }
         }
-      }
-    });
+      });
   }
 
   function applyAllTranslations() {
@@ -5323,7 +5348,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (countEl) {
       const numMatch = countEl.textContent.match(/\d+/);
       const total = numMatch ? numMatch[0] : "6";
-      countEl.textContent = uiLang === "id" ? `${total} situasi` : `${total} situations`;
+      countEl.textContent =
+        uiLang === "id" ? `${total} situasi` : `${total} situations`;
     }
 
     renderStallPhrases();
@@ -5382,14 +5408,16 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     watchDialectSwitcher();
     applyAllTranslations();
-  }function renderStallPhrases() {
+  }
+  function renderStallPhrases() {
     if (!window.location.pathname.includes("stall.html")) return;
 
     const listItems = document.querySelectorAll("main ol > li");
     if (!listItems.length) return;
 
     const uiLang = getActiveUiLang();
-    const phrases = stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
+    const phrases =
+      stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
 
     listItems.forEach((li, idx) => {
       const item = phrases[idx];
@@ -5400,9 +5428,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const playBtn = li.querySelector("button");
 
       if (heading) heading.textContent = item.phrase;
-      if (metaPs[0]) metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
+      if (metaPs[0])
+        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
       if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-      if (metaPs[2]) metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
+      if (metaPs[2])
+        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
 
       if (playBtn) {
         playBtn.onclick = (e) => {
@@ -5415,4 +5445,627 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 })();
+// --- Button Manual Kiri + Animasi Masuk Smooth untuk Panel Kanan ---
+(() => {
+  if (!document.getElementById("hiw-clean-anim")) {
+    const style = document.createElement("style");
+    style.id = "hiw-clean-anim";
+    style.textContent = `
+      /* Tombol kiri: responsif saat hover & klik */
+      .how-step-btn {
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    background-color 0.25s ease,
+                    color 0.25s ease,
+                    box-shadow 0.25s ease;
+      }
+      .how-step-btn:hover {
+        transform: translateX(4px);
+      }
+      .how-step-btn:active {
+        transform: scale(0.98);
+      }
 
+      /* Animasi masuk panel kanan */
+      .how-step-panel.hiw-enter {
+        animation: hiwPanelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes hiwPanelIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Animasi berurutan (stagger) untuk isi di dalam kartu kanan */
+      .how-step-panel.hiw-enter .grid > div,
+      .how-step-panel.hiw-enter [data-quiz-option] {
+        opacity: 0;
+        animation: hiwItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .how-step-panel.hiw-enter .grid > div:nth-child(1),
+      .how-step-panel.hiw-enter [data-quiz-option]:nth-child(1) { animation-delay: 0.05s; }
+      .how-step-panel.hiw-enter .grid > div:nth-child(2),
+      .how-step-panel.hiw-enter [data-quiz-option]:nth-child(2) { animation-delay: 0.10s; }
+      .how-step-panel.hiw-enter .grid > div:nth-child(3),
+      .how-step-panel.hiw-enter [data-quiz-option]:nth-child(3) { animation-delay: 0.15s; }
+      .how-step-panel.hiw-enter .grid > div:nth-child(4) { animation-delay: 0.20s; }
+      .how-step-panel.hiw-enter .grid > div:nth-child(5) { animation-delay: 0.25s; }
+      .how-step-panel.hiw-enter .grid > div:nth-child(6) { animation-delay: 0.30s; }
+
+      @keyframes hiwItemIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function animatePanel(stepNum) {
+    const panel = document.querySelector(`[data-step-panel="${stepNum}"]`);
+    if (!panel) return;
+    panel.classList.remove("hiw-enter");
+    requestAnimationFrame(() => panel.classList.add("hiw-enter"));
+  }
+
+  function initHowPanelAnim() {
+    // Jalankan animasi saat pertama kali halaman dibuka (Step 1)
+    animatePanel("1");
+
+    // Jalankan ulang animasi setiap kali tombol 1, 2, atau 3 diklik
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-step-btn]");
+      if (!btn) return;
+      animatePanel(btn.dataset.stepBtn);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHowPanelAnim);
+  } else {
+    initHowPanelAnim();
+  }
+})();
+// --- Smart Live Search Dropdown (Full Tailwind + Data Lengkap 7 Daerah) ---
+(() => {
+  const SEARCH_DATA = {
+    situations: [
+      {
+        id: "warung",
+        title: "STALL",
+        sub: "Warung, kiosk and small shops · 6 phrases",
+        keywords: "warung stall toko beli jajan price harga",
+        icon: "🏪",
+        href: "#warung",
+      },
+      {
+        id: "sekolah",
+        title: "SCHOOL",
+        sub: "In class, with teachers and classmates",
+        keywords: "sekolah school kelas guru teacher belajar",
+        icon: "🎓",
+        href: "#sekolah",
+      },
+      {
+        id: "angkot",
+        title: "MINIBUS",
+        sub: "Angkot, ojek and buses · 6 phrases",
+        keywords: "angkot minibus ojek bus transport perjalanan",
+        icon: "🚐",
+        href: "#angkot",
+      },
+      {
+        id: "makanan",
+        title: "FOOD",
+        sub: "Warung makan and food stalls · 6 phrases",
+        keywords: "makanan food makan warung pedas order pesan",
+        icon: "🍽️",
+        href: "#makanan",
+      },
+      {
+        id: "ngobrol",
+        title: "SMALL TALK",
+        sub: "Meeting new people · 10 phrases",
+        keywords: "ngobrol santai small talk perkenalan kenalan",
+        icon: "💬",
+        href: "#ngobrol",
+      },
+      {
+        id: "darurat",
+        title: "URGENT",
+        sub: "When you need help · 6 phrases",
+        keywords: "darurat urgent tolong help bahaya",
+        icon: "⚠️",
+        href: "#darurat",
+      },
+    ],
+    phrases: [
+      // --- WARUNG (STALL) ---
+      {
+        id: "Berapa harganya?",
+        en: '"How much is this?" · ask the price at a warung',
+        tag: "STALL",
+        keywords: "berapa harga how much price warung stall beli buy",
+      },
+      {
+        id: "Boleh kurang?",
+        en: '"Can it be cheaper?" · polite bargaining',
+        tag: "STALL",
+        keywords: "boleh kurang murah discount bargain warung stall beli buy",
+      },
+      {
+        id: "Saya mau beli ini.",
+        en: '"I want to buy this." · ordering at a kiosk',
+        tag: "STALL",
+        keywords: "saya mau beli ini want to buy warung stall",
+      },
+      {
+        id: "Bungkus, ya.",
+        en: '"To go / takeaway, please."',
+        tag: "STALL",
+        keywords: "bungkus takeaway to go beli buy warung makanan",
+      },
+      {
+        id: "Kembaliannya pas.",
+        en: '"Keep the change / exact change."',
+        tag: "STALL",
+        keywords: "kembalian pas bayar pay change warung",
+      },
+
+      // --- SEKOLAH (SCHOOL) ---
+      {
+        id: "Permisi, Pak / Bu.",
+        en: '"Excuse me, Sir / Ma\'am." · polite to teachers',
+        tag: "SCHOOL",
+        keywords: "permisi pak bu excuse me guru teacher sekolah school",
+      },
+      {
+        id: "Boleh pinjam pulpen?",
+        en: '"Can I borrow a pen?" · asking classmates',
+        tag: "SCHOOL",
+        keywords: "boleh pinjam pulpen borrow pen sekolah school",
+      },
+      {
+        id: "Saya belum paham.",
+        en: '"I don\'t understand yet." · during class',
+        tag: "SCHOOL",
+        keywords:
+          "belum paham mengerti understand sekolah school belajar study",
+      },
+      {
+        id: "Boleh ke toilet?",
+        en: '"May I go to the restroom?"',
+        tag: "SCHOOL",
+        keywords: "boleh ke toilet restroom kamar mandi izin sekolah school",
+      },
+
+      // --- ANGKOT (MINIBUS) ---
+      {
+        id: "Kiri, Bang!",
+        en: '"Stop here, please!" · say it to the angkot driver',
+        tag: "MINIBUS",
+        keywords: "kiri bang stop berhenti angkot minibus",
+      },
+      {
+        id: "Ongkosnya berapa?",
+        en: '"How much is the fare?"',
+        tag: "MINIBUS",
+        keywords: "ongkos berapa bayar pay fare how much angkot minibus",
+      },
+      {
+        id: "Lewat Pasar Baru?",
+        en: '"Does this pass by Pasar Baru?" · checking route',
+        tag: "MINIBUS",
+        keywords: "lewat mana arah route go to angkot minibus",
+      },
+      {
+        id: "Naik dari sini.",
+        en: '"Getting on from here."',
+        tag: "MINIBUS",
+        keywords: "naik get on angkot minibus",
+      },
+      {
+        id: "Turun di depan.",
+        en: '"Getting off ahead."',
+        tag: "MINIBUS",
+        keywords: "turun get off stop berhenti angkot minibus",
+      },
+
+      // --- MAKANAN (FOOD) ---
+      {
+        id: "Nggak pedas, ya.",
+        en: '"Not spicy, please." · ordering food',
+        tag: "FOOD",
+        keywords: "nggak tidak pedas not spicy makan makanan food pesan order",
+      },
+      {
+        id: "Pesan satu porsi.",
+        en: '"Order one portion, please."',
+        tag: "FOOD",
+        keywords: "pesan order satu porsi makan makanan food",
+      },
+      {
+        id: "Enak banget!",
+        en: '"Really delicious!" · complimenting the food',
+        tag: "FOOD",
+        keywords: "enak banget delicious tasty makan makanan food",
+      },
+      {
+        id: "Minta air putih.",
+        en: '"Can I have some water?"',
+        tag: "FOOD",
+        keywords: "minta air putih minum drink water makanan food",
+      },
+
+      // --- NGOBROL SANTAI (SMALL TALK) ---
+      {
+        id: "Kenalin, aku Sam.",
+        en: '"Hi, I\'m Sam." · casual introduction',
+        tag: "SMALL TALK",
+        keywords: "kenalin perkenalan introduce nama name ngobrol small talk",
+      },
+      {
+        id: "Lagi sibuk nggak?",
+        en: '"Are you busy right now?"',
+        tag: "SMALL TALK",
+        keywords: "lagi sibuk busy ngobrol small talk",
+      },
+      {
+        id: "Mau ke mana?",
+        en: '"Where are you going?" · friendly Indonesian greeting',
+        tag: "SMALL TALK",
+        keywords: "mau ke mana where going jalan ngobrol small talk",
+      },
+      {
+        id: "Sudah makan belum?",
+        en: '"Have you eaten yet?" · common way to show care',
+        tag: "SMALL TALK",
+        keywords: "sudah makan belum eaten ngobrol small talk",
+      },
+
+      // --- DARURAT (URGENT) ---
+      {
+        id: "Tolong!",
+        en: '"Help!" · calling for urgent assistance',
+        tag: "URGENT",
+        keywords: "tolong help darurat urgent bahaya",
+      },
+      {
+        id: "Di mana rumah sakit terdekat?",
+        en: '"Where is the nearest hospital?"',
+        tag: "URGENT",
+        keywords: "di mana rumah sakit hospital dokter darurat urgent",
+      },
+      {
+        id: "Bisa pinjam telepon?",
+        en: '"Can I borrow your phone?" · in an emergency',
+        tag: "URGENT",
+        keywords: "pinjam telepon hp call phone darurat urgent",
+      },
+
+      // --- UMUM & BAHASA DAERAH (EVERYWHERE & LOCAL) ---
+      {
+        id: "Berapa?",
+        en: '"How much?" · works in any situation',
+        tag: "EVERYWHERE",
+        keywords: "berapa how much price",
+      },
+      {
+        id: "Terima kasih.",
+        en: '"Thank you." · works in any situation',
+        tag: "EVERYWHERE",
+        keywords: "terima kasih makasih thank you thanks",
+      },
+      {
+        id: "Permisi.",
+        en: '"Excuse me." · polite anywhere in Indonesia',
+        tag: "EVERYWHERE",
+        keywords: "permisi excuse me sorry maaf",
+      },
+      {
+        id: "Hatur nuhun pisan!",
+        en: '"Thank you very much!" · Sundanese',
+        tag: "SUNDA",
+        keywords: "hatur nuhun pisan terima kasih thank you sunda bandung",
+      },
+      {
+        id: "Nepangkeun, abdi Sam.",
+        en: '"Let me introduce myself, I\'m Sam." · Sundanese',
+        tag: "SUNDA",
+        keywords: "nepangkeun abdi kenalan introduce sunda bandung",
+      },
+      {
+        id: "Matur nuwun sanget.",
+        en: '"Thank you very much." · Javanese (Jogja/Solo)',
+        tag: "JAWA",
+        keywords:
+          "matur nuwun terima kasih thank you jawa jogja yogyakarta solo",
+      },
+      {
+        id: "Pinten reginipun?",
+        en: '"How much is the price?" · Javanese (Krama)',
+        tag: "JAWA",
+        keywords: "pinten berapa harga how much jawa jogja yogyakarta",
+      },
+      {
+        id: "Suksma.",
+        en: '"Thank you." · Balinese',
+        tag: "BALI",
+        keywords: "suksma terima kasih thank you bali denpasar ubud",
+      },
+      {
+        id: "Bara hargana?",
+        en: '"How much is it?" · Makassar',
+        tag: "MAKASSAR",
+        keywords: "bara harga berapa how much makassar sulawesi",
+      },
+      {
+        id: "Tarimo kasih.",
+        en: '"Thank you." · Minangkabau',
+        tag: "MINANG",
+        keywords: "tarimo kasih terima kasih thank you padang minang sumbar",
+      },
+      {
+        id: "Horas!",
+        en: '"Hello / Greetings!" · Batak',
+        tag: "BATAK",
+        keywords: "horas halo hello batak medan sumut",
+      },
+      {
+        id: "Makasih ye, Bang!",
+        en: '"Thanks a lot, brother!" · Betawi',
+        tag: "BETAWI",
+        keywords: "makasih ye bang terima kasih thank you betawi jakarta",
+      },
+    ],
+    cities: [
+      {
+        city: "Jakarta",
+        lang: "Betawi",
+        desc: "Spoken in Jakarta. Shows Betawi next to Indonesian on all 6 situations.",
+        keywords: "jakarta betawi jkt",
+      },
+      {
+        city: "Bandung",
+        lang: "Sunda",
+        desc: "Spoken in Bandung and across West Java. Shows Sundanese next to Indonesian.",
+        keywords: "bandung sunda west java jawa barat bogor",
+      },
+      {
+        city: "Yogyakarta",
+        lang: "Jawa",
+        desc: "Spoken in Jogja, Solo, and Central/East Java. Shows Javanese next to Indonesian.",
+        keywords: "yogyakarta jogja solo semarang surabaya jawa javanese",
+      },
+      {
+        city: "Bali",
+        lang: "Bali",
+        desc: "Spoken in Denpasar, Ubud, and across Bali. Shows Balinese next to Indonesian.",
+        keywords: "bali denpasar ubud canggu balinese",
+      },
+      {
+        city: "Padang",
+        lang: "Minang",
+        desc: "Spoken in Padang and West Sumatra. Shows Minangkabau next to Indonesian.",
+        keywords: "padang minang bukittinggi sumbar",
+      },
+      {
+        city: "Medan",
+        lang: "Batak",
+        desc: "Spoken in Medan and North Sumatra. Shows Batak greetings next to Indonesian.",
+        keywords: "medan batak toba sumut",
+      },
+      {
+        city: "Makassar",
+        lang: "Makassar",
+        desc: "Spoken in Makassar and South Sulawesi. Shows local phrases next to Indonesian.",
+        keywords: "makassar sulawesi sulsel bugis",
+      },
+    ],
+  };
+
+  function highlightText(text, query) {
+    if (!query) return text;
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return text.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+  }
+
+  function initSmartSearch() {
+    const input =
+      document.querySelector('input[placeholder*="Search"]') ||
+      document.querySelector('input[placeholder*="Cari"]');
+    if (!input) return;
+
+    const anchor = input.closest("form") || input.parentElement;
+    if (!anchor) return;
+
+    anchor.classList.add("relative", "overflow-visible");
+    anchor.classList.remove("overflow-hidden");
+    if (anchor.parentElement) {
+      anchor.parentElement.classList.remove("overflow-hidden");
+    }
+
+    const dropdown = document.createElement("div");
+    dropdown.className =
+      "sit-highlight sit-drop-in hidden absolute top-full mt-2.5 left-0 right-0 z-50 max-h-[70vh] overflow-y-auto rounded-2xl sm:rounded-[20px] bg-white p-3 text-left shadow-xl border border-nila/15";
+    anchor.appendChild(dropdown);
+
+    function openAskGali(query) {
+      dropdown.classList.add("hidden");
+      const galiBtn = Array.from(document.querySelectorAll("button, a")).find(
+        (el) => /tanya gali|ask gali/i.test(el.textContent),
+      );
+      if (galiBtn) galiBtn.click();
+      else alert(`Tanya Gali tentang "${query}"`);
+    }
+
+    function renderResults(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (q.length < 2) {
+        dropdown.classList.add("hidden");
+        return;
+      }
+
+      const matchedCities = SEARCH_DATA.cities
+        .filter(
+          (c) =>
+            c.keywords.includes(q) ||
+            c.city.toLowerCase().includes(q) ||
+            c.lang.toLowerCase().includes(q),
+        )
+        .slice(0, 3);
+
+      const matchedSituations = SEARCH_DATA.situations
+        .filter(
+          (s) =>
+            s.title.toLowerCase().includes(q) ||
+            s.sub.toLowerCase().includes(q) ||
+            s.keywords.includes(q),
+        )
+        .slice(0, 3);
+
+      const matchedPhrases = SEARCH_DATA.phrases
+        .filter(
+          (p) =>
+            p.id.toLowerCase().includes(q) ||
+            p.en.toLowerCase().includes(q) ||
+            p.keywords.includes(q),
+        )
+        .slice(0, 3);
+
+      const hasAny =
+        matchedCities.length ||
+        matchedSituations.length ||
+        matchedPhrases.length;
+
+      if (!hasAny) {
+        dropdown.innerHTML = `
+          <div class="px-3 pt-3.5 pb-2">
+            <div class="mb-3 flex items-center gap-3">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xl">🧑🏽</div>
+              <div>
+                <div class="text-sm font-bold leading-tight text-blue-950">Nothing for "${rawQuery}" yet</div>
+                <div class="mt-0.5 text-xs text-slate-600">Gaulingo covers six situations for now. Gali can still help you say it.</div>
+              </div>
+            </div>
+            <button type="button" data-ask="${rawQuery}" class="rounded-full bg-blue-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-800">
+              💬 Ask Gali about "${rawQuery}"
+            </button>
+            <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+              <span>Try:</span>
+              <button type="button" data-try="angkot" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">angkot</button>
+              <button type="button" data-try="how much" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">how much</button>
+              <button type="button" data-try="Bandung" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">Bandung</button>
+              <button type="button" data-try="Jogja" class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:border-blue-300 hover:bg-blue-50">Jogja</button>
+            </div>
+          </div>
+        `;
+        dropdown.classList.remove("hidden");
+        return;
+      }
+
+      let html = "";
+
+      if (matchedCities.length) {
+        html += `<div class="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">LOCAL LANGUAGE</div>`;
+        matchedCities.forEach((c) => {
+          html += `
+            <div class="flex cursor-pointer items-center gap-3 rounded-xl p-2.5 text-blue-900 transition hover:bg-slate-100">
+              <div class="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm text-blue-900">📍</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold leading-tight text-blue-950">${highlightText(c.lang, rawQuery)}</div>
+                <div class="mt-0.5 text-xs text-slate-600 sm:truncate">${highlightText(c.desc, rawQuery)}</div>
+              </div>
+              <button type="button" data-use-lang="${c.lang}" class="shrink-0 rounded-full bg-blue-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800">Use ${c.lang}</button>
+            </div>`;
+        });
+      }
+
+      if (matchedSituations.length) {
+        html += `<div class="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">SITUATIONS</div>`;
+        matchedSituations.forEach((s) => {
+          html += `
+            <a href="${s.href}" class="flex items-center gap-3 rounded-xl p-2.5 text-blue-900 no-underline transition hover:bg-slate-100">
+              <div class="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm">${s.icon}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold leading-tight text-blue-950">${highlightText(s.title, rawQuery)}</div>
+                <div class="mt-0.5 text-xs text-slate-600 sm:truncate">${highlightText(s.sub, rawQuery)}</div>
+              </div>
+              <span class="text-slate-500">↗</span>
+            </a>`;
+        });
+      }
+
+      if (matchedPhrases.length) {
+        html += `<div class="px-2.5 pt-2 pb-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">PHRASES</div>`;
+        matchedPhrases.forEach((p, idx) => {
+          const activeClass =
+            idx === 0 && !matchedCities.length && !matchedSituations.length
+              ? "bg-slate-100"
+              : "";
+          html += `
+            <div class="flex cursor-pointer items-center gap-3 rounded-xl p-2.5 text-blue-900 transition hover:bg-slate-100 ${activeClass}">
+              <div class="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-blue-900 text-[11px] text-white">▶</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold leading-tight text-blue-950">${highlightText(p.id, rawQuery)}</div>
+                <div class="mt-0.5 text-xs text-slate-600 sm:truncate">${highlightText(p.en, rawQuery)}</div>
+              </div>
+              <span class="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold tracking-wide text-slate-700 uppercase">${p.tag}</span>
+            </div>`;
+        });
+      }
+
+      html += `
+        <div data-ask="${rawQuery}" class="mt-2 flex cursor-pointer items-center justify-between gap-2 rounded-b-xl border-t border-slate-200 px-3 py-2.5 text-[13px] font-semibold text-blue-900 transition hover:bg-slate-50">
+          <span>💬 Ask Gali about "${rawQuery}"</span>
+          <span class="hidden rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 sm:inline">↵ Enter to see all results</span>
+        </div>`;
+
+      dropdown.innerHTML = html;
+      dropdown.classList.remove("hidden");
+    }
+
+    input.addEventListener("input", (e) => renderResults(e.target.value));
+    input.addEventListener("focus", (e) => {
+      if (e.target.value.trim().length >= 2) renderResults(e.target.value);
+    });
+
+    dropdown.addEventListener("click", (e) => {
+      const tryChip = e.target.closest("[data-try]");
+      if (tryChip) {
+        input.value = tryChip.dataset.try;
+        renderResults(input.value);
+        return;
+      }
+      const askBtn = e.target.closest("[data-ask]");
+      if (askBtn) {
+        openAskGali(askBtn.dataset.ask);
+        return;
+      }
+      const useLang = e.target.closest("[data-use-lang]");
+      if (useLang) {
+        dropdown.classList.add("hidden");
+        alert(`Bahasa daerah diganti ke: ${useLang.dataset.useLang}`);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!anchor.contains(e.target)) dropdown.classList.add("hidden");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSmartSearch);
+  } else {
+    initSmartSearch();
+  }
+})();
