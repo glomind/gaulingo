@@ -186,7 +186,11 @@ RESPONSE RULES FOR VALID REQUESTS:
         },
       ).catch((err) => {
         lastMessage = `${model}: ${err.name === "TimeoutError" ? "tidak ada respons dalam 8 detik" : err.message}`;
-        console.error("Gemini fetch failed:", lastMessage, err.cause?.code || "");
+        console.error(
+          "Gemini fetch failed:",
+          lastMessage,
+          err.cause?.code || "",
+        );
         return null;
       });
       if (!upstream) continue;
@@ -219,8 +223,14 @@ RESPONSE RULES FOR VALID REQUESTS:
     try {
       reply = JSON.parse(rawText);
     } catch (parseError) {
-      console.error("Gali JSON parse error:", result?.candidates?.[0]?.finishReason, rawText);
-      return sendJson(res, 502, { error: "Jawaban Gali terpotong. Coba lagi." });
+      console.error(
+        "Gali JSON parse error:",
+        result?.candidates?.[0]?.finishReason,
+        rawText,
+      );
+      return sendJson(res, 502, {
+        error: "Jawaban Gali terpotong. Coba lagi.",
+      });
     }
 
     console.log("Gali response time:", Date.now() - startTime, "ms");
