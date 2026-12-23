@@ -4495,8 +4495,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.closest(".site-lang__item")) {
       setTimeout(() => applySitFilterLang(), 0);
     }
-
-    // Jika user ganti opsi sort, pastikan atribut data-i18n label ikut diperbarui
     const sortOpt = e.target.closest(".sort-option");
     if (sortOpt) {
       const sortLabel = document.getElementById("sort-current-label");
@@ -4506,8 +4504,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       setTimeout(() => applySitFilterLang(), 0);
     }
-
-    // Jika user klik tombol filter kategori, sesuaikan bahasa teks jumlahnya
     if (e.target.closest(".filter-btn")) {
       setTimeout(() => applySitFilterLang(), 0);
     }
@@ -5691,26 +5687,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style");
     style.id = "hiw-clean-anim";
     style.textContent = `
-      /* Tombol kiri: responsif saat hover & klik */
-      .how-step-btn {
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                    background-color 0.25s ease,
-                    color 0.25s ease,
-                    box-shadow 0.25s ease;
-      }
-      .how-step-btn:hover {
-        transform: translateX(4px);
-      }
-      .how-step-btn:active {
-        transform: scale(0.98);
-      }
-
-// --- Button Manual Kiri + Animasi Masuk Smooth untuk Panel Kanan ---
-(() => {
-  if (!document.getElementById("hiw-clean-anim")) {
-    const style = document.createElement("style");
-    style.id = "hiw-clean-anim";
-    style.textContent = 
       /* Tombol kiri: responsif saat hover & klik */
       .how-step-btn {
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -9746,5 +9722,85 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("DOMContentLoaded", initEmergencySwitcher);
   } else {
     initEmergencySwitcher();
+  }
+})();
+(() => {
+  const initCultureFilter = () => {
+    const buttons = document.querySelectorAll(".culture-filter-btn");
+    const countEl = document.getElementById("culture-count");
+    if (!buttons.length) return;
+
+    const section = buttons[0].closest("section") || document.body;
+    const allHeadings = [...section.querySelectorAll("h4")].filter(
+      (h4) =>
+        buttons[0].compareDocumentPosition(h4) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+
+    const tipItems = allHeadings.map((h4) => {
+      const container =
+        h4.closest("[data-category]") ||
+        h4.closest("article, li") ||
+        h4.parentElement;
+
+      const labelEl = container?.querySelector("span, p");
+      const category = (
+        container?.dataset.category ||
+        (labelEl && labelEl !== h4 ? labelEl.textContent : "")
+      )
+        .trim()
+        .toLowerCase();
+
+      return { container, category };
+    });
+
+    buttons.forEach((btn) => {
+      // Pastikan tombol berada di atas layer lain dan bisa diklik penuh
+      btn.style.position = "relative";
+      btn.style.zIndex = "10";
+
+      btn.addEventListener("click", () => {
+        const filter = (
+          btn.dataset.cultureFilter ||
+          btn.dataset.filter ||
+          btn.textContent
+        )
+          .trim()
+          .toLowerCase();
+
+        let visibleCount = 0;
+
+        buttons.forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+
+        tipItems.forEach(({ container, category }) => {
+          if (!container) return;
+          const show =
+            filter === "all" ||
+            category.includes(filter) ||
+            filter.includes(category);
+
+          container.style.setProperty(
+            "display",
+            show ? "" : "none",
+            show ? "" : "important",
+          );
+          container.classList.toggle("hidden", !show);
+
+          if (show) visibleCount++;
+        });
+
+        if (countEl) {
+          countEl.textContent = `${visibleCount} tips`;
+        }
+      });
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCultureFilter);
+  } else {
+    initCultureFilter();
   }
 })();

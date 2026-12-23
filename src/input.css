@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../index.html";
+@source "../culture.html";
 @source "../script.js";
 @source "../situations/*.html";
 
