@@ -499,12 +499,12 @@
         class="relative -mt-10 z-10 bg-krem rounded-t-5xl w-full px-0"
       >
         <div
-          class="absolute z-10 w-[120vw] left-[-10vw] top-[-3vh] -rotate-3 overflow-hidden bg-terakota h-20 flex items-center"
+          class="absolute z-10 w-[120vw] left-[-10vw] top-[-3vh] -rotate-3 max-xl:-rotate-6 max-md:rotate-[-8deg] overflow-hidden bg-terakota h-20 flex items-center max-md:h-10"
         >
           <div class="flex w-max animate-text-jalan">
             <div class="flex shrink-0 items-center">
               <span
-                class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6"
+                class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6 max-md:text-xl"
                 data-i18n="marquee_terakota"
               >
                 LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱
@@ -525,12 +525,12 @@
           </div>
         </div>
         <div
-          class="absolute z-9 w-[120vw] left-[-10vw] top-[-3vh] rotate-3 overflow-hidden bg-matahari h-20 flex items-center"
+          class="absolute z-9 w-[120vw] left-[-10vw] top-[-3vh] rotate-3 max-xl:rotate-6 max-md:rotate-[8deg] overflow-hidden bg-matahari h-20 flex items-center max-md:h-10"
         >
           <div class="flex w-max animate-text-jalan">
             <div class="flex shrink-0 items-center">
               <span
-                class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6"
+                class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6 max-md:text-xl"
                 data-i18n="marquee_matahari"
               >
                 HOW MUCH IS THIS? ✱ EXCUSE ME, QUICK QUESTION? ✱ THANK YOU,
@@ -1178,7 +1178,7 @@
             </p>
           </hgroup>
           <div class="flex max-md:flex-col justify-between">
-            <div class="flex flex-col gap-5 w-full max-w-4xl">
+            <div class="flex flex-col gap-5 max-md:gap-3 w-full max-w-4xl">
               <h3
                 id="potd-phrase"
                 class="font-unbounded font-black text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl leading-tight text-krem wrap-break-word"
@@ -1190,13 +1190,13 @@
               >
                 <p
                   id="potd-pronunciation"
-                  class="px-4 py-2 max-md:px-2 max-md:py-1 max-md:text-sm border border-white/20 text-matahari rounded-full max-md:-py-3"
+                  class="px-4 py-2 max-md:px-2 max-md:py-1 max-md:text-xs border border-white/20 text-matahari rounded-full max-md:-py-3 max-md:-ml-2"
                 >
                   teh-REE-mah KAH-see BAH-nyak
                 </p>
                 <p
                   id="potd-meaning"
-                  class="py-2 max-sm:py-1 max-sm:text-sm flex items-center"
+                  class="py-2 max-md:py-1 max-md:text-xs flex items-center"
                 >
                   "Terima kasih banyak!"
                 </p>
@@ -1206,6 +1206,93 @@
         </section>
 
         <section
+          id="ai-buddy-section"
+          class="mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-sm:mx-5 flex flex-col gap-5"
+        >
+          <p
+            class="px-3.5 py-1.5 rounded-full w-fit font-bold tracking-wider uppercase text-xs bg-white text-nila"
+            data-i18n="ai_label"
+          >
+            AI BUDDY
+          </p>
+
+          <h2
+            class="text-nila text-5xl max-md:text-4xl max-sm:text-3xl font-bold leading-tight tracking-tight"
+          >
+            <span data-i18n="ai_title_1">Stuck? Just ask </span>
+            <span
+              class="text-terakota font-unbounded font-black"
+              data-i18n="ai_title_2"
+              >GALI.</span
+            >
+          </h2>
+
+          <p
+            class="text-nila/85 text-base max-sm:text-sm leading-relaxed"
+            data-i18n="ai_desc"
+          >
+            Ask how to say something, what a word means, or whether it sounds
+            polite. Gali answers in simple English and Bahasa Indonesia, with
+            audio.
+          </p>
+          <div class="flex flex-col gap-10 mt-10 text-nila">
+            <p
+              class="text-right text-3xl font-unbounded text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)] font-black max-md:text-xl max-md:[-webkit-text-stroke:3px_var(--color-nila)] leading-8"
+            >
+              How do I ask for food that’s not spicy?
+            </p>
+            <div class="flex gap-4">
+              <img
+                src="/src/assets/Illustration.png"
+                alt="gali ilustration"
+                class="bg-matahari aspect-square h-10 rounded-full mt-1"
+              />
+              <div class="space-y-2">
+                <p
+                  class="text-3xl font-unbounded font-black leading-8 max-md:text-xl"
+                >
+                  Nggak pedas, ya.
+                </p>
+                <div class="flex gap-2 max-md:flex-col-reverse">
+                  <button
+                    class="aspect-square rounded-full h-6 flex items-center justify-center bg-nila text-white max-w-1/2"
+                  >
+                    <i class="ph-fill ph-play text-xs text-krem"></i>
+                  </button>
+                  <span>“Not spicy, please.” Adding ya softens it.</span>
+                </div>
+              </div>
+            </div>
+            <p
+              class="text-right text-3xl font-unbounded text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)] font-black max-md:text-xl max-md:[-webkit-text-stroke:3px_var(--color-nila)] leading-8"
+            >
+              Is “Bang” polite?
+            </p>
+            <div class="flex gap-4">
+              <img
+                src="/src/assets/Illustration.png"
+                alt="gali ilustration"
+                class="bg-matahari aspect-square h-10 rounded-full mt-1"
+              />
+              <div class="space-y-2">
+                <p
+                  class="text-3xl font-unbounded font-black leading-8 max-md:text-xl"
+                >
+                  Yes — to a younger man.
+                </p>
+                <div class="flex gap-2 max-md:flex-col-reverse wrap-break-word">
+                  <button
+                    class="aspect-square rounded-full h-6 flex items-center justify-center bg-nila text-white max-w-1/2"
+                  >
+                    <i class="ph-fill ph-play text-xs text-krem"></i>
+                  </button>
+                  <span>“Not spicy, please.” Adding ya softens it.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- <section
           id="ai-buddy-section"
           class="bg-pasir mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:p-9 max-lg:flex-col max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-md:p-7 max-sm:mx-5 max-sm:p-5 p-12 rounded-4xl flex items-center justify-between gap-12"
         >
@@ -1352,7 +1439,7 @@
               </button>
             </form>
           </div>
-        </section>
+        </section> -->
 
         <section
           class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5"
