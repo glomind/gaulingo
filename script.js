@@ -9804,3 +9804,183 @@ document.addEventListener("DOMContentLoaded", () => {
     initCultureFilter();
   }
 })();
+function updateBodyBackground() {
+  const threshold = window.innerHeight * 2; // 200vh
+  if (window.scrollY >= threshold) {
+    document.body.style.backgroundColor = "#fbe3b5"; // warna matahari
+  } else {
+    document.body.style.backgroundColor = "#ffffff"; // warna putih
+  }
+}
+
+window.addEventListener("scroll", updateBodyBackground);
+window.addEventListener("resize", updateBodyBackground);
+updateBodyBackground();
+const chatForm = document.getElementById("gali-chat-form");
+const chatInput = document.getElementById("gali-chat-input");
+const chatBody = document.getElementById("gali-chat-body");
+const resetBtn = document.getElementById("gali-reset-btn");
+
+const dummyAnswers = [
+  {
+    match: ["spicy", "pedas"],
+    intro: "If you want it less spicy, say:",
+    phrase: "Jangan terlalu pedas, ya.",
+    meaning: '"Not too spicy, please."',
+    tip: 'The word <span class="font-bold text-nila">ya</span> at the end softens your tone.',
+  },
+  {
+    match: ["qris", "pay", "bayar"],
+    intro: "Easy way to ask about cashless payment:",
+    phrase: "Boleh pakai QRIS?",
+    meaning: '"Can I pay with QRIS?"',
+    tip: 'Most cafes and stalls in Indonesia accept <span class="font-bold text-nila">QRIS</span>.',
+  },
+  {
+    match: ["gas", "slang"],
+    intro: "In casual Indonesian, people use it to say let's go:",
+    phrase: "Gas!",
+    meaning: "\"Let's go! / I'm in!\"",
+    tip: 'It literally means stepping on the <span class="font-bold text-nila">gas pedal</span>.',
+  },
+  {
+    match: ["thank", "makasih", "terima kasih"],
+    intro: "Warm and natural way to say thanks:",
+    phrase: "Makasih banyak, ya!",
+    meaning: '"Thanks a lot!"',
+    tip: 'For formal situations, use <span class="font-bold text-nila">Terima kasih</span>.',
+  },
+  {
+    match: ["bargain", "rude", "tawar", "kurang"],
+    intro: "Start soft, with a smile:",
+    phrase: "Boleh kurang sedikit?",
+    meaning: '"Could it be a little less?"',
+    tip: 'Tip: <span class="font-bold text-nila">sedikit</span> (a little) turns it into a request, not a demand.',
+  },
+];
+
+const fallbackReply = {
+  intro: "Here is a polite starter phrase you can use:",
+  phrase: "Permisi, mau tanya...",
+  meaning: '"Excuse me, I\'d like to ask..."',
+  tip: 'Adding <span class="font-bold text-nila">Permisi</span> instantly makes you sound polite.',
+};
+
+function getReply(text) {
+  const lower = text.toLowerCase();
+  return (
+    dummyAnswers.find((item) => item.match.some((kw) => lower.includes(kw))) ||
+    fallbackReply
+  );
+}
+function scrollToBottom() {
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function sendMessage(text) {
+  const cleanText = text.trim();
+  if (!cleanText) return;
+  const userMsg = document.createElement("div");
+  userMsg.className = "flex justify-end";
+  userMsg.innerHTML = `
+          <div class="bg-nila text-white px-5 py-3 rounded-2xl rounded-br-sm text-[15px] font-medium max-w-md shadow-xs break-words">
+            ${cleanText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+          </div>
+        `;
+  chatBody.appendChild(userMsg);
+  chatInput.value = "";
+  scrollToBottom();
+  const typingEl = document.createElement("div");
+  typingEl.className = "flex items-center gap-3 max-w-xl opacity-70";
+  typingEl.innerHTML = `
+          <img
+            src="/src/assets/Illustration.png"
+            alt="Gali"
+            class="w-8 h-8 rounded-full object-cover shrink-0 bg-pasir"
+          />
+          <p class="text-sm font-medium text-nila italic">Gali is typing...</p>
+        `;
+  chatBody.appendChild(typingEl);
+  scrollToBottom();
+  setTimeout(() => {
+    typingEl.remove();
+    const reply = getReply(cleanText);
+    const botMsg = document.createElement("div");
+    botMsg.className = "flex items-start gap-3 max-w-xl";
+    botMsg.innerHTML = `
+            <img
+              src="/src/assets/Illustration.png"
+              alt="Gali"
+              class="w-8 h-8 rounded-full object-cover shrink-0 bg-pasir mt-0.5"
+            />
+            <div class="flex flex-col gap-3 w-full">
+              <p class="text-[15px] font-medium text-nila">${reply.intro}</p>
+              <div class="flex items-center justify-between gap-4 bg-krem rounded-2xl px-5 py-4 border border-nila/5">
+                <div class="flex flex-col gap-0.5">
+                  <h4 class="font-bold text-lg sm:text-xl text-nila leading-snug">
+                    ${reply.phrase}
+                  </h4>
+                  <p class="text-sm font-medium text-nila/80">
+                    ${reply.meaning}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-speak="${reply.phrase}"
+                  aria-label="Play audio"
+                  class="w-10 h-10 rounded-full bg-nila text-white flex items-center justify-center shrink-0 hover:bg-biru-aksen transition-colors cursor-pointer"
+                >
+                  <i class="ph-fill ph-play text-sm ml-0.5"></i>
+                </button>
+              </div>
+              <p class="text-xs font-medium text-nila/80">
+                ${reply.tip}
+              </p>
+            </div>
+          `;
+    chatBody.appendChild(botMsg);
+    scrollToBottom();
+  }, 650);
+}
+
+chatForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  sendMessage(chatInput.value);
+});
+resetBtn.addEventListener("click", () => {
+  chatBody.innerHTML = `
+          <div class="flex items-center justify-center gap-1.5 text-xs font-bold tracking-widest uppercase text-nila/70">
+            <i class="ph-bold ph-storefront text-sm"></i>
+            <span>Today</span>
+          </div>
+          <div class="flex items-start gap-3 max-w-xl">
+            <img
+              src="/src/assets/Illustration.png"
+              alt="Gali"
+              class="w-8 h-8 rounded-full object-cover shrink-0 bg-pasir mt-0.5"
+            />
+            <p class="text-[15px] leading-relaxed font-medium text-nila">
+              Halo! I'm Gali. Ask me how to say something, what a word means, or whether it sounds polite.
+            </p>
+          </div>
+        `;
+});
+document.querySelectorAll("[data-prompt]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const promptText = btn.getAttribute("data-prompt");
+    document
+      .getElementById("chat-section")
+      .scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => sendMessage(promptText), 300);
+  });
+});
+
+// Audio pengucapan (Web Speech API)
+chatBody.addEventListener("click", (e) => {
+  const speakBtn = e.target.closest("[data-speak]");
+  if (!speakBtn || !("speechSynthesis" in window)) return;
+  const phrase = speakBtn.getAttribute("data-speak");
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(phrase);
+  utter.lang = "id-ID";
+  window.speechSynthesis.speak(utter);
+});
