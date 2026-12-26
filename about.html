@@ -60,6 +60,7 @@
         </button>
       </div>
     </header>
+
     <div id="site-menu" class="site-menu">
       <nav class="site-menu__inner" aria-label="Main navigation">
         <ul class="site-menu__list" style="--last: 4">
@@ -151,17 +152,19 @@
         </ul>
       </nav>
     </div>
+
     <main
-      class="w-screen bg-[#fff8f8] flex flex-col items-center pt-5 max-md:pt-2 pb-0"
+      class="w-full bg-[#fff8f8] flex flex-col items-center pt-5 max-md:pt-2 pb-0 overflow-x-clip"
     >
+      <!-- Hero Section -->
       <section
         id="home"
-        class="sticky top-5 transform-[scale(calc(1-var(--hero-p,0)*0.2))] origin-bottom will-change-transform min-h-120 w-[calc(100vw-80px)] h-[calc(50vh-40px)] max-md:w-[calc(100vw-40px)] max-md:h-[calc(50vh-20px)] overflow-hidden rounded-[clamp(24px,3.5vw,48px)] bg-nila text-white @container-size isolate shadow-[0_0_0_1px_rgba(45,83,158,0.06),0_28px_50px_rgba(45,83,158,0.08)]"
+        class="sticky top-5 transform-[scale(calc(1-var(--hero-p,0)*0.2))] origin-bottom will-change-transform min-h-88 md:min-h-112 w-[calc(100%-24px)] sm:w-[calc(100%-40px)] lg:w-[calc(100%-80px)] overflow-hidden rounded-[clamp(24px,3.5vw,48px)] bg-nila text-white isolate shadow-[0_0_0_1px_rgba(45,83,158,0.06),0_28px_50px_rgba(45,83,158,0.08)]"
       >
         <div
-          class="w-full relative px-16 py-20 max-lg:px-12 max-lg:py-14 max-sm:px-6"
+          class="w-full relative px-6 py-16 sm:px-10 md:px-12 lg:px-16 md:py-20 pb-28 md:pb-32"
         >
-          <div class="mb-5 flex items-center gap-5 text-xs">
+          <div class="mb-5 flex items-center gap-3 text-xs sm:text-sm">
             <a
               href="/index.html"
               class="rounded-sm underline-offset-4 hover:underline"
@@ -174,30 +177,33 @@
             >
           </div>
           <h1
-            class="font-unbounded max-sm:text-3xl leading-[1.02] font-black tracking-tight uppercase max-md:text-4xl text-6xl"
+            class="font-unbounded text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.05] font-black tracking-tight uppercase"
             data-i18n="about_hero_title"
           >
             WE BUILT THIS
             <br />FOR THE PAUSE
           </h1>
           <p
-            class="mt-5 text-base max-sm:text-sm leading-relaxed"
+            class="mt-4 md:mt-5 text-sm sm:text-base max-w-xl leading-relaxed"
             data-i18n="about_hero_subtitle"
           >
             For the second you know what to say and the words won't come.
           </p>
         </div>
         <div
-          class="absolute right-1/2 bottom-0 translate-x-1/5 translate-y-1/3 -z-1 aspect-square w-1/3 rounded-full bg-white/20 max-lg:w-3/4"
+          class="absolute right-1/2 bottom-0 translate-x-1/5 translate-y-1/3 -z-1 aspect-square w-3/4 lg:w-1/3 rounded-full bg-white/20"
         ></div>
       </section>
+
+      <!-- Main Content Sheet -->
       <div
-        class="w-full relative z-1 bg-krem rounded-t-[clamp(24px,3.5vw,48px)] -mt-20"
+        class="w-full relative z-1 bg-krem rounded-t-[clamp(24px,3.5vw,48px)] -mt-14 md:-mt-20"
       >
+        <!-- The Story -->
         <section
-          class="text-nila flex gap-14 justify-between mx-16 mt-20 max-lg:mx-12 max-sm:mx-6"
+          class="text-nila max-w-7xl mx-auto flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-16 justify-between px-6 sm:px-10 md:px-12 lg:px-16 pt-12 md:pt-20"
         >
-          <hgroup>
+          <hgroup class="md:w-5/12 shrink-0 flex flex-col gap-3">
             <p
               class="text-xs font-bold leading-4 tracking-wide uppercase"
               data-i18n="about_story_label"
@@ -205,15 +211,15 @@
               The Story
             </p>
             <h2
-              class="text-4xl font-black font-unbounded leading-9"
+              class="text-2xl sm:text-3xl lg:text-4xl font-black font-unbounded leading-tight"
               data-i18n="about_story_title"
             >
               Phrasebooks teach the wrong sentences.
             </h2>
           </hgroup>
-          <div class="flex flex-col gap-7">
+          <div class="md:w-7/12 flex flex-col gap-6 md:gap-7">
             <p
-              class="text-lg font-medium leading-7"
+              class="text-base sm:text-lg font-medium leading-relaxed"
               data-i18n="about_story_desc"
             >
               Phrasebooks teach “Where is the train station?”. What you need
@@ -221,130 +227,150 @@
               like a person. We built Gaulingo after watching exchange students
               go quiet at the stall next door.
             </p>
-            <div class="pl-7 border-l-4 border-terakota">
+            <div
+              class="pl-5 sm:pl-7 border-l-4 border-terakota flex flex-col gap-2"
+            >
               <p
-                class="text-2xl font-bold leading-8"
+                class="text-lg sm:text-xl lg:text-2xl font-bold leading-snug"
                 data-i18n="about_story_quote"
               >
                 “The grammar was never the hard part. Knowing which hand to use
                 was.”
               </p>
-              <p data-i18n="about_story_quote_author">
+              <p
+                class="text-sm font-medium"
+                data-i18n="about_story_quote_author"
+              >
                 Exchange student, one week in Bogor
               </p>
             </div>
           </div>
         </section>
+
+        <!-- Stats -->
         <section
-          class="w-full flex justify-between items-start overflow-hidden mt-25 mx-16 max-lg:mx-12 max-sm:mx-6"
+          class="max-w-7xl mx-auto px-6 sm:px-10 md:px-12 lg:px-16 mt-14 md:mt-24"
         >
-          <div
-            class="flex px-10 py-2 flex-col justify-start items-start gap-2 overflow-hidden grow"
-          >
-            <h3
-              class="justify-start text-nila text-6xl font-black font-unbounded leading-15"
+          <div class="flex flex-col md:flex-row justify-between items-stretch">
+            <!-- Stat 1 -->
+            <div
+              class="flex flex-row md:flex-col items-center md:items-start gap-6 md:gap-2 py-5 md:py-2 md:pr-8 border-b md:border-b-0 border-nila/20 flex-1"
             >
-              6
-            </h3>
-            <p
-              class="justify-start text-nila text-xl font-bold leading-7"
-              data-i18n="about_stat1_title"
+              <h3
+                class="w-24 md:w-auto shrink-0 text-nila text-5xl md:text-6xl font-black font-unbounded leading-none"
+              >
+                6
+              </h3>
+              <div class="flex flex-col gap-1">
+                <p
+                  class="text-nila text-lg md:text-xl font-bold leading-tight"
+                  data-i18n="about_stat1_title"
+                >
+                  situations
+                </p>
+                <p
+                  class="text-nila text-sm md:text-base font-medium leading-snug"
+                  data-i18n="about_stat1_desc"
+                >
+                  Where visitors get stuck
+                </p>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div
+              class="flex flex-row md:flex-col items-center md:items-start gap-6 md:gap-2 py-5 md:py-2 md:px-8 border-b md:border-b-0 md:border-l border-nila/20 flex-1"
             >
-              situations
-            </p>
-            <p
-              class="self-stretch justify-start text-nila text-base font-medium leading-6"
-              data-i18n="about_stat1_desc"
+              <h3
+                class="w-24 md:w-auto shrink-0 text-nila text-5xl md:text-6xl font-black font-unbounded leading-none"
+              >
+                36
+              </h3>
+              <div class="flex flex-col gap-1">
+                <p
+                  class="text-nila text-lg md:text-xl font-bold leading-tight"
+                  data-i18n="about_stat2_title"
+                >
+                  phrases
+                </p>
+                <p
+                  class="text-nila text-sm md:text-base font-medium leading-snug"
+                  data-i18n="about_stat2_desc"
+                >
+                  Checked by native speakers
+                </p>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div
+              class="flex flex-row md:flex-col items-center md:items-start gap-6 md:gap-2 py-5 md:py-2 md:pl-8 md:border-l border-nila/20 flex-1"
             >
-              Where visitors get stuck
-            </p>
-          </div>
-          <div
-            class="flex pr-10 py-2 border-l border-nila/20 px-10 flex-col justify-start items-start gap-2 overflow-hidden grow"
-          >
-            <h3
-              class="justify-start text-nila text-6xl font-black font-unbounded leading-15"
-            >
-              36
-            </h3>
-            <p
-              class="justify-start text-nila text-xl font-bold leading-7"
-              data-i18n="about_stat2_title"
-            >
-              phrases
-            </p>
-            <p
-              class="self-stretch justify-start text-nila text-base font-medium leading-6"
-              data-i18n="about_stat2_desc"
-            >
-              Checked by native speakers
-            </p>
-          </div>
-          <div
-            class="flex pr-10 py-2 border-l border-nila/20 px-10 flex-col justify-start items-start gap-2 overflow-hidden grow"
-          >
-            <h3
-              class="justify-start text-nila text-6xl font-black font-unbounded leading-15"
-            >
-              12
-            </h3>
-            <p
-              class="justify-start text-nila text-xl font-bold leading-7"
-              data-i18n="about_stat3_title"
-            >
-              languages
-            </p>
-            <p
-              class="self-stretch justify-start text-nila text-base font-medium leading-6"
-              data-i18n="about_stat3_desc"
-            >
-              Indonesian, Sundanese, ETC.
-            </p>
+              <h3
+                class="w-24 md:w-auto shrink-0 text-nila text-5xl md:text-6xl font-black font-unbounded leading-none"
+              >
+                12
+              </h3>
+              <div class="flex flex-col gap-1">
+                <p
+                  class="text-nila text-lg md:text-xl font-bold leading-tight"
+                  data-i18n="about_stat3_title"
+                >
+                  languages
+                </p>
+                <p
+                  class="text-nila text-sm md:text-base font-medium leading-snug"
+                  data-i18n="about_stat3_desc"
+                >
+                  Indonesian, Sundanese, ETC.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
+
+        <!-- The Team -->
         <section
-          class="flex flex-col gap-8 mt-25 mx-16 max-lg:mx-12 max-sm:mx-6"
+          class="max-w-7xl mx-auto flex flex-col gap-6 md:gap-8 mt-16 md:mt-24 px-6 sm:px-10 md:px-12 lg:px-16"
         >
-          <hgroup
-            class="flex flex-col justify-start items-start gap-3 overflow-hidden"
-          >
-            <div class="inline-flex justify-start items-start">
-              <h2
-                class="justify-start text-nila text-xs font-bold leading-4 tracking-wide"
-                data-i18n="about_team_label"
-              >
-                THE TEAM
-              </h2>
-            </div>
-            <div
-              class="justify-start text-nila text-3xl font-bold leading-8"
+          <hgroup class="flex flex-col items-start gap-2 md:gap-3">
+            <h2
+              class="text-nila text-xs font-bold leading-4 tracking-wide uppercase"
+              data-i18n="about_team_label"
+            >
+              THE TEAM
+            </h2>
+            <p
+              class="text-nila text-2xl md:text-3xl font-bold leading-tight"
               data-i18n="about_team_title"
             >
               Three students, one school
-            </div>
+            </p>
           </hgroup>
+
           <div class="w-full border-b border-nila flex flex-col relative">
+            <!-- Crew 1 -->
             <div
-              class="crew-row group relative py-8 md:py-10 border-t border-nila/30 flex justify-between items-center gap-6 cursor-pointer"
+              class="crew-row group relative py-6 md:py-10 border-t border-nila/30 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 sm:gap-6 cursor-pointer"
             >
               <span
                 class="pointer-events-none absolute top-0 left-0 h-1 w-full bg-nila origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100"
               ></span>
 
               <div
-                class="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-15"
+                class="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] md:group-hover:translate-x-10"
               >
                 <span
-                  class="w-10 md:w-14 text-xs md:text-sm font-medium tracking-widest text-nila/80"
+                  class="w-8 sm:w-12 md:w-14 text-xs md:text-sm font-medium tracking-widest text-nila/80 shrink-0"
                 >
                   01
                 </span>
 
                 <h3
-                  class="relative inline-block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-unbounded uppercase leading-none select-none"
+                  class="relative inline-block text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-black font-unbounded uppercase leading-none select-none"
                 >
                   <span
-                    class="block text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)]"
+                    class="block text-krem [paint-order:stroke_fill] [-webkit-text-stroke:3px_var(--color-nila)] md:[-webkit-text-stroke:4px_var(--color-nila)]"
                   >
                     Fakhril
                   </span>
@@ -358,32 +384,34 @@
               </div>
 
               <p
-                class="opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] text-right text-nila text-xs font-semibold uppercase tracking-widest z-10"
+                class="pl-8 sm:pl-0 sm:opacity-0 sm:-translate-x-3 sm:group-hover:opacity-100 sm:group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] sm:text-right text-nila text-xs font-semibold uppercase tracking-widest z-10"
               >
                 UI/UX &amp; Research
               </p>
             </div>
+
+            <!-- Crew 2 -->
             <div
-              class="crew-row group relative py-8 md:py-10 border-t border-nila/30 flex justify-between items-center gap-6 cursor-pointer"
+              class="crew-row group relative py-6 md:py-10 border-t border-nila/30 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 sm:gap-6 cursor-pointer"
             >
               <span
                 class="pointer-events-none absolute top-0 left-0 h-1 w-full bg-nila origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100"
               ></span>
 
               <div
-                class="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-15"
+                class="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] md:group-hover:translate-x-10"
               >
                 <span
-                  class="w-10 md:w-14 text-xs md:text-sm font-medium tracking-widest text-nila/80"
+                  class="w-8 sm:w-12 md:w-14 text-xs md:text-sm font-medium tracking-widest text-nila/80 shrink-0"
                 >
                   02
                 </span>
 
                 <h3
-                  class="relative inline-block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-unbounded uppercase leading-none select-none"
+                  class="relative inline-block text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-black font-unbounded uppercase leading-none select-none"
                 >
                   <span
-                    class="block text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)]"
+                    class="block text-krem [paint-order:stroke_fill] [-webkit-text-stroke:3px_var(--color-nila)] md:[-webkit-text-stroke:4px_var(--color-nila)]"
                   >
                     Hilmi
                   </span>
@@ -397,32 +425,34 @@
               </div>
 
               <p
-                class="opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] text-right text-nila text-xs font-semibold uppercase tracking-widest z-10"
+                class="pl-8 sm:pl-0 sm:opacity-0 sm:-translate-x-3 sm:group-hover:opacity-100 sm:group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] sm:text-right text-nila text-xs font-semibold uppercase tracking-widest z-10"
               >
                 Frontend &amp; Creative
               </p>
             </div>
+
+            <!-- Crew 3 -->
             <div
-              class="crew-row group relative py-8 md:py-10 border-t border-nila/30 flex justify-between items-center gap-6 cursor-pointer"
+              class="crew-row group relative py-6 md:py-10 border-t border-nila/30 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 sm:gap-6 cursor-pointer"
             >
               <span
                 class="pointer-events-none absolute top-0 left-0 h-1 w-full bg-nila origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100"
               ></span>
 
               <div
-                class="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-15"
+                class="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] md:group-hover:translate-x-10"
               >
                 <span
-                  class="w-10 md:w-14 text-xs md:text-sm font-medium tracking-widest text-nila/80"
+                  class="w-8 sm:w-12 md:w-14 text-xs md:text-sm font-medium tracking-widest text-nila/80 shrink-0"
                 >
                   03
                 </span>
 
                 <h3
-                  class="relative inline-block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-unbounded uppercase leading-none select-none"
+                  class="relative inline-block text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-black font-unbounded uppercase leading-none select-none"
                 >
                   <span
-                    class="block text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)]"
+                    class="block text-krem [paint-order:stroke_fill] [-webkit-text-stroke:3px_var(--color-nila)] md:[-webkit-text-stroke:4px_var(--color-nila)]"
                   >
                     Alfath
                   </span>
@@ -436,137 +466,145 @@
               </div>
 
               <p
-                class="opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] text-right text-nila text-xs font-semibold uppercase tracking-widest z-10"
+                class="pl-8 sm:pl-0 sm:opacity-0 sm:-translate-x-3 sm:group-hover:opacity-100 sm:group-hover:translate-x-0 transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] sm:text-right text-nila text-xs font-semibold uppercase tracking-widest z-10"
               >
                 Backend &amp; Data
               </p>
             </div>
           </div>
         </section>
+
+        <!-- How We Checked It & Built With -->
         <section
-          class="flex gap-10 grow text-nila mt-25 mx-16 max-lg:mx-12 max-sm:mx-6 overflow-x-clip"
+          class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 lg:gap-12 text-nila mt-16 md:mt-24 px-6 sm:px-10 md:px-12 lg:px-16 overflow-x-clip"
         >
           <div class="flex flex-col grow">
-            <hgroup class="flex flex-col gap-4 mb-7.5">
+            <hgroup class="flex flex-col gap-3 mb-6">
               <p
-                class="text-xs font-bold leading-4 tracking-wide"
+                class="text-xs font-bold leading-4 tracking-wide uppercase"
                 data-i18n="about_check_label"
               >
                 HOW WE CHECKED IT
               </p>
               <h2
-                class="text-3xl font-bold leading-8"
+                class="text-2xl md:text-3xl font-bold leading-tight"
                 data-i18n="about_check_title"
               >
                 Vetted for real-life conversations.
               </h2>
             </hgroup>
-            <div class="w-2.5 h-2 relative"></div>
-            <div class="py-5 border-t border-nila/20 flex gap-4">
-              <p
-                class="p-1 bg-nila items-center justify-center flex rounded-full aspect-square text-white font-medium leading-6"
+
+            <div class="py-5 border-t border-nila/20 flex items-center gap-4">
+              <span
+                class="w-9 h-9 shrink-0 bg-nila flex items-center justify-center rounded-full text-white text-sm font-bold"
               >
                 1
-              </p>
+              </span>
               <p
-                class="text-lg font-medium leading-7"
+                class="text-base md:text-lg font-medium leading-snug"
                 data-i18n="about_check_1"
               >
                 Taken from real-life situations, not a dictionary.
               </p>
             </div>
-            <div class="py-5 border-t border-nila/20 flex gap-4">
-              <p
-                class="p-1 bg-nila items-center justify-center flex rounded-full aspect-square text-white font-medium leading-6"
+            <div class="py-5 border-t border-nila/20 flex items-center gap-4">
+              <span
+                class="w-9 h-9 shrink-0 bg-nila flex items-center justify-center rounded-full text-white text-sm font-bold"
               >
                 2
-              </p>
+              </span>
               <p
-                class="text-lg font-medium leading-7"
+                class="text-base md:text-lg font-medium leading-snug"
                 data-i18n="about_check_2"
               >
                 Read aloud and refined by a native speaker.
               </p>
             </div>
-            <div class="py-5 border-t border-nila/20 flex gap-4">
-              <p
-                class="p-1 bg-nila items-center justify-center flex rounded-full aspect-square text-white font-medium leading-6"
+            <div class="py-5 border-t border-nila/20 flex items-center gap-4">
+              <span
+                class="w-9 h-9 shrink-0 bg-nila flex items-center justify-center rounded-full text-white text-sm font-bold"
               >
                 3
-              </p>
+              </span>
               <p
-                class="text-lg font-medium leading-7"
+                class="text-base md:text-lg font-medium leading-snug"
                 data-i18n="about_check_3"
               >
                 Cultural tips verified by a teacher.
               </p>
             </div>
           </div>
+
           <div
-            class="max-w-1/4 grow p-9 bg-pasir rounded-4xl flex flex-col gap-4 overflow-hidden"
+            class="w-full lg:max-w-sm shrink-0 p-6 sm:p-8 lg:p-9 bg-pasir rounded-3xl lg:rounded-4xl flex flex-col gap-5 overflow-hidden self-start"
           >
             <h3
-              class="text-xs font-bold leading-4 tracking-wide"
+              class="text-xs font-bold leading-4 tracking-wide uppercase"
               data-i18n="about_built_label"
             >
               BUILT WITH
             </h3>
             <div class="flex gap-2 flex-wrap">
               <p
-                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 font-medium leading-6 px-4 py-2 rounded-full border border-nila/80"
+                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 text-sm font-medium leading-6 px-4 py-1.5 rounded-full border border-nila/80"
               >
                 HTML
               </p>
               <p
-                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 font-medium leading-6 px-4 py-2 rounded-full border border-nila/80"
+                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 text-sm font-medium leading-6 px-4 py-1.5 rounded-full border border-nila/80"
               >
                 Tailwind CSS
               </p>
               <p
-                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 font-medium leading-6 px-4 py-2 rounded-full border border-nila/80"
+                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 text-sm font-medium leading-6 px-4 py-1.5 rounded-full border border-nila/80"
               >
                 JavaScript
               </p>
               <p
-                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 font-medium leading-6 px-4 py-2 rounded-full border border-nila/80"
+                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 text-sm font-medium leading-6 px-4 py-1.5 rounded-full border border-nila/80"
               >
                 GitHub
               </p>
               <p
-                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 font-medium leading-6 px-4 py-2 rounded-full border border-nila/80"
+                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 text-sm font-medium leading-6 px-4 py-1.5 rounded-full border border-nila/80"
               >
                 Vercel
               </p>
               <p
-                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 font-medium leading-6 px-4 py-2 rounded-full border border-nila/80"
+                class="text-nila hover:text-pasir hover:bg-nila transition-all duration-300 text-sm font-medium leading-6 px-4 py-1.5 rounded-full border border-nila/80"
               >
                 Figma
               </p>
             </div>
-            <p class="font-medium leading-6" data-i18n="about_built_desc">
+            <p
+              class="text-sm md:text-base font-medium leading-relaxed"
+              data-i18n="about_built_desc"
+            >
               Deployed straight from GitHub via Vercel.
             </p>
             <a
               href="https://github.com/glomind/gaulingo"
-              class="text-pasir font-bold text-sm leading-none px-4 py-3.5 bg-nila rounded-full flex gap-1.5 justify-center items-center whitespace-nowrap"
+              class="w-full sm:w-fit text-pasir font-bold text-sm leading-none px-5 py-3.5 bg-nila rounded-full flex gap-1.5 justify-center items-center whitespace-nowrap hover:opacity-90 transition-opacity"
             >
               <span data-i18n="about_built_btn">See the repository</span>
               <i class="ph-bold ph-arrow-up-right text-base shrink-0"></i>
             </a>
           </div>
         </section>
+
+        <!-- CTA Section -->
         <section
-          class="full-bleed-section text-center p-10 relative w-full bg-nila h-screen mt-50 flex flex-col items-center justify-center text-matahari gap-4"
+          class="full-bleed-section text-center px-6 py-24 md:p-10 relative w-full bg-nila min-h-[75vh] md:h-screen mt-20 md:mt-32 lg:mt-40 flex flex-col items-center justify-center text-matahari gap-4"
         >
           <p
-            class="text-base font-bold"
+            class="text-xs sm:text-sm md:text-base font-bold tracking-wide"
             data-cta-reveal="left"
             data-i18n="cta_tagline"
           >
             NO SIGN-UP · NO APP · JUST OPEN IT
           </p>
           <h2
-            class="text-matahari font-black font-unbounded text-[100px] max-md:text-6xl [@media(max-width:375px)]:text-5xl tracking-[-3px] leading-26 max-md:leading-16 max-sm:leading-15"
+            class="text-matahari font-black font-unbounded text-5xl sm:text-6xl md:text-7xl lg:text-[100px] tracking-tight lg:tracking-[-3px] leading-[1.05]"
             data-cta-reveal="right"
           >
             <span data-i18n="cta_title_1">Ready to</span> <br /><span
@@ -576,45 +614,47 @@
             >
           </h2>
           <p
-            class="font-medium text-xl"
+            class="font-medium text-base sm:text-lg md:text-xl max-w-md md:max-w-none"
             data-cta-reveal="left"
             data-i18n="cta_subtitle"
           >
             Start with one phrase today. Tomorrow you will use it.
           </p>
           <div
-            class="mt-7 flex flex-wrap justify-center gap-5 max-sm:w-full max-sm:flex-col"
+            class="mt-6 md:mt-7 flex flex-col sm:flex-row justify-center gap-4 md:gap-5 w-full max-w-xs sm:max-w-none"
             data-cta-reveal="right"
           >
             <button
-              class="flex items-center justify-center gap-2 text-sm font-bold px-6 py-4 bg-matahari text-nila rounded-full border-2 border-matahari hover:text-matahari hover:bg-transparent transition-colors duration-300 max-sm:w-full"
+              class="flex items-center justify-center gap-2 text-sm font-bold px-6 py-4 bg-matahari text-nila rounded-full border-2 border-matahari hover:text-matahari hover:bg-transparent transition-colors duration-300 w-full sm:w-auto cursor-pointer"
             >
               <span data-i18n="cta_btn_explore">START EXPLORING</span>
               <i class="ph-bold ph-arrow-right text-lg"></i>
             </button>
             <button
               data-open-gali
-              class="flex items-center justify-center gap-2 text-sm font-bold border-2 border-matahari px-6 py-4 rounded-full hover:bg-matahari hover:text-nila transition-all duration-300 max-sm:w-full"
+              class="flex items-center justify-center gap-2 text-sm font-bold border-2 border-matahari px-6 py-4 rounded-full hover:bg-matahari hover:text-nila transition-all duration-300 w-full sm:w-auto cursor-pointer"
             >
-              <i class="ph-bold ph-chat-circle-dots"></i>
+              <i class="ph-bold ph-chat-circle-dots text-lg"></i>
               <span data-i18n="cta_btn_chat">CHAT WITH GALI</span>
             </button>
           </div>
         </section>
       </div>
     </main>
+
+    <!-- Footer -->
     <footer
       id="site-footer"
-      class="site-footer bg-matahari text-nila relative w-full overflow-hidden px-16 py-16 max-lg:px-12 max-lg:py-12 max-md:px-6"
+      class="site-footer bg-matahari text-nila relative w-full overflow-hidden px-6 py-12 sm:px-10 md:px-12 lg:px-16 lg:py-16"
     >
       <div
         class="max-w-7xl mx-auto flex flex-col justify-between min-h-0 max-lg:min-h-[70vh] gap-12"
       >
         <div
-          class="grid grid-cols-4 max-lg:grid-cols-2 max-md:grid-cols-1 gap-12 max-lg:gap-10 items-start"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 items-start"
         >
           <div
-            class="flex flex-col justify-between h-full gap-24 max-lg:gap-12"
+            class="flex flex-col justify-between h-full gap-10 lg:gap-24"
             data-footer-reveal="fade-up"
           >
             <div class="flex flex-col gap-3 font-semibold text-base">
@@ -670,6 +710,7 @@
               </div>
             </div>
           </div>
+
           <div class="flex flex-col gap-6" data-footer-reveal="fade-up">
             <h3
               class="text-nila/70 font-medium text-sm"
@@ -682,7 +723,7 @@
                 <p class="text-xs text-nila/60 font-medium mb-1">Email</p>
                 <a
                   href="mailto:gaulingoadz@.gmail.com"
-                  class="text-2xl max-md:text-xl font-bold underline underline-offset-4 decoration-nila/40 hover:decoration-nila hover:text-biru-aksen transition-all break-all"
+                  class="text-xl lg:text-2xl font-bold underline underline-offset-4 decoration-nila/40 hover:decoration-nila hover:text-biru-aksen transition-all break-all"
                   >gaulingoadz@.gmail.com</a
                 >
               </div>
@@ -693,9 +734,7 @@
                 >
                   Based in
                 </p>
-                <p class="text-2xl max-md:text-xl font-bold">
-                  Bogor, Indonesia
-                </p>
+                <p class="text-xl lg:text-2xl font-bold">Bogor, Indonesia</p>
               </div>
               <div>
                 <p
@@ -705,7 +744,7 @@
                   Languages
                 </p>
                 <p
-                  class="text-2xl max-md:text-xl font-bold"
+                  class="text-xl lg:text-2xl font-bold"
                   data-i18n="footer_languages_val"
                 >
                   Indonesian &amp; Sundanese
@@ -713,14 +752,13 @@
               </div>
             </div>
           </div>
+
           <div class="flex flex-col gap-6" data-footer-reveal="fade-up">
             <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_nav">
               Navigation
             </h3>
             <nav aria-label="Footer navigation">
-              <ul
-                class="flex flex-col gap-3 font-semibold text-xl max-md:text-lg"
-              >
+              <ul class="flex flex-col gap-3 font-semibold text-lg lg:text-xl">
                 <li>
                   <a
                     href="/index.html"
@@ -764,12 +802,13 @@
               </ul>
             </nav>
           </div>
+
           <div
-            class="flex flex-col justify-between items-end max-lg:items-start h-full gap-8"
+            class="flex flex-col justify-between items-start lg:items-end h-full gap-8"
             data-footer-reveal="fade-up"
           >
             <div
-              class="flex items-center gap-2 self-end max-lg:self-start text-xs font-medium text-nila/70"
+              class="flex items-center gap-2 self-start lg:self-end text-xs font-medium text-nila/70"
             >
               <span>Copyright © — 2026 Gaulingo</span>
               <div
@@ -779,28 +818,28 @@
               </div>
             </div>
             <div
-              class="flex items-center gap-8 max-lg:gap-6 my-auto self-end max-lg:self-start"
+              class="flex items-center gap-6 lg:gap-8 my-auto self-start lg:self-end"
             >
               <button
                 id="scroll-to-top"
                 type="button"
                 aria-label="Back to top"
-                class="w-16 h-16 max-md:w-14 max-md:h-14 rounded-full border border-nila/40 flex items-center justify-center text-nila hover:bg-nila hover:text-matahari hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer shrink-0"
+                class="w-14 h-14 lg:w-16 lg:h-16 rounded-full border border-nila/40 flex items-center justify-center text-nila hover:bg-nila hover:text-matahari hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer shrink-0"
               >
-                <i class="ph-bold ph-arrow-up text-2xl max-md:text-xl"></i>
+                <i class="ph-bold ph-arrow-up text-xl lg:text-2xl"></i>
               </button>
 
               <h2
-                class="font-unbounded font-black text-nila text-[11rem] max-lg:text-9xl max-md:text-8xl leading-none select-none tracking-tighter relative"
+                class="font-unbounded font-black text-nila text-8xl lg:text-[11rem] leading-none select-none tracking-tighter relative"
               >
                 G<sup
-                  class="text-2xl max-md:text-xl font-normal absolute top-4 -right-6 max-md:-right-5"
+                  class="text-xl lg:text-2xl font-normal absolute top-4 -right-5 lg:-right-6"
                   >®</sup
                 >
               </h2>
             </div>
             <p
-              class="text-right max-lg:text-left text-nila/70 text-sm max-md:text-xs font-medium leading-relaxed max-w-xs self-end max-lg:self-start"
+              class="text-left lg:text-right text-nila/70 text-xs lg:text-sm font-medium leading-relaxed max-w-xs self-start lg:self-end"
               data-i18n="footer_tagline"
             >
               Say it like a local.<br />
@@ -811,7 +850,8 @@
         </div>
       </div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
-    <script items-center src="/script.js"></script>
+    <script src="/script.js"></script>
   </body>
 </html>
