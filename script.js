@@ -860,6 +860,10 @@ function renderKartuFrasa(frasa) {
   if (elMeaning) {
     elMeaning.textContent = `"${lang === "id" ? frasa.arti_id : frasa.arti_en}"`;
   }
+  document.querySelectorAll("[data-potd-play]").forEach((btn) => {
+    btn.dataset.playPhrase = frasa.asli;
+    btn.dataset.playDialect = frasa.daerah || "Indonesia";
+  });
 }
 
 if (!document.getElementById("btn-daerah-style")) {
@@ -999,11 +1003,6 @@ function initKartuBahasaLokal() {
   }
 
   renderKartuFrasa(frasaDefault);
-}
-
-function playPotd(rate, button) {
-  const phrase = document.getElementById("potd-phrase");
-  if (phrase) window.playGaliAudio?.(phrase.textContent.trim(), rate, button);
 }
 
 if (document.readyState === "loading") {
@@ -1311,7 +1310,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let waveTimer = null;
+  let isHowPlaying = false;
   let currentSpeed = 1;
+  let howPlay = null;
 
   const stopAudioSimulation = () => {
     if (waveTimer) {
@@ -1320,9 +1321,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const playIcon = document.getElementById("how-audio-icon");
     if (playIcon) playIcon.className = "ph-fill ph-play text-lg";
-    try {
-      window.speechSynthesis?.cancel();
-    } catch (_) {}
+    if (isHowPlaying) window.stopGaliAudio();
+    isHowPlaying = false;
   };
 
   document.addEventListener("click", (e) => {
@@ -1360,7 +1360,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 2. Klik Speed Toggle (1x / 0.5x slow) di Step 2
+    // 2. Klik Speed Toggle (1x / 0.75x slow) di Step 2
     const speedBtn = e.target.closest(".how-speed-btn");
     if (speedBtn) {
       currentSpeed = Number(speedBtn.dataset.speed) || 1;
@@ -1381,34 +1381,38 @@ document.addEventListener("DOMContentLoaded", () => {
       const playIcon = document.getElementById("how-audio-icon");
       const waveBars = document.querySelectorAll("#how-waveform .wave-bar");
 
-      if (waveTimer) {
+      if (isHowPlaying) {
         stopAudioSimulation();
         return;
       }
 
-      let idx = 0;
-      if (playIcon) playIcon.className = "ph-fill ph-pause text-lg";
+      stopAudioSimulation();
       waveBars.forEach((bar) => (bar.style.opacity = "0.3"));
+      if (playIcon) playIcon.className = "ph ph-spinner animate-spin text-lg";
 
-      try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance("Berapa harganya?");
-          utter.lang = "id-ID";
-          utter.rate = currentSpeed;
-          window.speechSynthesis.speak(utter);
-        }
-      } catch (_) {}
-
-      const intervalMs = currentSpeed === 0.5 ? 140 : 75;
-      waveTimer = setInterval(() => {
-        if (idx < waveBars.length) {
-          waveBars[idx].style.opacity = "1";
-          idx++;
-        } else {
-          stopAudioSimulation();
-        }
-      }, intervalMs);
+      const played = window.playGaliAudio(
+        "Berapa harganya?",
+        currentSpeed,
+        null,
+        "Indonesia",
+        (seconds) => {
+          let idx = 0;
+          if (playIcon) playIcon.className = "ph-fill ph-pause text-lg";
+          waveTimer = setInterval(
+            () => {
+              if (idx < waveBars.length) waveBars[idx++].style.opacity = "1";
+            },
+            ((seconds || 1.3 / currentSpeed) * 1000) / waveBars.length,
+          );
+        },
+      );
+      isHowPlaying = true;
+      const thisPlay = (howPlay = played);
+      played.then(() => {
+        if (thisPlay !== howPlay) return; // a newer press took over
+        isHowPlaying = false;
+        stopAudioSimulation();
+      });
       return;
     }
 
@@ -1489,73 +1493,6 @@ document.addEventListener("DOMContentLoaded", () => {
       audioRequired: true,
     },
   ];
-
-  let galiAudioUrl = null;
-  let galiAudioPlayer = null;
-  let galiAudioReset = null;
-
-  async function playGaliAudio(text, rateOrButton = 1, maybeButton = null) {
-    if (!text) return;
-
-    let rate = 1;
-    let button = maybeButton;
-    if (typeof rateOrButton === "object" && rateOrButton !== null) {
-      button = rateOrButton;
-    } else if (typeof rateOrButton === "number") {
-      rate = rateOrButton;
-    }
-
-    if (galiAudioPlayer) {
-      galiAudioPlayer.pause();
-      galiAudioPlayer = null;
-    }
-    if (galiAudioUrl) {
-      URL.revokeObjectURL(galiAudioUrl);
-      galiAudioUrl = null;
-    }
-    // A newer clip takes over: give the previous button back first
-    galiAudioReset?.();
-
-    const original = button?.innerHTML;
-    const isCurrent = () => galiAudioReset === resetButton;
-    const resetButton = () => {
-      if (button && isCurrent()) {
-        button.disabled = false;
-        button.innerHTML = original;
-      }
-    };
-    galiAudioReset = resetButton;
-
-    if (button) {
-      button.disabled = true;
-      button.innerHTML = '<i class="ph ph-spinner animate-spin text-sm"></i>';
-    }
-
-    try {
-      const response = await fetch("/api/speech", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, rate }),
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || `Audio gagal (${response.status})`);
-      }
-      const clip = await response.blob();
-      if (!isCurrent()) return;
-      galiAudioUrl = URL.createObjectURL(clip);
-      galiAudioPlayer = new Audio(galiAudioUrl);
-      galiAudioPlayer.onended = resetButton;
-      galiAudioPlayer.onerror = resetButton;
-      await galiAudioPlayer.play();
-    } catch (error) {
-      if (!isCurrent()) return;
-      console.error("Gali audio error:", error);
-      resetButton();
-    }
-  }
-
-  window.playGaliAudio = playGaliAudio;
 
   function jawabanFallback(question) {
     const q = question.toLowerCase();
@@ -1648,7 +1585,7 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
               <button
                 type="button"
-                data-gali-speak="${(reply.phrase || "").replace(/"/g, "&quot;")}"
+                data-play-phrase="${(reply.phrase || "").replace(/"/g, "&quot;")}"
                 style="background-color: var(--color-nila, #243b7a); color: #ffffff"
                 class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center hover:opacity-90 cursor-pointer"
                 aria-label="Dengarkan pengucapan"
@@ -2072,12 +2009,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const speakBtn = e.target.closest("[data-gali-speak]");
-      if (speakBtn) {
-        playGaliAudio(speakBtn.dataset.galiSpeak, 1, speakBtn);
-        return;
-      }
-
       const clickedFormBtn = e.target.closest(
         "#inline-gali-form button, #gali-drawer-form button",
       );
@@ -2428,8 +2359,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })();
 (() => {
-  // Data: src/phrases/stall.js, loaded on the Stall page only
-  const stallPhrasesData = window.stallPhrasesData || {};
+  // Data: src/phrases/<page>.js, each loaded on its own page only
+  const pagePhrases =
+    window.stallPhrasesData ||
+    window.schoolPhrasesData ||
+    window.minibusPhrasesData ||
+    window.smallTalkPhrasesData ||
+    window.foodPhrasesData ||
+    window.emergencyPhrasesData;
 
   const regionSubtitles = {
     en: {
@@ -2835,16 +2772,12 @@ document.addEventListener("DOMContentLoaded", () => {
       : "en";
   }
 
-  function renderStallPhrases() {
-    const listItems = document.querySelectorAll("ol > li");
-    if (!listItems.length) return;
-
+  function renderSituationPhrases() {
+    if (!pagePhrases) return;
     const uiLang = getActiveUiLang();
-    const phrases =
-      stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
 
-    listItems.forEach((li, idx) => {
-      const item = phrases[idx];
+    document.querySelectorAll("main ol > li").forEach((li, idx) => {
+      const item = pagePhrases[activeDialect][idx];
       if (!item) return;
 
       const heading = li.querySelector("h3");
@@ -2858,47 +2791,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (metaPs[2])
         metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
       if (playBtn) {
-        playBtn.onclick = (e) => {
-          e.stopPropagation();
-          if (window.playGaliAudio) {
-            window.playGaliAudio(item.phrase, 1, playBtn);
-          }
-        };
-      }
-
-      function renderStallPhrases() {
-        const listItems = document.querySelectorAll("main ol > li");
-        if (!listItems.length) return;
-
-        const uiLang = getUiLang();
-        const phrases =
-          stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
-
-        listItems.forEach((li, idx) => {
-          const item = phrases[idx];
-          if (!item) return;
-
-          const heading = li.querySelector("h3");
-          const metaPs = li.querySelectorAll("div > div > p");
-          const playBtn = li.querySelector("button"); // <-- tambahkan baris ini
-
-          if (heading) heading.textContent = item.phrase;
-          if (metaPs[0])
-            metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
-          if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-          if (metaPs[2])
-            metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
-
-          // <-- TARUH DI SINI
-          if (playBtn) {
-            playBtn.onclick = (e) => {
-              e.stopPropagation();
-              if (window.playGaliAudio) {
-                window.playGaliAudio(item.phrase, 1, playBtn);
-              }
-            };
-          }
-        });
+        playBtn.dataset.playPhrase = item.phrase;
+        playBtn.dataset.playDialect = activeDialect;
       }
     });
   }
@@ -2950,11 +2844,11 @@ document.addEventListener("DOMContentLoaded", () => {
         uiLang === "id" ? `${total} situasi` : `${total} situation${total === "1" ? "" : "s"}`;
     }
 
-    renderStallPhrases();
+    renderSituationPhrases();
     syncDropdownRegionSubtitles(uiLang);
   }
 
-  // Pantau pergantian tombol Indonesia vs Bahasa Daerah di stall.html
+  // Pantau pergantian tombol Indonesia vs Bahasa Daerah di halaman situasi
   function watchDialectSwitcher() {
     const btnIndo = document.getElementById("btn-indonesia");
     const daerahLabel = document.getElementById("daerah-label");
@@ -2963,7 +2857,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnIndo) {
       btnIndo.addEventListener("click", () => {
         activeDialect = "Indonesia";
-        renderStallPhrases();
+        renderSituationPhrases();
       });
     }
 
@@ -2971,9 +2865,9 @@ document.addEventListener("DOMContentLoaded", () => {
       daerahList.addEventListener("click", () => {
         setTimeout(() => {
           const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
-          if (stallPhrasesData[picked]) {
+          if (pagePhrases?.[picked]) {
             activeDialect = picked;
-            renderStallPhrases();
+            renderSituationPhrases();
           }
         }, 0);
       });
@@ -3006,41 +2900,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     watchDialectSwitcher();
     applyAllTranslations();
-  }
-  function renderStallPhrases() {
-    if (!window.location.pathname.includes("/stall")) return;
-
-    const listItems = document.querySelectorAll("main ol > li");
-    if (!listItems.length) return;
-
-    const uiLang = getActiveUiLang();
-    const phrases =
-      stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
-
-    listItems.forEach((li, idx) => {
-      const item = phrases[idx];
-      if (!item) return;
-
-      const heading = li.querySelector("h3");
-      const metaPs = li.querySelectorAll("div > div > p");
-      const playBtn = li.querySelector("button");
-
-      if (heading) heading.textContent = item.phrase;
-      if (metaPs[0])
-        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
-      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-      if (metaPs[2])
-        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
-
-      if (playBtn) {
-        playBtn.onclick = (e) => {
-          e.stopPropagation();
-          if (window.playGaliAudio) {
-            window.playGaliAudio(item.phrase, 1, playBtn);
-          }
-        };
-      }
-    });
   }
 })();
 // --- Button Manual Kiri + Animasi Masuk Smooth untuk Panel Kanan ---
@@ -3410,9 +3269,9 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>`;
   };
 
-  const phraseRow = (phrase, sub, chip) => `
+  const phraseRow = (phrase, sub, chip, dialect = "Indonesia") => `
       <div class="${ROW} cursor-pointer" data-search-row>
-        <button type="button" data-search-speak="${escapeHtml(phrase)}" aria-label="${isId() ? "Putar audio" : "Play audio"}: ${escapeHtml(phrase)}" class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition-transform hover:scale-105"><i class="ph-fill ph-play text-sm"></i></button>
+        <button type="button" data-search-speak="${escapeHtml(phrase)}" data-search-dialect="${dialect}" aria-label="${isId() ? "Putar audio" : "Play audio"}: ${escapeHtml(phrase)}" class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition-transform hover:scale-105"><i class="ph-fill ph-play text-sm"></i></button>
         ${rowText(phrase, sub)}
         ${chip}
       </div>`;
@@ -3433,6 +3292,7 @@ document.addEventListener("DOMContentLoaded", () => {
       p.phrase,
       mark(`“${id ? p.id : p.en}”${region}`),
       tagChip(p.lang, "bg-biru-pucat text-nila"),
+      p.lang,
     );
   };
   const cityRow = ({ name, lang }) => {
@@ -3693,8 +3553,13 @@ document.addEventListener("DOMContentLoaded", () => {
       closePanel();
     } else {
       const speak = e.target.closest("[data-search-row]")?.querySelector("[data-search-speak]");
-      if (speak && !speak.disabled)
-        window.playGaliAudio?.(speak.dataset.searchSpeak, 1, speak);
+      if (speak && !speak.hasAttribute("aria-busy"))
+        window.playGaliAudio(
+          speak.dataset.searchSpeak,
+          1,
+          speak,
+          speak.dataset.searchDialect,
+        );
     }
   });
   document.addEventListener("click", (e) => {

@@ -5,6 +5,7 @@
 @source "../about.html";
 @source "../chatGali.html";
 @source "../script.js";
+@source "../src/gali-*.js";
 @source "../situations/*.html";
 
 @theme {

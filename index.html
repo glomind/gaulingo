@@ -691,7 +691,7 @@
                     </div>
                     <button
                       type="button"
-                      onclick="playGaliAudio('Berapa harganya?', this)"
+                      data-play-phrase="Berapa harganya?"
                       class="grid size-11 max-sm:size-10 shrink-0 place-items-center rounded-full bg-nila text-white transition hover:scale-110 cursor-pointer"
                     >
                       <i class="ph-fill ph-play"></i>
@@ -716,7 +716,7 @@
                     </div>
                     <button
                       type="button"
-                      onclick="playGaliAudio('Boleh kurang?', this)"
+                      data-play-phrase="Boleh kurang?"
                       class="grid size-11 max-sm:size-10 shrink-0 place-items-center rounded-full bg-nila text-white transition hover:scale-110 cursor-pointer"
                     >
                       <i class="ph-fill ph-play"></i>
@@ -741,7 +741,7 @@
                     </div>
                     <button
                       type="button"
-                      onclick="playGaliAudio('Terima kasih, Bu!', this)"
+                      data-play-phrase="Terima kasih, Bu!"
                       class="grid size-11 max-sm:size-10 shrink-0 place-items-center rounded-full bg-nila text-white transition hover:scale-110 cursor-pointer"
                     >
                       <i class="ph-fill ph-play"></i>
@@ -1198,10 +1198,10 @@
                 </button>
                 <button
                   type="button"
-                  data-speed="0.5"
+                  data-speed="0.75"
                   class="how-speed-btn bg-transparent text-nila border border-nila/60 rounded-full font-semibold text-sm h-11 px-4 flex items-center justify-center cursor-pointer transition-colors"
                 >
-                  0.5x slow
+                  0.75x slow
                 </button>
               </div>
             </div>
@@ -1261,7 +1261,7 @@
                         id="how-gali-play"
                         type="button"
                         aria-label="Play audio"
-                        onclick="playGaliAudio('Nggak pedas, ya.', this)"
+                        data-play-phrase="Nggak pedas, ya."
                         class="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-hijau text-white transition hover:scale-105 max-md:size-11"
                       >
                         <i class="ph-fill ph-play text-base"></i>
@@ -1280,7 +1280,8 @@
               <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onclick="playGaliAudio('Nggak pedas, ya.', 0.6, document.getElementById('how-gali-play'))"
+                  data-play-phrase="Nggak pedas, ya."
+                  data-play-rate="0.75"
                   class="flex min-h-10 cursor-pointer items-center rounded-full px-4 py-1.5 text-[15px] leading-5 transition-colors bg-hijau font-bold text-white hover:bg-hutan"
                   data-i18n="how_chip_slow"
                 >
@@ -1380,7 +1381,8 @@
               <div class="mt-7.5 flex gap-3 max-md:mt-5">
                 <button
                   type="button"
-                  onclick="playPotd(1, this)"
+                  data-potd-play
+                  data-play-phrase="Terima kasih banyak!"
                   class="flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-matahari px-6 text-[17px] font-bold text-nila transition-opacity hover:opacity-90"
                 >
                   <i class="ph-fill ph-speaker-high text-lg"></i>
@@ -1388,7 +1390,9 @@
                 </button>
                 <button
                   type="button"
-                  onclick="playPotd(0.6, this)"
+                  data-potd-play
+                  data-play-phrase="Terima kasih banyak!"
+                  data-play-rate="0.75"
                   class="flex h-13 cursor-pointer items-center rounded-full border-[1.5px] border-matahari px-6.5 text-[17px] font-bold text-matahari transition-colors hover:bg-matahari hover:text-nila"
                 >
                   <span data-i18n="potd_btn_slow">Slow</span>
@@ -1470,7 +1474,7 @@
                   <button
                     type="button"
                     aria-label="Play audio"
-                    onclick="playGaliAudio('Nggak pedas, ya.', this)"
+                    data-play-phrase="Nggak pedas, ya."
                     class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition hover:scale-105"
                   >
                     <i class="ph-fill ph-play text-xs"></i>
@@ -2670,6 +2674,7 @@
     </dialog>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
     <script async id="data-frasa-lokal" src="/src/phrases/local.js"></script>
+    <script src="/src/gali-audio.js"></script>
     <script src="/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>

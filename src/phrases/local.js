@@ -1,5 +1,5 @@
 // Phrase of the day in the local languages (homepage). Loaded async.
-const dataFrasaLokal = [
+window.dataFrasaLokal = [
   // --- MINANG ---
   {
     daerah: "Minang",

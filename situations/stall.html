@@ -330,10 +330,7 @@
                 <button
                   type="button"
                   aria-label="Putar audio"
-                  onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Berapa harganya?', this);
-                  "
+                  data-play-phrase="Berapa harganya?"
                   class="flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full bg-nila transition-transform hover:scale-105 max-lg:size-13"
                 >
                   <i
@@ -382,10 +379,7 @@
                 <button
                   type="button"
                   aria-label="Putar audio"
-                  onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Boleh kurang?', this);
-                  "
+                  data-play-phrase="Boleh kurang?"
                   class="flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full bg-nila transition-transform hover:scale-105 max-lg:size-13"
                 >
                   <i
@@ -434,10 +428,7 @@
                 <button
                   type="button"
                   aria-label="Putar audio"
-                  onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Saya mau yang ini.', this);
-                  "
+                  data-play-phrase="Saya mau yang ini."
                   class="flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full bg-nila transition-transform hover:scale-105 max-lg:size-13"
                 >
                   <i
@@ -486,10 +477,7 @@
                 <button
                   type="button"
                   aria-label="Putar audio"
-                  onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Nggak pedas, ya.', this);
-                  "
+                  data-play-phrase="Nggak pedas, ya."
                   class="flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full bg-nila transition-transform hover:scale-105 max-lg:size-13"
                 >
                   <i
@@ -538,10 +526,7 @@
                 <button
                   type="button"
                   aria-label="Putar audio"
-                  onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Totalnya berapa?', this);
-                  "
+                  data-play-phrase="Totalnya berapa?"
                   class="flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full bg-nila transition-transform hover:scale-105 max-lg:size-13"
                 >
                   <i
@@ -590,10 +575,7 @@
                 <button
                   type="button"
                   aria-label="Putar audio"
-                  onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Terima kasih, Bu!', this);
-                  "
+                  data-play-phrase="Terima kasih, Bu!"
                   class="flex size-12 shrink-0 cursor-pointer items-center justify-center self-center rounded-full bg-nila transition-transform hover:scale-105 max-lg:size-13"
                 >
                   <i
@@ -997,6 +979,7 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
     <script src="/src/phrases/stall.js"></script>
+    <script src="/src/gali-audio.js"></script>
     <script src="/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>

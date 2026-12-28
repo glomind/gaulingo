@@ -1294,7 +1294,7 @@
         return;
       }
 
-      const audio = hit("[data-gali-speak], [onclick*='playGaliAudio']");
+      const audio = hit("[data-play-phrase]");
       if (audio) {
         audio.classList.add("m-audio");
         gali("nod");

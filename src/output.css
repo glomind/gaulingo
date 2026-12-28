@@ -61,7 +61,6 @@
     --animate-spin: spin 1s linear infinite;
     --blur-sm: 8px;
     --blur-xl: 24px;
-    --blur-3xl: 64px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -287,6 +286,9 @@
   .relative {
     position: relative;
   }
+  .static {
+    position: static;
+  }
   .sticky {
     position: sticky;
   }
@@ -331,6 +333,9 @@
   }
   .bottom-15 {
     bottom: calc(var(--spacing) * 15);
+  }
+  .bottom-24 {
+    bottom: calc(var(--spacing) * 24);
   }
   .bottom-\[0\.24em\] {
     bottom: 0.24em;
@@ -379,6 +384,9 @@
   }
   .z-60 {
     z-index: 60;
+  }
+  .z-70 {
+    z-index: 70;
   }
   .container {
     width: 100%;
@@ -487,6 +495,9 @@
   }
   .mt-auto {
     margin-top: auto;
+  }
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
   }
   .mb-1 {
     margin-bottom: var(--spacing);
@@ -848,6 +859,9 @@
   }
   .max-w-\[82\%\] {
     max-width: 82%;
+  }
+  .max-w-\[calc\(100vw-32px\)\] {
+    max-width: calc(100vw - 32px);
   }
   .max-w-full {
     max-width: 100%;

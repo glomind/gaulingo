@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "functions": {
+    "api/*.js": { "maxDuration": 30 }
+  }
 }
