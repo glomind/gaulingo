@@ -46,6 +46,7 @@ npm run audio:generate -- --dialect=Bali --force   # buat ulang
 - File yang sudah ada dilewati, jadi proses yang terhenti bisa dilanjutkan.
 - Yang gagal dicatat di `audio/_errors.json`. Script mengirim 3 permintaan Gemini per menit (batas gratis; ubah dengan `--rpm=`) dan menunggu kalau kena limit. Kalau setelah tiga kali menunggu masih ditolak, script berhenti memakai Gemini untuk sisa proses itu.
 - `--allow-indonesian-voice` membuat bahasa daerah dengan suara Indonesia. Hasilnya bukan pelafalan bahasa aslinya; ganti nanti dengan `--force`.
+- Status sekarang: Indonesia, Sunda, dan Jawa memakai suara bahasanya sendiri dari Google. Bali, Batak, Betawi, Bugis, Banjar, Papua, Makassar, dan Minang memakai suara Indonesia, kecuali 6 frasa Minang dari Gemini. Akun Gemini gratis hanya dapat 10 audio per hari.
 
 ### Gali
 
