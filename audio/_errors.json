@@ -1,43 +1,23 @@
 [
  {
-  "dialect": "Minang",
-  "text": "Tolong!",
-  "error": "needs a Gemini key"
- },
- {
-  "dialect": "Minang",
-  "text": "Ambo paralu bantuan.",
-  "error": "needs a Gemini key"
- },
- {
-  "dialect": "Minang",
-  "text": "Dima rumah sakik?",
-  "error": "needs a Gemini key"
- },
- {
-  "dialect": "Minang",
-  "text": "Panggia polisi, tolong.",
-  "error": "needs a Gemini key"
- },
- {
-  "dialect": "Minang",
-  "text": "Ambo tasesek.",
-  "error": "needs a Gemini key"
- },
- {
-  "dialect": "Minang",
-  "text": "Hubungi nomo iko.",
-  "error": "needs a Gemini key"
- },
- {
-  "dialect": "Bali",
-  "text": "Tulung!",
-  "error": "needs a Gemini key"
- },
- {
   "dialect": "Bali",
   "text": "Tiang perlu bantuan.",
-  "error": "needs a Gemini key"
+  "error": "No TTS provider answered",
+  "attempts": [
+   {
+    "provider": "gemini",
+    "key": 1,
+    "status": 429,
+    "message": "Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 17h29m41s or upgrade your tier at https://aistudio.google.com/rate-limit.",
+    "ms": 165
+   },
+   {
+    "provider": "google",
+    "status": 0,
+    "message": "no Bali voice, needs Gemini",
+    "ms": 0
+   }
+  ]
  },
  {
   "dialect": "Bali",
@@ -2568,5 +2548,18 @@
   "dialect": "Batak",
   "text": "Horas!",
   "error": "needs a Gemini key"
+ },
+ {
+  "dialect": "Bali",
+  "text": "Tulung!",
+  "error": "No TTS provider answered",
+  "attempts": [
+   {
+    "provider": "google",
+    "status": 0,
+    "message": "no Bali voice, needs Gemini",
+    "ms": 0
+   }
+  ]
  }
 ]
