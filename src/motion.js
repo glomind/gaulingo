@@ -632,11 +632,12 @@
     }).observe(phrase, { childList: true });
   };
 
+  // The sample conversation plays like a real chat: the question arrives, Gali
+  // shows up and "types", then the answer replaces the dots.
   const aiBuddy = () => {
     const section = $("#ai-buddy-section");
     if (!section) return;
-    const [intro, chat] = section.children;
-    const [label, title, desc, ...rest] = intro.children;
+    const [label, title, desc] = section.children;
     const playLabel = prepare(label, { x: -18 * dist });
     const playTitle = text(title);
     const playDesc = copy(desc);
@@ -645,37 +646,50 @@
       playTitle(0.18);
       playDesc(0.4);
     });
-    reveal(rest, { y: 20 }, { stagger: 0.1, delay: 0.55 }, section);
-    reveal(
-      $$("[data-gali-prompt]", intro),
-      { scale: 0.85, y: 10 },
-      { stagger: 0.07, delay: 0.7, duration: 0.5, ease: "back.out(1.6)" },
-      section,
-    );
 
-    // The chat opens, Gali shows up, then the conversation plays in order.
-    const messages = $("#inline-gali-messages");
-    const rows = [...messages.children];
-    const face = $(".gali-avatar-slot", chat);
-    reveal(
-      chat,
-      small ? { y: 44 } : { x: 80, scale: 0.96 },
-      { duration: 1.1, ease: "expo.out" },
-    );
-    const playRows = prepare(
-      rows,
-      { y: 18, scale: 0.95 },
-      { stagger: 0.32, duration: 0.55 },
-    );
-    const playFace = prepare(
-      face,
-      { scale: 0.3, rotation: -20, filter: "blur(6px)" },
-      { duration: 0.8, ease: "back.out(1.7)" },
-    );
-    onView(chat, () => {
-      playFace(0.35);
-      playRows(0.55);
-      setTimeout(() => gali("nod", chat), 1900);
+    let previous = Promise.resolve(); // one exchange at a time
+    $$(":scope > div:last-of-type > div:has(> img)", section).forEach((row) => {
+      const question = row.previousElementSibling;
+      const [face, answer] = row.children;
+      const [line, ...details] = answer.children;
+      const playQuestion = prepare(
+        question,
+        { x: 70 * dist },
+        { duration: 0.8, ease: "expo.out" },
+      );
+      const playFace = prepare(
+        face,
+        { scale: 0.3, rotation: -20 },
+        { duration: 0.6, ease: "back.out(1.7)" },
+      );
+      const playLine = text(line);
+      const playDetails = prepare(details, { y: 14 }, { duration: 0.6 });
+
+      // Laid over the answer's own space, so nothing shifts when it leaves.
+      const dots = document.createElement("span");
+      dots.className = "m-typing";
+      dots.setAttribute("aria-hidden", "true");
+      dots.innerHTML = "<i></i><i></i><i></i>";
+
+      const inView = new Promise((resolve) => onView(question, resolve));
+      previous = Promise.all([previous, inView]).then(
+        () =>
+          new Promise((done) => {
+            gsap
+              .timeline()
+              .add(() => playQuestion(), 0)
+              .add(() => playFace(), 0.6)
+              .add(() => answer.prepend(dots), 0.85)
+              .to(dots, { opacity: 0, scale: 0.7, duration: 0.18 }, 2.35)
+              .add(() => {
+                dots.remove();
+                playLine();
+                playDetails(0.3);
+                face.animate(MOODS.nod, { duration: 420, easing: "ease-out" });
+              })
+              .add(() => done(), "+=0.7");
+          }),
+      );
     });
   };
 

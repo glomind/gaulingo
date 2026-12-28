@@ -17,7 +17,7 @@
     />
   </head>
 
-  <body class="font-figtree relative scrollbar-none overflow-x-hidden -z-2">
+  <body class="font-figtree relative scrollbar-none overflow-x-hidden -z-2 bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_100vh,#fbe3b5_100vh,#fbe3b5_100%)]">
     <header id="site-header" class="site-header flex justify-between">
       <span class="site-header__glass" aria-hidden="true"></span>
       <div class="site-header__side">
@@ -525,12 +525,13 @@
         class="relative -mt-10 z-10 bg-krem rounded-t-5xl w-full px-0"
       >
         <div
-          class="absolute z-10 w-[120vw] left-[-10vw] top-[-3vh] -rotate-3 overflow-hidden bg-terakota h-20 flex items-center"
+          class="absolute z-10 w-[120vw] left-[-10vw] top-[-3vh] -rotate-3 max-xl:-rotate-6 max-md:rotate-[-8deg] overflow-hidden bg-terakota h-20 flex items-center max-md:h-10"
         >
           <div class="flex w-max animate-text-jalan">
             <div class="flex shrink-0 items-center">
               <span
-                class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6"
+                class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6 max-md:text-xl"
+                data-i18n="marquee_terakota"
               >
                 LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱
                 SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱ SIX PLACES,
@@ -540,6 +541,7 @@
             <div class="flex shrink-0 items-center">
               <span
                 class="shrink-0 whitespace-nowrap text-krem text-3xl font-black leading-8 tracking-wide pr-6"
+                data-i18n="marquee_terakota"
               >
                 LET'S CHAT ✱ SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱
                 SIX PLACES, REAL WORDS ✱ NO SIGN-UP ✱ LET'S CHAT ✱ SIX PLACES,
@@ -549,12 +551,13 @@
           </div>
         </div>
         <div
-          class="absolute z-9 w-[120vw] left-[-10vw] top-[-3vh] rotate-3 overflow-hidden bg-matahari h-20 flex items-center"
+          class="absolute z-9 w-[120vw] left-[-10vw] top-[-3vh] rotate-3 max-xl:rotate-6 max-md:rotate-[8deg] overflow-hidden bg-matahari h-20 flex items-center max-md:h-10"
         >
           <div class="flex w-max animate-text-jalan">
             <div class="flex shrink-0 items-center">
               <span
-                class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6"
+                class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6 max-md:text-xl"
+                data-i18n="marquee_matahari"
               >
                 HOW MUCH IS THIS? ✱ EXCUSE ME, QUICK QUESTION? ✱ THANK YOU,
                 MA'AM! ✱ CAN IT BE CHEAPER? ✱ THANK YOU! ✱ SEE YOU AROUND ✱
@@ -563,6 +566,7 @@
             <div class="flex shrink-0 items-center">
               <span
                 class="shrink-0 whitespace-nowrap text-nila text-3xl font-black leading-8 tracking-wide pr-6"
+                data-i18n="marquee_matahari"
               >
                 HOW MUCH IS THIS? ✱ EXCUSE ME, QUICK QUESTION? ✱ THANK YOU,
                 MA'AM! ✱ CAN IT BE CHEAPER? ✱ THANK YOU! ✱ SEE YOU AROUND ✱
@@ -874,7 +878,7 @@
 
         <section
           id="how-section"
-          class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5"
+          class="mt-25 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5"
         >
           <div class="how-pin">
           <hgroup class="flex flex-col max-md:gap-2">
@@ -973,15 +977,13 @@
                 <div>
                   <h3
                     class="font-bold text-xl max-md:text-base max-sm:text-sm leading-snug"
-                    data-i18n="how_step3_title"
                   >
                     Ask Gali
                   </h3>
                   <p
                     class="step-desc text-sm max-md:hidden mt-0.5 text-nila/80"
-                    data-i18n="how_step3_desc"
                   >
-                    Short rounds to make it stick, plus the manners behind it.
+                    Stuck? Ask how to say it, or whether it sounds polite.
                   </p>
                 </div>
               </button>
@@ -1186,197 +1188,12 @@
             <div
               data-step-panel="3"
               class="how-step-panel p-10 hidden flex-col justify-center gap-5 bg-white w-full rounded-4xl max-lg:p-8 max-md:p-6 max-sm:p-5 max-sm:gap-4"
-            >
-              <p class="text-xs font-bold tracking-wider text-hijau uppercase">
-                STEP 3 · QUIZ WITH GALI
-              </p>
-              <h3
-                class="text-3xl max-md:text-2xl max-sm:text-xl font-bold text-nila"
-              >
-                Which one asks for the price?
-              </h3>
-
-              <div class="flex flex-col gap-3 my-1">
-                <button
-                  type="button"
-                  data-quiz-option
-                  data-correct="true"
-                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
-                >
-                  <span>Berapa harganya?</span>
-                  <i
-                    class="quiz-check ph-fill ph-check-circle text-2xl shrink-0 hidden"
-                  ></i>
-                </button>
-
-                <button
-                  type="button"
-                  data-quiz-option
-                  data-correct="false"
-                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
-                >
-                  <span>Di mana toiletnya?</span>
-                  <i
-                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0 hidden"
-                  ></i>
-                </button>
-
-                <button
-                  type="button"
-                  data-quiz-option
-                  data-correct="false"
-                  class="how-quiz-opt border border-nila/60 text-nila w-full flex items-center justify-between gap-3 px-6 py-4 max-sm:px-4 max-sm:py-3 max-sm:text-sm rounded-full text-left font-semibold transition-all cursor-pointer bg-white"
-                >
-                  <span>Boleh kurang, Bu?</span>
-                  <i
-                    class="quiz-check ph-fill ph-x-circle text-2xl shrink-0 hidden"
-                  ></i>
-                </button>
-              </div>
-
-              <div
-                id="quiz-feedback-correct"
-                class="items-center gap-2 pt-1 flex-wrap hidden"
-              >
-                <span
-                  class="px-4 py-2 rounded-full bg-matahari text-nila font-bold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Nice one!
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-pasir text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  +10 points
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-biru-muda text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Streak kept
-                </span>
-              </div>
-
-              <div
-                id="quiz-feedback-wrong"
-                class="items-center gap-2 pt-1 flex-wrap hidden"
-              >
-                <span
-                  class="px-4 py-2 rounded-full bg-matahari text-nila font-bold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Oops!
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-pasir text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  +0 points
-                </span>
-                <span
-                  class="px-4 py-2 rounded-full bg-biru-muda text-nila font-semibold text-sm max-sm:text-xs max-sm:px-3 max-sm:py-1.5"
-                >
-                  Streak lost
-                </span>
-              </div>
-            </div>
+            ></div>
           </div>
           </div>
         </section>
-
         <section
-          class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5 mb-4 flex flex-col gap-5"
-        >
-          <div
-            class="flex items-center gap-3 w-full max-w-2xl px-5 py-3 max-sm:px-4 max-sm:py-2.5 rounded-full bg-white border border-nila/20 shadow-sm"
-          >
-            <i
-              class="ph-bold ph-magnifying-glass text-nila text-lg shrink-0"
-            ></i>
-            <input
-              type="text"
-              id="input-cari-frasa"
-              placeholder="Cari kata kerja (misal: makan, minum, pergi, tidur, beli)..."
-              class="w-full bg-transparent outline-none text-nila text-sm font-medium"
-            />
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span
-              class="text-xs font-bold text-nila/50 tracking-wider mr-2 uppercase"
-              >Daerah:</span
-            >
-            <button
-              type="button"
-              data-daerah="Minang"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover: shadow-sm cursor-pointer transition-colors"
-            >
-              Minang
-            </button>
-            <button
-              type="button"
-              data-daerah="Bali"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Bali
-            </button>
-            <button
-              type="button"
-              data-daerah="Sunda"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Sunda
-            </button>
-            <button
-              type="button"
-              data-daerah="Bugis"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Bugis
-            </button>
-            <button
-              type="button"
-              data-daerah="Jawa"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Jawa
-            </button>
-            <button
-              type="button"
-              data-daerah="Batak"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Batak
-            </button>
-            <button
-              type="button"
-              data-daerah="Betawi"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Betawi
-            </button>
-            <button
-              type="button"
-              data-daerah="Banjar"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Banjar
-            </button>
-            <button
-              type="button"
-              data-daerah="Papua"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Papua
-            </button>
-            <button
-              type="button"
-              data-daerah="Makassar"
-              class="btn-daerah bg-white text-nila border border-nila/20 px-4 py-1.5 max-sm:px-3 max-sm:py-1 max-sm:text-xs rounded-full text-sm font-semibold hover:bg-nila/5 shadow-sm cursor-pointer transition-colors"
-            >
-              Makassar
-            </button>
-          </div>
-        </section>
-
-        <section
-          class="mt-10 mx-25 max-lg:mx-12 max-md:mx-10 max-sm:mx-5 px-10 py-14 min-h-90 max-md:min-h-0 max-md:px-7 max-md:py-10 max-sm:px-6 max-sm:py-8 bg-nila rounded-4xl flex flex-col justify-center"
+          class="mt-25 mx-25 max-lg:mx-12 max-md:mx-10 max-sm:mx-5 px-10 py-14 min-h-90 max-md:min-h-0 max-md:px-7 max-md:py-10 max-sm:px-6 max-sm:py-8 bg-nila rounded-4xl flex flex-col justify-center"
         >
           <hgroup
             class="flex max-md:flex-col justify-between max-md:items-start max-md:gap-3 items-center mb-5"
@@ -1390,7 +1207,7 @@
             </p>
           </hgroup>
           <div class="flex max-md:flex-col justify-between">
-            <div class="flex flex-col gap-5 w-full max-w-4xl">
+            <div class="flex flex-col gap-5 max-md:gap-3 w-full max-w-4xl">
               <h3
                 id="potd-phrase"
                 class="font-unbounded font-black text-6xl max-lg:text-5xl max-md:text-4xl max-sm:text-2xl leading-tight text-krem wrap-break-word"
@@ -1398,17 +1215,17 @@
                 Terima kasih banyak!
               </h3>
               <div
-                class="flex gap-4 max-sm:gap-3 items-center flex-wrap text-white"
+                class="flex gap-4 max-sm:gap-1 items-center flex-wrap text-white"
               >
                 <p
                   id="potd-pronunciation"
-                  class="px-4 py-2 max-sm:px-3.5 max-sm:py-1.5 max-sm:text-sm border border-white rounded-full"
+                  class="px-4 py-2 max-md:px-2 max-md:py-1 max-md:text-xs border border-white/20 text-matahari rounded-full max-md:-py-3 max-md:-ml-2"
                 >
                   teh-REE-mah KAH-see BAH-nyak
                 </p>
                 <p
                   id="potd-meaning"
-                  class="py-2 max-sm:py-1 max-sm:text-sm flex items-center"
+                  class="py-2 max-md:py-1 max-md:text-xs flex items-center"
                 >
                   "Terima kasih banyak!"
                 </p>
@@ -1418,6 +1235,93 @@
         </section>
 
         <section
+          id="ai-buddy-section"
+          class="mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-sm:mx-5 flex flex-col gap-5"
+        >
+          <p
+            class="px-3.5 py-1.5 rounded-full w-fit font-bold tracking-wider uppercase text-xs bg-white text-nila"
+            data-i18n="ai_label"
+          >
+            AI BUDDY
+          </p>
+
+          <h2
+            class="text-nila text-5xl max-md:text-4xl max-sm:text-3xl font-bold leading-tight tracking-tight"
+          >
+            <span data-i18n="ai_title_1">Stuck? Just ask </span>
+            <span
+              class="text-terakota font-unbounded font-black"
+              data-i18n="ai_title_2"
+              >GALI.</span
+            >
+          </h2>
+
+          <p
+            class="text-nila/85 text-base max-sm:text-sm leading-relaxed"
+            data-i18n="ai_desc"
+          >
+            Ask how to say something, what a word means, or whether it sounds
+            polite. Gali answers in simple English and Bahasa Indonesia, with
+            audio.
+          </p>
+          <div class="flex flex-col gap-10 mt-10 text-nila">
+            <p
+              class="text-right text-3xl font-unbounded text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)] font-black max-md:text-xl max-md:[-webkit-text-stroke:3px_var(--color-nila)] leading-8"
+            >
+              How do I ask for food that’s not spicy?
+            </p>
+            <div class="flex gap-4">
+              <img
+                src="/src/assets/Illustration.png"
+                alt="gali ilustration"
+                class="bg-matahari aspect-square h-10 rounded-full mt-1"
+              />
+              <div class="space-y-2">
+                <p
+                  class="text-3xl font-unbounded font-black leading-8 max-md:text-xl"
+                >
+                  Nggak pedas, ya.
+                </p>
+                <div class="flex gap-2 max-md:flex-col-reverse">
+                  <button
+                    class="aspect-square rounded-full h-6 flex items-center justify-center bg-nila text-white max-w-1/2"
+                  >
+                    <i class="ph-fill ph-play text-xs text-krem"></i>
+                  </button>
+                  <span>“Not spicy, please.” Adding ya softens it.</span>
+                </div>
+              </div>
+            </div>
+            <p
+              class="text-right text-3xl font-unbounded text-krem [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--color-nila)] font-black max-md:text-xl max-md:[-webkit-text-stroke:3px_var(--color-nila)] leading-8"
+            >
+              Is “Bang” polite?
+            </p>
+            <div class="flex gap-4">
+              <img
+                src="/src/assets/Illustration.png"
+                alt="gali ilustration"
+                class="bg-matahari aspect-square h-10 rounded-full mt-1"
+              />
+              <div class="space-y-2">
+                <p
+                  class="text-3xl font-unbounded font-black leading-8 max-md:text-xl"
+                >
+                  Yes — to a younger man.
+                </p>
+                <div class="flex gap-2 max-md:flex-col-reverse wrap-break-word">
+                  <button
+                    class="aspect-square rounded-full h-6 flex items-center justify-center bg-nila text-white max-w-1/2"
+                  >
+                    <i class="ph-fill ph-play text-xs text-krem"></i>
+                  </button>
+                  <span>“Not spicy, please.” Adding ya softens it.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- <section
           id="ai-buddy-section"
           class="bg-pasir mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:p-9 max-lg:flex-col max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-md:p-7 max-sm:mx-5 max-sm:p-5 p-12 rounded-4xl flex items-center justify-between gap-12"
         >
@@ -1564,7 +1468,7 @@
               </button>
             </form>
           </div>
-        </section>
+        </section> -->
 
         <section
           class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5"
@@ -2247,9 +2151,9 @@
               <div>
                 <p class="text-xs text-nila/60 font-medium mb-1">Email</p>
                 <a
-                  href="mailto:halo@gaulingo.id"
+                  href="mailto:gaulingoadz@.gmail.com"
                   class="text-2xl max-md:text-xl font-bold underline underline-offset-4 decoration-nila/40 hover:decoration-nila hover:text-biru-aksen transition-all break-all"
-                  >halo@gaulingo.id</a
+                  >gaulingoadz@.gmail.com</a
                 >
               </div>
               <div>

@@ -16,7 +16,9 @@
       rel="stylesheet"
     />
   </head>
-  <body class="font-figtree relative scrollbar-none overflow-x-hidden -z-2">
+  <body
+    class="font-figtree relative scrollbar-none overflow-x-hidden -z-2 bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_100vh,#fbe3b5_100vh,#fbe3b5_100%)]"
+  >
     <header id="site-header" class="site-header flex justify-between">
       <span class="site-header__glass" aria-hidden="true"></span>
       <div class="site-header__side">
@@ -174,15 +176,18 @@
               >Situations</a
             >
             <i class="ph-bold ph-caret-right"></i>
-            <a href="#" class="font-medium">Emergency</a>
+            <a href="#" class="font-medium" data-i18n="em_crumb">Emergency</a>
           </div>
           <h1
             class="font-unbounded max-sm:text-3xl leading-[1.02] font-black tracking-tight uppercase max-md:text-4xl text-6xl"
+            data-i18n="em_hero_title"
           >
             Emergency
           </h1>
-
-          <p class="max-w-xl text-base max-sm:text-sm leading-relaxed">
+          <p
+            class="max-w-xl text-base max-sm:text-sm leading-relaxed"
+            data-i18n="em_hero_desc"
+          >
             When you need help fast and there is no time to look a word up.
           </p>
           <div class="flex flex-wrap gap-2">
@@ -223,10 +228,10 @@
             <hgroup class="flex flex-wrap justify-between items-center gap-4">
               <div
                 class="text-nila text-3xl font-bold leading-8 max-md:text-2xl"
+                data-i18n="em_list_heading"
               >
                 Phrases for emergencies
               </div>
-
               <div class="relative" id="lang-switcher">
                 <div
                   class="p-1 rounded-full border border-nila/20 flex items-center gap-1"
@@ -311,8 +316,7 @@
                   type="button"
                   aria-label="Putar audio"
                   onclick="
-                    if (window.playGaliAudio)
-                      playGaliAudio('Permisi Pak?', this);
+                    if (window.playGaliAudio) playGaliAudio('Tolong!', this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -362,7 +366,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Boleh kurang?', this);
+                      playGaliAudio('Saya butuh bantuan.', this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -412,7 +416,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Saya mau yang ini.', this);
+                      playGaliAudio('Rumah sakit di mana?', this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -462,7 +466,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Nggak pedas, ya.', this);
+                      playGaliAudio('Panggil polisi, tolong.', this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -512,7 +516,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Totalnya berapa?', this);
+                      playGaliAudio('Saya tersesat.', this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -562,7 +566,7 @@
                   aria-label="Putar audio"
                   onclick="
                     if (window.playGaliAudio)
-                      playGaliAudio('Terima kasih, Bu!', this);
+                      playGaliAudio('Hubungi nomor ini.', this);
                   "
                   class="size-12 shrink-0 self-center bg-nila rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform max-md:size-10"
                 >
@@ -589,20 +593,32 @@
                 </h3>
               </div>
               <div class="pt-1 pb-4 flex flex-col gap-1.5">
-                <p class="text-lg font-bold leading-6 max-md:text-base">
+                <p
+                  class="text-lg font-bold leading-6 max-md:text-base"
+                  data-i18n="em_tip1_title"
+                >
                   112 works nationwide
                 </p>
-                <p class="font-medium leading-6 max-md:text-sm">
+                <p
+                  class="font-medium leading-6 max-md:text-sm"
+                  data-i18n="em_tip1_desc"
+                >
                   112 reaches emergency services anywhere in Indonesia, free,
                   from any phone.
                 </p>
               </div>
               <div class="h-px w-full bg-nila/20 max-lg:hidden"></div>
               <div class="pt-4 flex flex-col gap-1.5 max-lg:pt-2">
-                <p class="text-lg font-bold leading-6 max-md:text-base">
+                <p
+                  class="text-lg font-bold leading-6 max-md:text-base"
+                  data-i18n="em_tip2_title"
+                >
                   Say tolong first
                 </p>
-                <p class="font-medium leading-6 max-md:text-sm">
+                <p
+                  class="font-medium leading-6 max-md:text-sm"
+                  data-i18n="em_tip2_desc"
+                >
                   Tolong is the word people react to. Say it before you try to
                   explain anything else.
                 </p>
@@ -650,10 +666,14 @@
                 <div class="flex flex-col gap-1">
                   <h4
                     class="text-xl font-black font-unbounded uppercase leading-5 max-md:text-lg"
+                    data-i18n="em_also1_title"
                   >
                     Minibus
                   </h4>
-                  <p class="text-sm font-medium leading-5 max-md:text-xs">
+                  <p
+                    class="text-sm font-medium leading-5 max-md:text-xs"
+                    data-i18n="em_also1_desc"
+                  >
                     If you are lost
                   </p>
                 </div>
@@ -668,10 +688,14 @@
                 <div class="flex flex-col gap-1">
                   <h4
                     class="text-xl font-black font-unbounded uppercase leading-5 max-md:text-lg"
+                    data-i18n="em_also2_title"
                   >
                     school
                   </h4>
-                  <p class="text-sm font-medium leading-5 max-md:text-xs">
+                  <p
+                    class="text-sm font-medium leading-5 max-md:text-xs"
+                    data-i18n="em_also2_desc"
+                  >
                     Asking staff
                   </p>
                 </div>
@@ -686,10 +710,14 @@
                 <div class="flex flex-col gap-1">
                   <h4
                     class="text-xl font-black font-unbounded uppercase leading-5 max-md:text-lg"
+                    data-i18n="em_also3_title"
                   >
                     Small talk
                   </h4>
-                  <p class="text-sm font-medium leading-5 max-md:text-xs">
+                  <p
+                    class="text-sm font-medium leading-5 max-md:text-xs"
+                    data-i18n="em_also3_desc"
+                  >
                     Asking a stranger
                   </p>
                 </div>
@@ -722,6 +750,7 @@
                 </p>
                 <p
                   class="text-nila text-4xl font-black uppercase font-unbounded leading-8 max-lg:text-2xl max-lg:leading-7"
+                  data-i18n="em_prev_title"
                 >
                   Food
                 </p>
@@ -743,8 +772,9 @@
                 </p>
                 <p
                   class="text-nila text-4xl font-black uppercase font-unbounded leading-8 max-lg:text-2xl max-lg:leading-7"
+                  data-i18n="em_next_title"
                 >
-                  Emergency
+                  Stall
                 </p>
               </div>
             </a>
@@ -810,7 +840,7 @@
                   <i class="ph-bold ph-youtube-logo text-2xl"></i>
                 </a>
                 <a
-                  href="mailto:halo@gaulingo.id"
+                  href="mailto:gaulingoadz@.gmail.com"
                   aria-label="Email"
                   class="hover:-translate-y-1 hover:text-biru-aksen transition-all duration-300"
                 >
@@ -830,9 +860,9 @@
               <div>
                 <p class="text-xs text-nila/60 font-medium mb-1">Email</p>
                 <a
-                  href="mailto:halo@gaulingo.id"
+                  href="mailto:gaulingoadz@.gmail.com"
                   class="text-2xl max-md:text-xl font-bold underline underline-offset-4 decoration-nila/40 hover:decoration-nila hover:text-biru-aksen transition-all break-all"
-                  >halo@gaulingo.id</a
+                  >gaulingoadz@.gmail.com</a
                 >
               </div>
               <div>
@@ -938,7 +968,6 @@
               >
                 <i class="ph-bold ph-arrow-up text-2xl max-md:text-xl"></i>
               </button>
-
               <h2
                 class="font-unbounded font-black text-nila text-[11rem] max-lg:text-9xl max-md:text-8xl leading-none select-none tracking-tighter relative"
               >
