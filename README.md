@@ -44,14 +44,14 @@ npm run audio:generate -- --dialect=Bali --force   # buat ulang
 
 - Frasa dikumpulkan dari `src/phrases/*.js`, `data-play-phrase` di HTML, frasa default di `script.js`, dan jawaban cadangan Gali.
 - File yang sudah ada dilewati, jadi proses yang terhenti bisa dilanjutkan.
-- Yang gagal dicatat di `audio/_errors.json`. Kalau kuota Gemini habis, script berhenti memakai Gemini untuk sisa proses itu.
+- Yang gagal dicatat di `audio/_errors.json`. Script mengirim 3 permintaan Gemini per menit (batas gratis; ubah dengan `--rpm=`) dan menunggu kalau kena limit. Kalau setelah tiga kali menunggu masih ditolak, script berhenti memakai Gemini untuk sisa proses itu.
 - `--allow-indonesian-voice` membuat bahasa daerah dengan suara Indonesia. Hasilnya bukan pelafalan bahasa aslinya; ganti nanti dengan `--force`.
 
 ### Gali
 
 `src/gali-chat.js` menangani drawer, chat inline, dan halaman `/chatGali`. Ketiganya memakai `/api/gali`, aturan history, dan jawaban cadangan yang sama.
 
-- `/api/gali` mencoba `gemini-2.5-flash`, lalu `gemini-2.5-flash-lite`, untuk setiap key. HTTP 429 dan 503 diulang sekali setelah 800 ms. Batas total 20 detik, setelah itu `503 { "error": "busy" }`.
+- `/api/gali` mencoba `gemini-3.5-flash-lite`, lalu `gemini-3.1-flash-lite`, untuk setiap key. HTTP 429 dan 503 diulang sekali setelah 800 ms. Batas total 20 detik, setelah itu `503 { "error": "busy" }`.
 - Detail kegagalan hanya ada di log server (nomor key, model, status, pesan, durasi).
 - Pertanyaan masuk history hanya kalau Gali benar-benar menjawab.
 - Kalau gagal, pengguna melihat `jawabanFallback()` dengan catatan kecil bahwa itu jawaban cadangan.
@@ -66,7 +66,7 @@ Beberapa key dipisahkan koma.
 | `GEMINI_CHAT_KEYS` | Key untuk Gali |
 | `GEMINI_TTS_KEYS` | Key untuk audio |
 | `GEMINI_API_KEYS`, `GEMINI_API_KEY` | Dipakai kalau variabel di atas kosong |
-| `GEMINI_TTS_MODEL` | Opsional, default `gemini-2.5-flash-preview-tts` |
+| `GEMINI_TTS_MODEL` | Opsional, default `gemini-3.8-flash-tts` (harus model yang mendukung Interactions API) |
 
 Pakai key dari project Google yang berbeda untuk chat dan audio, karena kuota dihitung per project.
 

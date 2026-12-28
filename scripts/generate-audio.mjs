@@ -1,7 +1,7 @@
 // Makes the static audio of every fixed phrase. See "Audio & Gali" in README.md.
 //
 //   npm run audio:generate -- [--dry-run] [--dialect=Bali] [--force]
-//                             [--allow-indonesian-voice]
+//                             [--allow-indonesian-voice] [--rpm=3]
 //
 // Files that already exist are skipped, so a stopped run can be started again.
 import { spawn } from "node:child_process";
@@ -21,11 +21,15 @@ const OUT = path.join(ROOT, "audio");
 const CONCURRENCY = 2;
 const PAUSE_MS = 250; // after every request, per worker
 const MAX_FAILURES_IN_A_ROW = 6;
+const QUOTA_WAIT_MS = 61000; // the quota per minute is free again after this
+const MAX_QUOTA_WAITS = 3; // in a row; still refused means the day's quota is gone
 
 const args = process.argv.slice(2);
 const isDryRun = args.includes("--dry-run");
 const isForced = args.includes("--force");
 const nativeOnly = !args.includes("--allow-indonesian-voice");
+// Gemini requests per minute. The free tier allows 3.
+const rpm = Number(args.find((a) => a.startsWith("--rpm="))?.split("=")[1]) || 3;
 const onlyDialect = args.find((a) => a.startsWith("--dialect="))?.split("=")[1];
 if (onlyDialect && !DIALECTS[onlyDialect]) {
   console.error(`Unknown dialect. Use one of: ${Object.keys(DIALECTS).join(", ")}`);
@@ -202,6 +206,15 @@ const made = {};
 let failuresInARow = 0;
 let done = 0;
 
+// Spreads the Gemini requests of all workers over the minute
+let nextTurn = 0;
+let quotaWaits = 0;
+async function geminiTurn() {
+  const turn = Math.max(Date.now(), nextTurn);
+  nextTurn = turn + 64000 / rpm; // a little slower than the limit
+  await sleep(turn - Date.now());
+}
+
 async function worker() {
   while (queue.length && failuresInARow < MAX_FAILURES_IN_A_ROW) {
     const phrase = queue.shift();
@@ -210,28 +223,36 @@ async function worker() {
     try {
       if (!isPossible)
         throw Object.assign(new Error("needs a Gemini key"), { isSkipped: true });
+      if (keys.length) await geminiTurn();
       const speech = await synthesize(phrase.text, phrase.dialect, {
         keys,
         nativeOnly,
-        budgetMs: 30000,
+        budgetMs: 60000,
       });
-      // Every key out of quota: stop asking Gemini in this run
-      if (keys.length && isQuotaGone(speech.attempts)) keys = [];
+      if (speech.provider === "gemini") quotaWaits = 0;
       writeFile(path.join(OUT, audioPath(phrase)), await toMp3(speech.audio));
       const label = `${phrase.dialect} (${speech.provider})`;
       made[label] = (made[label] || 0) + 1;
       failuresInARow = 0;
     } catch (error) {
-      if (keys.length && isQuotaGone(error.attempts)) keys = [];
+      if (keys.length && isQuotaGone(error.attempts)) {
+        if (++quotaWaits <= MAX_QUOTA_WAITS) {
+          queue.unshift(phrase);
+          nextTurn = Math.max(nextTurn, Date.now() + QUOTA_WAIT_MS);
+          continue;
+        }
+        console.log(`Gemini quota is gone: ${error.attempts[0].message}`);
+        keys = []; // stop asking Gemini in this run
+      }
       errors.push({
         ...phrase,
         error: error.message,
         attempts: error.attempts,
       });
-      if (!error.isSkipped && DIALECTS[phrase.dialect].google) failuresInARow++;
+      if (!error.isSkipped) failuresInARow++;
     }
     done++;
-    if (done % 50 === 0) {
+    if (isPossible && done % 10 === 0) {
       console.log(`${done}/${todo.length}`);
       writeManifest(phrases);
     }

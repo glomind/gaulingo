@@ -49,7 +49,7 @@ test("gali: 503 is retried once after 800 ms, then the next model", async () => 
   assert.equal(res.code, 200);
   assert.deepEqual(
     h.calls.map((c) => c.url.match(/models\/(.*):/)[1]),
-    ["gemini-2.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
+    ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],
   );
   assert.ok(times[1] - times[0] >= 780);
 });
