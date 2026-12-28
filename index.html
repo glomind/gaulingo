@@ -44,12 +44,14 @@
             <p
               class="site-menu-toggle__label site-menu-toggle__label--menu"
               data-roll
+              data-i18n="menu_open"
             >
               Menu
             </p>
             <p
               class="site-menu-toggle__label site-menu-toggle__label--close"
               data-roll
+              data-i18n="menu_close"
             >
               Close
             </p>
@@ -73,7 +75,7 @@
               >
                 <div class="site-menu__rise">
                   <p class="site-menu__num">01</p>
-                  <h3 data-roll>Home</h3>
+                  <h3 data-roll data-i18n="menu_home">Home</h3>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -84,7 +86,7 @@
               <a href="/situations.html" class="site-menu__link roll-host">
                 <span class="site-menu__rise">
                   <span class="site-menu__num">02</span>
-                  <span data-roll>Situations</span>
+                  <span data-roll data-i18n="menu_situations">Situations</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </span>
               </a>
@@ -95,7 +97,7 @@
               <a href="/culture.html" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">03</p>
-                  <h3 data-roll>Culture</h3>
+                  <h3 data-roll data-i18n="menu_culture">Culture</h3>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -106,7 +108,7 @@
               <a href="/about.html" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">04</p>
-                  <h3 data-roll>About</h3>
+                  <h3 data-roll data-i18n="menu_about">About</h3>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -117,7 +119,7 @@
               <a href="/chatGali.html" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">05</p>
-                  <h3 data-roll>Chat Gali</h3>
+                  <h3 data-roll data-i18n="menu_chat">Ask Gali</h3>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -141,12 +143,12 @@
               target="_blank"
               class="roll-host"
             >
-              <p data-roll>Suggest a Phrase</p>
+              <p data-roll data-i18n="menu_suggest">Suggest a Phrase</p>
             </a>
           </li>
           <li>
             <a href="https://tally.so/r/EqxPaB" class="roll-host">
-              <p data-roll>Feedback</p>
+              <p data-roll data-i18n="menu_feedback">Feedback</p>
             </a>
           </li>
         </ul>
@@ -580,7 +582,7 @@
               </p>
             </div>
             <a
-              href="/situations.html  "
+              href="/situations.html"
               class="flex px-5 py-3 items-center gap-2 rounded-full border-[1.5px] border-nila/50 text-nila font-semibold w-fit max-md:hidden hover:bg-nila hover:text-white transition-colors"
             >
               <span data-i18n="sit_see_all">See all 6 situations</span>
@@ -1292,154 +1294,6 @@
             </div>
           </div>
         </section>
-        <!-- <section
-          id="ai-buddy-section"
-          class="bg-pasir mt-32 mx-25 max-lg:mt-24 max-lg:mx-12 max-lg:p-9 max-lg:flex-col max-lg:gap-8 max-md:mt-20 max-md:mx-10 max-md:p-7 max-sm:mx-5 max-sm:p-5 p-12 rounded-4xl flex items-center justify-between gap-12"
-        >
-          <div class="flex flex-col gap-5 w-1/2 max-lg:w-full">
-            <p
-              class="px-3.5 py-1.5 rounded-full w-fit font-bold tracking-wider uppercase text-xs bg-nila/20 text-nila"
-              data-i18n="ai_label"
-            >
-              AI BUDDY
-            </p>
-
-            <h2
-              class="text-nila text-5xl max-md:text-4xl max-sm:text-3xl font-bold leading-tight tracking-tight"
-            >
-              <span data-i18n="ai_title_1">Stuck? Just ask </span><br />
-              <span
-                class="text-biru-aksen font-unbounded font-black"
-                data-i18n="ai_title_2"
-                >GALI.</span
-              >
-            </h2>
-
-            <p
-              class="text-nila/85 text-base max-sm:text-sm leading-relaxed max-w-md"
-              data-i18n="ai_desc"
-            >
-              Ask how to say something, what a word means, or whether it sounds
-              polite. Gali answers in simple English and Bahasa Indonesia, with
-              audio.
-            </p>
-
-            <div class="flex flex-col gap-3 mt-1">
-              <p class="text-sm font-bold text-nila" data-i18n="ai_try">
-                Try asking
-              </p>
-              <div class="flex flex-wrap gap-2.5 max-sm:gap-2 max-w-md">
-                <button
-                  type="button"
-                  data-gali-prompt='How do I say "no spicy"?'
-                  class="gali-preset-btn bg-white text-nila font-semibold text-sm max-sm:text-xs px-4 py-2.5 max-sm:px-3.5 max-sm:py-2 rounded-full shadow-xs hover:bg-nila hover:text-white transition-colors cursor-pointer"
-                  data-i18n="ai_q1"
-                >
-                  How do I say "no spicy"?
-                </button>
-                <button
-                  type="button"
-                  data-gali-prompt='Is "Bang" polite?'
-                  class="gali-preset-btn bg-white text-nila font-semibold text-sm max-sm:text-xs px-4 py-2.5 max-sm:px-3.5 max-sm:py-2 rounded-full shadow-xs hover:bg-nila hover:text-white transition-colors cursor-pointer"
-                  data-i18n="ai_q2"
-                >
-                  Is "Bang" polite?
-                </button>
-                <button
-                  type="button"
-                  data-gali-prompt="Teach me to bargain"
-                  class="gali-preset-btn bg-white text-nila font-semibold text-sm max-sm:text-xs px-4 py-2.5 max-sm:px-3.5 max-sm:py-2 rounded-full shadow-xs hover:bg-nila hover:text-white transition-colors cursor-pointer"
-                  data-i18n="ai_q3"
-                >
-                  Teach me to bargain
-                </button>
-                <button
-                  type="button"
-                  data-gali-prompt='What does "gas" mean?'
-                  class="gali-preset-btn bg-white text-nila font-semibold text-sm max-sm:text-xs px-4 py-2.5 max-sm:px-3.5 max-sm:py-2 rounded-full shadow-xs hover:bg-nila hover:text-white transition-colors cursor-pointer"
-                  data-i18n="ai_q4"
-                >
-                  What does "gas" mean?
-                </button>
-              </div>
-            </div>
-
-            <div class="mt-2 flex flex-col gap-3">
-              <button
-                type="button"
-                data-open-gali
-                class="bg-nila text-white w-fit flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
-              >
-                <i class="ph-fill ph-chat-circle-dots text-lg"></i>
-                <span data-i18n="ai_btn_chat">Start chatting</span>
-              </button>
-              <p class="text-xs text-nila/70" data-i18n="ai_disclaimer">
-                Gali can make mistakes. Check important info with a local.
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="w-1/2 max-lg:w-full bg-white rounded-3xl max-sm:rounded-2xl shadow-lg border border-nila/10 flex flex-col overflow-hidden"
-          >
-            <div
-              class="px-5 py-4 max-sm:px-4 max-sm:py-3 border-b border-nila/10 flex items-center justify-between"
-            >
-              <div class="flex items-center gap-3">
-                <div class="gali-avatar-slot w-10 h-10 shrink-0"></div>
-                <div>
-                  <p class="font-bold text-nila text-sm leading-tight">Gali</p>
-                  <p
-                    class="text-xs text-nila/65 flex items-center gap-1.5 mt-0.5"
-                  >
-                    <span
-                      class="bg-hijau w-2 h-2 rounded-full inline-block"
-                    ></span>
-                    Online · replies in EN &amp; ID
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                id="inline-gali-reset"
-                title="Reset chat"
-                class="bg-krem w-8 h-8 rounded-full text-nila flex items-center justify-center hover:opacity-80 cursor-pointer text-sm font-bold shrink-0"
-              >
-                <i class="ph-bold ph-arrow-clockwise"></i>
-              </button>
-            </div>
-            <div
-              id="inline-gali-messages"
-              class="p-5 max-sm:p-4 flex flex-col gap-3.5 max-h-95 max-sm:max-h-80 overflow-y-auto bg-white"
-            ></div>
-            <form
-              id="inline-gali-form"
-              class="p-3.5 max-sm:p-3 border-t border-nila/10 flex items-center gap-2 bg-white"
-            >
-              <input
-                id="inline-gali-input"
-                type="text"
-                placeholder="Ask Gali anything..."
-                class="bg-krem w-full px-4 py-2.5 rounded-full text-sm text-nila placeholder:text-nila/45 outline-none"
-              />
-              <button
-                type="button"
-                data-gali-mic="inline"
-                class="bg-krem w-10 h-10 shrink-0 rounded-full text-nila flex items-center justify-center hover:opacity-80 cursor-pointer"
-                aria-label="Voice input"
-              >
-                <i class="ph ph-microphone text-base"></i>
-              </button>
-              <button
-                type="submit"
-                class="bg-nila text-white w-10 h-10 shrink-0 rounded-full flex items-center justify-center hover:opacity-90 cursor-pointer"
-                aria-label="Send message"
-              >
-                <i class="ph ph-arrow-right text-base"></i>
-              </button>
-            </form>
-          </div>
-        </section> -->
 
         <section
           class="mt-50 mx-25 max-lg:mt-32 max-lg:mx-12 max-md:mt-24 max-md:mx-10 max-sm:mt-20 max-sm:mx-5"

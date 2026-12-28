@@ -1,4 +1,3 @@
-const ELEVENLABS_URL = "https://api.elevenlabs.io/v1/text-to-speech";
 const GEMINI_TTS_MODEL = "gemini-2.5-flash-preview-tts";
 
 function sendJson(res, status, body) {
@@ -13,14 +12,14 @@ function sendAudio(res, audio, mimeType, provider) {
   return res.status(200).send(audio);
 }
 
-function collectKeys(prefix, listVarName) {
-  const fromList = (process.env[listVarName] || "")
+function collectGeminiKeys() {
+  const fromList = (process.env.GEMINI_API_KEYS || "")
     .split(",")
     .map((k) => k.trim())
     .filter(Boolean);
 
   const fromEnv = Object.keys(process.env)
-    .filter((name) => name === prefix || name.startsWith(`${prefix}_`))
+    .filter((name) => name === "GEMINI_API_KEY" || name.startsWith("GEMINI_API_KEY_"))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .map((name) => (process.env[name] || "").trim())
     .filter(Boolean);
@@ -53,52 +52,7 @@ function pcmToWav(pcmBuffer, sampleRate = 24000) {
   return Buffer.concat([header, pcmBuffer]);
 }
 
-async function tryElevenLabs(text, rate, voiceId, keys) {
-  let lastError = "ElevenLabs gagal";
-
-  for (let index = 0; index < keys.length; index++) {
-    try {
-      const upstream = await fetch(
-        `${ELEVENLABS_URL}/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`,
-        {
-          method: "POST",
-          headers: {
-            "xi-api-key": keys[index],
-            "Content-Type": "application/json",
-            Accept: "audio/mpeg",
-          },
-          body: JSON.stringify({
-            text,
-            model_id: "eleven_multilingual_v2",
-            voice_settings: {
-              stability: 0.5,
-              similarity_boost: 0.75,
-              speed: Math.min(1.2, Math.max(0.7, Number(rate) || 1)),
-            },
-          }),
-          signal: AbortSignal.timeout(20000),
-        },
-      );
-
-      if (upstream.ok) {
-        const audio = Buffer.from(await upstream.arrayBuffer());
-        if (audio.length) return { audio, provider: `elevenlabs-${index + 1}` };
-      }
-
-      const detail = await upstream.text().catch(() => "");
-      lastError = `ElevenLabs #${index + 1} (${upstream.status}): ${detail.slice(0, 150)}`;
-      if (![401, 402, 403, 429].includes(upstream.status) && upstream.status < 500) {
-        break;
-      }
-    } catch (error) {
-      lastError = `ElevenLabs #${index + 1} error: ${error.message}`;
-    }
-  }
-
-  return { audio: null, lastError };
-}
-
-async function requestGeminiAudio(apiKey, promptText) {
+async function requestGeminiAudio(apiKey, promptText, voiceName = "Kore") {
   const upstream = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TTS_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
     {
@@ -110,7 +64,7 @@ async function requestGeminiAudio(apiKey, promptText) {
           responseModalities: ["AUDIO"],
           speechConfig: {
             voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: "Kore" },
+              prebuiltVoiceConfig: { voiceName },
             },
           },
         },
@@ -144,14 +98,15 @@ async function requestGeminiAudio(apiKey, promptText) {
   };
 }
 
-async function tryGeminiMultiKeys(text, keys) {
+async function tryGeminiMultiKeys(text, lang, keys) {
   let lastError = "GEMINI_API_KEY belum diisi";
+  const clean = text.trim();
+  const langLabel = lang === "en" ? "English" : "Indonesian";
 
   for (let index = 0; index < keys.length; index++) {
     try {
-      const clean = text.trim();
-      const ttsPrompt = `Read aloud the following Indonesian phrase word-for-word without answering or adding extra words: "${clean}"`;
-      const result = await requestGeminiAudio(keys[index], ttsPrompt);
+      const ttsPrompt = `Read aloud the following ${langLabel} phrase word-for-word without answering or adding extra words: "${clean}"`;
+      const result = await requestGeminiAudio(keys[index], ttsPrompt, "Kore");
       if (result) return { ...result, provider: `gemini-tts-${index + 1}` };
     } catch (error) {
       lastError = `Gemini #${index + 1}: ${error.message}`;
@@ -161,9 +116,10 @@ async function tryGeminiMultiKeys(text, keys) {
   throw new Error(lastError);
 }
 
-async function tryFreeGoogleTts(text) {
+async function tryFreeGoogleTts(text, lang = "id") {
+  const tl = lang === "en" ? "en" : "id";
   const snippet = text.slice(0, 200);
-  const url = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=id&dt=t&q=${encodeURIComponent(snippet)}`;
+  const url = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${tl}&dt=t&q=${encodeURIComponent(snippet)}`;
   const upstream = await fetch(url, {
     headers: { "User-Agent": "Mozilla/5.0" },
     signal: AbortSignal.timeout(10000),
@@ -182,7 +138,7 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 405, { error: "Method not allowed" });
   }
 
-  const { text, rate = 1 } = req.body || {};
+  const { text, lang = "id" } = req.body || {};
   if (typeof text !== "string" || !text.trim() || text.length > 500) {
     return sendJson(res, 400, {
       error: "Teks audio nggak valid (maksimal 500 karakter).",
@@ -190,34 +146,21 @@ module.exports = async function handler(req, res) {
   }
 
   const cleanText = text.trim();
-  const voiceId = (process.env.ELEVENLABS_VOICE_ID || "").trim();
-  const elevenKeys = collectKeys("ELEVENLABS_API_KEY", "ELEVENLABS_API_KEYS");
-  const geminiKeys = collectKeys("GEMINI_API_KEY", "GEMINI_API_KEYS");
+  const safeLang = lang === "en" ? "en" : "id";
+  const geminiKeys = collectGeminiKeys();
+  const errors = [];
 
-  let errors = [];
-
-  // Urutan 1: Semua akun ElevenLabs (berapapun jumlahnya)
-  if (voiceId && elevenKeys.length) {
-    const elevenResult = await tryElevenLabs(cleanText, rate, voiceId, elevenKeys);
-    if (elevenResult.audio) {
-      return sendAudio(res, elevenResult.audio, "audio/mpeg", elevenResult.provider);
-    }
-    errors.push(elevenResult.lastError);
-  }
-
-  // Urutan 2: Semua akun Gemini TTS (berapapun jumlahnya)
   if (geminiKeys.length) {
     try {
-      const geminiResult = await tryGeminiMultiKeys(cleanText, geminiKeys);
+      const geminiResult = await tryGeminiMultiKeys(cleanText, safeLang, geminiKeys);
       return sendAudio(res, geminiResult.audio, geminiResult.mimeType, geminiResult.provider);
     } catch (error) {
       errors.push(error.message);
     }
   }
 
-  // Urutan 3: Cadangan Google TTS gratis tanpa API key
   try {
-    const freeResult = await tryFreeGoogleTts(cleanText);
+    const freeResult = await tryFreeGoogleTts(cleanText, safeLang);
     return sendAudio(res, freeResult.audio, freeResult.mimeType, freeResult.provider);
   } catch (error) {
     errors.push(error.message);

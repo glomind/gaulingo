@@ -20,6 +20,29 @@ function sendJson(res, status, body) {
   return res.status(status).json(body);
 }
 
+function collectGeminiKeys() {
+  const fromList = (process.env.GEMINI_API_KEYS || "")
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+
+  const fromEnv = Object.keys(process.env)
+    .filter((name) => name === "GEMINI_API_KEY" || name.startsWith("GEMINI_API_KEY_"))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((name) => (process.env[name] || "").trim())
+    .filter(Boolean);
+
+  return [...new Set([...fromList, ...fromEnv])];
+}
+
+function extractTextFromCandidate(data) {
+  return (data?.candidates?.[0]?.content?.parts || [])
+    .filter((part) => typeof part?.text === "string" && !part.thought)
+    .map((part) => part.text)
+    .join("")
+    .trim();
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -28,9 +51,8 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-
-  if (!apiKey) {
+  const apiKeys = collectGeminiKeys();
+  if (!apiKeys.length) {
     return sendJson(res, 500, {
       error: "GEMINI_API_KEY belum dipasang di Vercel.",
     });
@@ -39,61 +61,72 @@ module.exports = async function handler(req, res) {
   const body = req.body || {};
   const lang = body.lang === "id" ? "id" : "en";
 
+  // 1. Mode Transcribe (Mic -> Teks)
   if (body.mode === "transcribe") {
     const { audioBase64, mimeType = "audio/webm" } = body;
     if (typeof audioBase64 !== "string" || !audioBase64.trim()) {
       return sendJson(res, 400, { error: "Data audio tidak valid." });
     }
-
-    try {
-      const upstream = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: "Transcribe this audio accurately into text (Indonesian or English as spoken). Return ONLY the spoken words without quotes or extra explanation.",
-                  },
-                  {
-                    inlineData: {
-                      mimeType: mimeType.split(";")[0],
-                      data: audioBase64,
-                    },
-                  },
-                ],
-              },
-            ],
-          }),
-          signal: AbortSignal.timeout(20000),
-        },
-      );
-
-      const data = await upstream.json().catch(() => ({}));
-      if (!upstream.ok) {
-        throw new Error(data?.error?.message || `Gemini HTTP ${upstream.status}`);
-      }
-
-      const transcript =
-        data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-      return sendJson(res, 200, { transcript });
-    } catch (error) {
-      console.error("Transcribe error:", error.message);
-      return sendJson(res, 502, {
-        error: "Gagal mengubah suara menjadi teks.",
-      });
+    if (audioBase64.length > 8_000_000) {
+      return sendJson(res, 413, { error: "Rekaman audio terlalu panjang." });
     }
+
+    const cleanMime = String(mimeType).split(";")[0].trim() || "audio/webm";
+    let lastError = "Gagal mengubah suara menjadi teks.";
+
+    for (const apiKey of apiKeys) {
+      try {
+        const upstream = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text: "Transcribe this audio accurately into text (Indonesian or English as spoken). Return ONLY the spoken words without quotes or extra explanation.",
+                    },
+                    {
+                      inlineData: {
+                        mimeType: cleanMime,
+                        data: audioBase64,
+                      },
+                    },
+                  ],
+                },
+              ],
+            }),
+            signal: AbortSignal.timeout(20000),
+          },
+        );
+
+        const data = await upstream.json().catch(() => ({}));
+        if (upstream.ok) {
+          const transcript = extractTextFromCandidate(data);
+          return sendJson(res, 200, { transcript });
+        }
+
+        lastError = data?.error?.message || `Gemini HTTP ${upstream.status}`;
+        if (![401, 403, 429, 500, 503].includes(upstream.status)) break;
+      } catch (error) {
+        lastError = error.name === "TimeoutError" ? "Timeout transcribe" : error.message;
+      }
+    }
+
+    console.error("Transcribe error:", lastError);
+    return sendJson(res, 502, {
+      error: "Gagal mengubah suara menjadi teks.",
+    });
   }
 
+  // 2. Mode Chat Gali
   const history = Array.isArray(body.history) ? body.history.slice(-4) : [];
 
   const contents = history
     .map((entry) => {
       const role = entry?.role === "model" ? "model" : "user";
-
       const parts = Array.isArray(entry?.parts)
         ? entry.parts
             .filter((part) => typeof part?.text === "string")
@@ -101,7 +134,6 @@ module.exports = async function handler(req, res) {
               text: part.text.slice(0, 1200),
             }))
         : [];
-
       return { role, parts };
     })
     .filter((entry) => entry.parts.length > 0);
@@ -152,103 +184,79 @@ RESPONSE RULES FOR VALID REQUESTS:
 - Keep responses concise, warm, and practical.
 `;
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 28000);
   const startTime = Date.now();
+  const models = [GEMINI_MODEL, "gemini-2.0-flash", "gemini-flash-latest"];
 
-  try {
-    const models = [GEMINI_MODEL, "gemini-2.0-flash", "gemini-flash-latest"];
-    const payload = {
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents,
-      generationConfig: {
-        temperature: 0.5,
-        maxOutputTokens: 1500,
-        responseMimeType: "application/json",
-        responseSchema,
-      },
-    };
+  const basePayload = {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents,
+    generationConfig: {
+      temperature: 0.5,
+      maxOutputTokens: 1500,
+      responseMimeType: "application/json",
+      responseSchema,
+    },
+  };
 
-    let result = null;
-    let lastMessage = "";
+  let result = null;
+  let lastMessage = "";
+
+  for (const apiKey of apiKeys) {
     for (const model of models) {
-      const cfg = JSON.parse(JSON.stringify(payload));
+      const cfg = JSON.parse(JSON.stringify(basePayload));
       if (model.includes("2.5")) {
         cfg.generationConfig.thinkingConfig = { thinkingBudget: 0 };
       }
+
       const upstream = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: "POST",
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(12000),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(cfg),
         },
       ).catch((err) => {
-        lastMessage = `${model}: ${err.name === "TimeoutError" ? "tidak ada respons dalam 8 detik" : err.message}`;
-        console.error(
-          "Gemini fetch failed:",
-          lastMessage,
-          err.cause?.code || "",
-        );
+        lastMessage = `${model}: ${err.name === "TimeoutError" ? "tidak ada respons dalam 12 detik" : err.message}`;
         return null;
       });
+
       if (!upstream) continue;
       const data = await upstream.json().catch(() => ({}));
       if (upstream.ok) {
         result = data;
         break;
       }
+
       lastMessage = `${model} (${upstream.status}): ${data?.error?.message || "unknown"}`;
-      console.error("Gemini error:", lastMessage);
-      if (![404, 429, 500, 503].includes(upstream.status)) break;
+      if (![401, 403, 404, 429, 500, 503].includes(upstream.status)) {
+        return sendJson(res, upstream.status, { error: `Gemini error - ${lastMessage}` });
+      }
     }
-
-    if (!result) {
-      return sendJson(res, 502, { error: `Gemini error - ${lastMessage}` });
-    }
-
-    const rawText = (result?.candidates?.[0]?.content?.parts || [])
-      .filter((part) => typeof part?.text === "string" && !part.thought)
-      .map((part) => part.text)
-      .join("");
-
-    if (!rawText) {
-      return sendJson(res, 502, {
-        error: "Gemini mengirim jawaban kosong.",
-      });
-    }
-
-    let reply;
-    try {
-      reply = JSON.parse(rawText);
-    } catch (parseError) {
-      console.error(
-        "Gali JSON parse error:",
-        result?.candidates?.[0]?.finishReason,
-        rawText,
-      );
-      return sendJson(res, 502, {
-        error: "Jawaban Gali terpotong. Coba lagi.",
-      });
-    }
-
-    console.log("Gali response time:", Date.now() - startTime, "ms");
-
-    return sendJson(res, 200, { reply });
-  } catch (error) {
-    console.error("Gali API error:", error);
-
-    if (error.name === "AbortError") {
-      return sendJson(res, 504, {
-        error: "Gali terlalu lama merespons. Coba lagi.",
-      });
-    }
-
-    return sendJson(res, 500, {
-      error: "Terjadi kesalahan pada server Gali.",
-    });
-  } finally {
-    clearTimeout(timeout);
+    if (result) break;
   }
+
+  if (!result) {
+    return sendJson(res, 502, { error: `Gemini error - ${lastMessage}` });
+  }
+
+  const rawText = extractTextFromCandidate(result);
+  if (!rawText) {
+    return sendJson(res, 502, {
+      error: "Gemini mengirim jawaban kosong.",
+    });
+  }
+
+  let reply;
+  try {
+    reply = JSON.parse(rawText);
+  } catch (parseError) {
+    console.error("Gali JSON parse error:", result?.candidates?.[0]?.finishReason, rawText);
+    return sendJson(res, 502, {
+      error: "Jawaban Gali terpotong. Coba lagi.",
+    });
+  }
+
+  console.log("Gali response time:", Date.now() - startTime, "ms");
+  return sendJson(res, 200, { reply });
 };
