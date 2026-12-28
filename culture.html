@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Culture || Gaulingo</title>
     <link rel="stylesheet" href="/src/output.css" />
+    <link rel="stylesheet" href="/src/icons.css" />
+    <link rel="stylesheet" href="/src/motion.css" />
+    <script src="/src/motion-boot.js"></script>
     <link rel="icon" type="image/svg+xml" href="/src/assets/icon.svg" />
-    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -152,176 +158,149 @@
       </nav>
     </div>
     <main
-      class="w-screen bg-[#fff8f8] flex flex-col items-center pt-5 max-md:pt-2 pb-0"
+      class="flex w-full flex-col items-center bg-white pt-10 max-lg:pt-6 max-md:pt-3"
     >
       <section
         id="home"
-        class="sticky top-5 transform-[scale(calc(1-var(--hero-p,0)*0.2))] origin-bottom will-change-transform min-h-120 w-[calc(100vw-80px)] h-[calc(50vh-40px)] max-md:w-[calc(100vw-40px)] max-md:h-[calc(50vh-20px)] overflow-hidden rounded-[clamp(24px,3.5vw,48px)] bg-hijau text-white @container-size isolate shadow-[0_0_0_1px_rgba(45,83,158,0.06),0_28px_50px_rgba(45,83,158,0.08)]"
+        class="page-hero bg-hutan"
       >
         <div
-          class="w-full relative px-16 py-20 max-lg:px-12 max-lg:py-14 max-sm:px-6"
+          class="page-hero__body text-[#ddf0e8]"
         >
-          <div class="mb-5 flex items-center gap-5 text-xs">
-            <a
+          <div class="page-hero__crumbs">
+            <a data-i18n="nav_home"
               href="/index.html"
               class="rounded-sm underline-offset-4 hover:underline"
-              data-i18n="nav_home"
               >Home</a
             >
-            <i class="ph-bold ph-caret-right"></i>
-            <a href="#" class="font-medium" data-i18n="nav_culture">Culture</a>
+            <i class="ph ph-caret-right"></i>
+            <span data-i18n="nav_culture" aria-current="page">Culture</span>
           </div>
-          <h1
-            class="font-unbounded max-sm:text-3xl leading-[1.02] font-black tracking-tight uppercase max-md:text-4xl text-6xl"
-            data-i18n="culture_page_title"
+          <h1 data-i18n="culture_page_title"
+            class="page-hero__title page-hero__title--long max-w-240 text-krem"
           >
-            Where are you<br />today?
+            Manners that matter
           </h1>
-          <p
-            class="mt-5 max-w-md text-base max-sm:text-sm leading-relaxed"
-            data-i18n="culture_page_desc"
-          >
+          <p data-i18n="culture_page_desc" class="page-hero__desc">
             Saying the words right is half of it. These are the small habits
             that make people answer you warmly.
           </p>
         </div>
         <div
-          class="absolute right-1/2 bottom-0 translate-x-2/5 translate-y-1/3 -z-1 aspect-square w-1/2 rounded-full bg-white/20 max-lg:w-3/4"
+          class="page-hero__disc aspect-square size-140 rounded-full bg-hijau"
         ></div>
       </section>
       <div
-        style="padding-top: 80px; padding-bottom: 112px;"
-        class="w-full relative px-16 max-lg:px-12 max-sm:px-6 z-1 m-0 bg-krem rounded-t-[clamp(24px,3.5vw,48px)] -mt-20"
+        class="page-sheet"
       >
         <section
-          class="grid grid-cols-[1.5fr_0.5fr] max-lg:grid-cols-1 gap-10 lg:gap-12 items-start text-hijau"
+          class="flex items-start gap-16 px-10 pt-10 pb-22 text-hutan max-xl:gap-10 max-lg:grid max-lg:grid-cols-2 max-lg:items-stretch max-lg:gap-6 max-lg:px-8 max-lg:pt-8 max-lg:pb-20 max-md:grid-cols-1 max-md:gap-8 max-md:px-6 max-md:pt-6 max-md:pb-16"
         >
-          <!-- KOLOM KIRI: Article + All tips -->
-          <div style="gap: 48px;" class="flex flex-col min-w-0 w-full">
-            <article>
-              <p
-                class="text-xs font-bold uppercase tracking-widest text-terakota mb-3"
-                data-i18n="culture_main_label"
+          <div class="flex min-w-0 flex-1 flex-col gap-22 max-lg:contents">
+            <article
+              class="max-lg:order-1 max-lg:col-span-2 max-md:col-span-1"
+            >
+              <p data-i18n="culture_main_label"
+                class="mb-3 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase"
               >
                 The one to remember
               </p>
-              <h2
-                class="font-unbounded text-5xl max-md:text-4xl font-black leading-[1.08] tracking-tight mb-5"
-                data-i18n="culture_main_title"
+              <h2 data-i18n="culture_main_title"
+                class="mb-4 font-unbounded text-[72px] leading-[0.96] font-black tracking-[-0.04em] max-xl:text-[56px] max-md:text-[40px]"
               >
                 Right hand, always.
               </h2>
-              <p
-                class="text-lg max-md:text-base leading-relaxed text-hijau/85"
-                data-i18n="culture_main_desc"
-              >
+              <p data-i18n="culture_main_desc" class="max-w-160 text-xl leading-[1.6] font-medium text-hutan-redup max-lg:max-w-none max-lg:text-lg max-md:text-base">
                 Hand over money, food, or a gift with your right hand — or with
                 both. The left hand is reserved for the bathroom, so using it to
                 give something reads as rude, even from a visitor who means well.
               </p>
             </article>
-
-            <div class="min-w-0 w-full">
-              <hgroup class="flex flex-wrap items-end justify-between gap-4 mb-5">
+            <div
+              class="min-w-0 w-full max-lg:order-4 max-lg:col-span-2 max-lg:mt-8 max-md:order-3 max-md:col-span-1"
+            >
+              <hgroup class="mb-6 flex items-end justify-between gap-4">
                 <div>
-                  <p
-                    class="text-xs font-bold uppercase tracking-widest text-hijau/60 mb-1"
-                    data-i18n="culture_tips_label"
+                  <p data-i18n="culture_tips_label"
+                    class="mb-2 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-hutan-redup uppercase"
+                    
                   >
                     All tips
                   </p>
-                  <h3
-                    class="text-3xl max-md:text-xl font-bold"
-                    data-i18n="culture_tips_title"
-                  >
+                  <h3 data-i18n="culture_tips_title" class="text-[32px] leading-8.5 font-bold tracking-[-0.015em] max-lg:text-[28px] max-md:text-[22px] max-md:leading-7">
                     Small habits, big difference
                   </h3>
                 </div>
                 <p
                   id="culture-count"
                   data-count-label="tips"
-                  class="text-xs font-semibold text-hijau/60"
-                  data-i18n="culture_tips_count"
+                  class="shrink-0 text-sm font-medium text-hutan-redup"
                 >
                   8 tips
                 </p>
               </hgroup>
-
               <div
-                class="flex items-center gap-2 mb-8 overflow-x-auto pb-1 flex-wrap max-md:flex-nowrap scrollbar-none"
+                class="mb-8 flex items-center gap-1.5 overflow-x-auto scrollbar-none max-md:mb-6"
               >
-                <button
+                <button data-i18n="culture_filter_all"
                   type="button"
                   data-culture-filter="all"
                   aria-pressed="true"
-                  class="culture-filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border border-hijau/25 text-hijau hover:border-hijau hover:bg-hijau/5 transition-colors duration-300 cursor-pointer aria-pressed:bg-hijau aria-pressed:text-white aria-pressed:hover:bg-hijau/80"
-                  data-i18n="culture_filter_all"
+                  class="culture-filter-btn shrink-0 cursor-pointer rounded-[10px] border border-hutan/28 px-4 py-2 text-[15px] leading-6 font-bold transition-colors duration-300 hover:border-hutan aria-pressed:border-hutan aria-pressed:bg-hutan aria-pressed:text-white max-md:px-3.5"
                 >
                   All
                 </button>
-                <button
+                <button data-i18n="culture_filter_greeting"
                   type="button"
                   data-culture-filter="greeting"
                   aria-pressed="false"
-                  class="culture-filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border border-hijau/25 text-hijau hover:border-hijau hover:bg-hijau/5 transition-colors duration-300 cursor-pointer aria-pressed:bg-hijau aria-pressed:text-white aria-pressed:hover:bg-hijau/80"
-                  data-i18n="culture_filter_greeting"
+                  class="culture-filter-btn shrink-0 cursor-pointer rounded-[10px] border border-hutan/28 px-4 py-2 text-[15px] leading-6 font-bold transition-colors duration-300 hover:border-hutan aria-pressed:border-hutan aria-pressed:bg-hutan aria-pressed:text-white max-md:px-3.5"
                 >
                   Greeting
                 </button>
-                <button
+                <button data-i18n="culture_filter_eating"
                   type="button"
                   data-culture-filter="eating"
                   aria-pressed="false"
-                  class="culture-filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border border-hijau/25 text-hijau hover:border-hijau hover:bg-hijau/5 transition-colors duration-300 cursor-pointer aria-pressed:bg-hijau aria-pressed:text-white aria-pressed:hover:bg-hijau/80"
-                  data-i18n="culture_filter_eating"
+                  class="culture-filter-btn shrink-0 cursor-pointer rounded-[10px] border border-hutan/28 px-4 py-2 text-[15px] leading-6 font-bold transition-colors duration-300 hover:border-hutan aria-pressed:border-hutan aria-pressed:bg-hutan aria-pressed:text-white max-md:px-3.5"
                 >
                   Eating
                 </button>
-                <button
+                <button data-i18n="culture_filter_money"
                   type="button"
                   data-culture-filter="money"
                   aria-pressed="false"
-                  class="culture-filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border border-hijau/25 text-hijau hover:border-hijau hover:bg-hijau/5 transition-colors duration-300 cursor-pointer aria-pressed:bg-hijau aria-pressed:text-white aria-pressed:hover:bg-hijau/80"
-                  data-i18n="culture_filter_money"
+                  class="culture-filter-btn shrink-0 cursor-pointer rounded-[10px] border border-hutan/28 px-4 py-2 text-[15px] leading-6 font-bold transition-colors duration-300 hover:border-hutan aria-pressed:border-hutan aria-pressed:bg-hutan aria-pressed:text-white max-md:px-3.5"
                 >
                   Money
                 </button>
-                <button
+                <button data-i18n="culture_filter_speaking"
                   type="button"
                   data-culture-filter="speaking"
                   aria-pressed="false"
-                  class="culture-filter-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-bold border border-hijau/25 text-hijau hover:border-hijau hover:bg-hijau/5 transition-colors duration-300 cursor-pointer aria-pressed:bg-hijau aria-pressed:text-white aria-pressed:hover:bg-hijau/80"
-                  data-i18n="culture_filter_speaking"
+                  class="culture-filter-btn shrink-0 cursor-pointer rounded-[10px] border border-hutan/28 px-4 py-2 text-[15px] leading-6 font-bold transition-colors duration-300 hover:border-hutan aria-pressed:border-hutan aria-pressed:bg-hutan aria-pressed:text-white max-md:px-3.5"
                 >
                   Speaking
                 </button>
               </div>
-
               <div
                 id="cards-grid"
-                class="divide-y divide-hijau/15 border-y border-hijau/15"
+                class="border-t border-hutan/18"
               >
                 <div
                   data-category="visiting"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:flex flex-col gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip1_cat"
+                  <p data-i18n="culture_tip1_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Visiting
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip1_title"
-                    >
+                    <h4 data-i18n="culture_tip1_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Shoes off indoors
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip1_desc"
-                    >
+                    <p data-i18n="culture_tip1_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       Look at the doorway. If there are sandals outside a home or
                       a prayer room, yours come off too.
                     </p>
@@ -329,25 +308,18 @@
                 </div>
                 <div
                   data-category="money"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip2_cat"
+                  <p data-i18n="culture_tip2_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Money
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip2_title"
-                    >
+                    <h4 data-i18n="culture_tip2_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Small notes save time
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip2_desc"
-                    >
+                    <p data-i18n="culture_tip2_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       Many stalls cannot break a large note early in the day. Keep
                       2.000 and 5.000 notes for drinks and parking.
                     </p>
@@ -355,25 +327,18 @@
                 </div>
                 <div
                   data-category="speaking"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip3_cat"
+                  <p data-i18n="culture_tip3_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Speaking
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip3_title"
-                    >
+                    <h4 data-i18n="culture_tip3_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Soften it with “ya”
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip3_desc"
-                    >
+                    <p data-i18n="culture_tip3_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       Adding ya at the end turns an order into a request. “Nggak
                       pedas, ya” lands much softer than “nggak pedas”.
                     </p>
@@ -381,25 +346,18 @@
                 </div>
                 <div
                   data-category="greeting"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip4_cat"
+                  <p data-i18n="culture_tip4_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Greeting
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip4_title"
-                    >
+                    <h4 data-i18n="culture_tip4_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Use Bapak and Ibu
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip4_desc"
-                    >
+                    <p data-i18n="culture_tip4_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       For anyone older, Pak or Bu is safer than a name. It is
                       polite without being stiff.
                     </p>
@@ -407,25 +365,18 @@
                 </div>
                 <div
                   data-category="time"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip5_cat"
+                  <p data-i18n="culture_tip5_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Time
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip5_title"
-                    >
+                    <h4 data-i18n="culture_tip5_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       “Jam karet” is real
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip5_desc"
-                    >
+                    <p data-i18n="culture_tip5_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       Social plans can run late. For an appointment, confirm the
                       time the day before.
                     </p>
@@ -433,25 +384,18 @@
                 </div>
                 <div
                   data-category="speaking"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip6_cat"
+                  <p data-i18n="culture_tip6_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Speaking
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip6_title"
-                    >
+                    <h4 data-i18n="culture_tip6_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Point with your thumb
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip6_desc"
-                    >
+                    <p data-i18n="culture_tip6_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       Pointing with the index finger is blunt. Gesture with an
                       open hand or your thumb instead.
                     </p>
@@ -459,25 +403,18 @@
                 </div>
                 <div
                   data-category="eating"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip7_cat"
+                  <p data-i18n="culture_tip7_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Eating
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip7_title"
-                    >
+                    <h4 data-i18n="culture_tip7_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Wait for the host's cue
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip7_desc"
-                    >
+                    <p data-i18n="culture_tip7_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       At a shared meal, let the oldest person or host take food
                       first. Once they say “Silakan,” dig in.
                     </p>
@@ -485,25 +422,18 @@
                 </div>
                 <div
                   data-category="eating"
-                  class="situation-card grid grid-cols-[110px_1fr] max-sm:grid-cols-1 gap-6 max-sm:gap-1.5 py-6"
+                  class="situation-card grid grid-cols-[104px_1fr] gap-8 border-b border-hutan/18 py-7 max-md:grid-cols-1 max-md:gap-2 max-md:py-5.5"
                 >
-                  <p
-                    class="text-xs font-bold uppercase tracking-wider text-terakota pt-1"
-                    data-i18n="culture_tip8_cat"
+                  <p data-i18n="culture_tip8_cat"
+                    class="pt-1.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-bata uppercase max-md:pt-0"
                   >
                     Eating
                   </p>
                   <div>
-                    <h4
-                      class="text-2xl max-lg:text-xl font-bold mb-1.5"
-                      data-i18n="culture_tip8_title"
-                    >
+                    <h4 data-i18n="culture_tip8_title" class="mb-1.5 text-2xl leading-7.5 font-bold tracking-[-0.01em] max-md:text-[19px] max-md:leading-6">
                       Spoon in right, fork in left
                     </h4>
-                    <p
-                      class="text-sm text-hijau/80 leading-relaxed"
-                      data-i18n="culture_tip8_desc"
-                    >
+                    <p data-i18n="culture_tip8_desc" class="max-w-160 text-[17px] leading-[1.55] font-medium text-hutan-redup max-md:text-base">
                       Most local dishes are eaten with a spoon, using the fork to
                       push food onto it. Knives rarely appear at the table.
                     </p>
@@ -512,365 +442,384 @@
               </div>
             </div>
           </div>
-
-          <!-- KOLOM KANAN: Sidebar Do/Skip + Matters most in -->
-          <div style="gap: 32px;" class="flex flex-col max-lg:grid max-lg:grid-cols-2 max-md:grid-cols-1">
-            <aside class="bg-mint rounded-3xl p-7 max-md:p-6">
-              <p
-                class="text-[10px] font-bold uppercase tracking-widest text-hijau/60 mb-1"
-                data-i18n="culture_before_label"
+          <div class="flex w-100 shrink-0 flex-col gap-6 max-xl:w-80 max-lg:contents">
+            <aside
+              class="rounded-3xl bg-[#ddf0e8] p-8 max-xl:p-7 max-lg:order-2 max-md:rounded-[20px] max-md:p-5"
+            >
+              <p data-i18n="culture_before_label"
+                class="mb-2.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-hutan-redup uppercase"
               >
                 Before you walk in
               </p>
-              <h3 class="font-bold mb-4" data-i18n="culture_do_title">Do this</h3>
+              <h3 data-i18n="culture_do_title" class="mb-4.5 text-xl leading-6 font-bold">Do this</h3>
 
               <ul
-                class="space-y-3 max-lg:text-sm font-medium text-hijau pb-6 border-b border-hijau/15"
+                class="space-y-4 border-b border-hutan/18 pb-5 text-[15px] leading-5.5 font-medium"
               >
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-check mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_do_1"
-                    >Greet with “Permisi” before asking anything</span
-                  >
+                  <i class="ph-bold ph-check mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_do_1">Greet with “Permisi” before asking anything</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-check mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_do_2"
-                    >Take and give with your right hand</span
-                  >
+                  <i class="ph-bold ph-check mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_do_2">Take and give with your right hand</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-check mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_do_3"
-                    >Ask before taking someone’s photo</span
-                  >
+                  <i class="ph-bold ph-check mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_do_3">Ask before taking someone’s photo</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-check mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_do_4"
-                    >Accept tea or snacks, even a sip</span
-                  >
+                  <i class="ph-bold ph-check mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_do_4">Accept tea or snacks, even a sip</span>
                 </li>
               </ul>
 
-              <h3 class="font-bold mt-6 mb-4" data-i18n="culture_skip_title">
-                Skip this
-              </h3>
-              <ul class="space-y-3 max-lg:text-sm font-medium text-hijau">
+              <h3 data-i18n="culture_skip_title" class="mt-6 mb-4.5 text-xl leading-6 font-bold">Skip this</h3>
+              <ul class="space-y-4 text-[15px] leading-5.5 font-medium">
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-x mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_skip_1"
-                    >Pointing with your index finger</span
-                  >
+                  <i class="ph-bold ph-x mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_skip_1">Pointing with your index finger</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-x mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_skip_2"
-                    >Bargaining hard at a fixed-price shop</span
-                  >
+                  <i class="ph-bold ph-x mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_skip_2">Bargaining hard at a fixed-price shop</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-x mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_skip_3"
-                    >Putting your feet up toward people</span
-                  >
+                  <i class="ph-bold ph-x mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_skip_3">Putting your feet up toward people</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <i class="ph-bold ph-x mt-0.5 shrink-0"></i>
-                  <span data-i18n="culture_skip_4"
-                    >Raising your voice to be understood</span
-                  >
+                  <i class="ph-bold ph-x mt-0.5 shrink-0 text-lg leading-none"></i>
+                  <span data-i18n="culture_skip_4">Raising your voice to be understood</span>
                 </li>
               </ul>
             </aside>
-
-            <aside class="rounded-3xl border border-hijau/20 p-6 h-fit">
-              <p
-                class="text-xs font-bold uppercase tracking-widest text-hijau/60 mb-4"
-                data-i18n="culture_matters_label"
+            <aside
+              class="h-fit rounded-3xl border-[1.5px] border-hutan/20 p-7 pb-3 max-lg:order-3 max-md:order-4 max-md:rounded-[20px] max-md:p-5 max-md:pb-2"
+            >
+              <p data-i18n="culture_matters_label"
+                class="mb-2.5 text-[13px] leading-4.5 font-bold tracking-[0.08em] text-hutan-redup uppercase"
               >
                 Right hand matters most in
               </p>
 
-              <div class="divide-y divide-hijau/15">
+              <div class="divide-y divide-hutan/18 border-t border-hutan/18">
                 <a
                   href="/situations/stall.html"
-                  class="group flex items-center justify-between py-3.5 last:pb-0"
+                  class="group flex items-center justify-between py-4"
                 >
                   <div>
-                    <h4
-                      class="font-unbounded font-black uppercase group-hover:text-terakota transition duration-300"
-                      data-i18n="culture_matters_1_title"
+                    <h3 data-i18n="culture_matters_1_title"
+                      class="font-unbounded text-[17px] leading-5 font-black tracking-[-0.02em] uppercase transition duration-300 group-hover:text-bata"
                     >
                       Stall
-                    </h4>
-                    <p
-                      class="text-sm text-hijau/80"
-                      data-i18n="culture_matters_1_desc"
-                    >
-                      Paying and taking change
-                    </p>
+                    </h3>
+                    <p data-i18n="culture_matters_1_desc" class="mt-1 text-sm leading-5 font-medium text-hutan-redup">Paying and taking change</p>
                   </div>
                   <i
-                    class="ph-bold ph-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    class="ph-bold ph-arrow-up-right shrink-0 text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   ></i>
                 </a>
                 <a
                   href="/situations/food.html"
-                  class="group flex items-center justify-between py-3.5 last:pb-0"
+                  class="group flex items-center justify-between py-4"
                 >
                   <div>
-                    <h4
-                      class="font-unbounded font-black uppercase group-hover:text-terakota transition duration-300"
-                      data-i18n="culture_matters_2_title"
+                    <h3 data-i18n="culture_matters_2_title"
+                      class="font-unbounded text-[17px] leading-5 font-black tracking-[-0.02em] uppercase transition duration-300 group-hover:text-bata"
                     >
                       Food
-                    </h4>
-                    <p
-                      class="text-sm text-hijau/80"
-                      data-i18n="culture_matters_2_desc"
-                    >
-                      Passing dishes
-                    </p>
+                    </h3>
+                    <p data-i18n="culture_matters_2_desc" class="mt-1 text-sm leading-5 font-medium text-hutan-redup">Passing dishes</p>
                   </div>
                   <i
-                    class="ph-bold ph-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    class="ph-bold ph-arrow-up-right shrink-0 text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   ></i>
                 </a>
                 <a
                   href="/situations/small-talk.html"
-                  class="group flex items-center justify-between py-3.5 last:pb-0"
+                  class="group flex items-center justify-between py-4"
                 >
                   <div>
-                    <h4
-                      class="font-unbounded font-black uppercase group-hover:text-terakota transition duration-300"
-                      data-i18n="culture_matters_3_title"
+                    <h3 data-i18n="culture_matters_3_title"
+                      class="font-unbounded text-[17px] leading-5 font-black tracking-[-0.02em] uppercase transition duration-300 group-hover:text-bata"
                     >
                       Small Talk
-                    </h4>
-                    <p
-                      class="text-sm text-hijau/80"
-                      data-i18n="culture_matters_3_desc"
-                    >
-                      Shaking hands
-                    </p>
+                    </h3>
+                    <p data-i18n="culture_matters_3_desc" class="mt-1 text-sm leading-5 font-medium text-hutan-redup">Shaking hands</p>
                   </div>
                   <i
-                    class="ph-bold ph-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    class="ph-bold ph-arrow-up-right shrink-0 text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   ></i>
                 </a>
                 <a
                   href="/situations/school.html"
-                  class="group flex items-center justify-between py-3.5 last:pb-0"
+                  class="group flex items-center justify-between py-4"
                 >
                   <div>
-                    <h4
-                      class="font-unbounded font-black uppercase group-hover:text-terakota transition duration-300"
-                      data-i18n="culture_matters_4_title"
+                    <h3 data-i18n="culture_matters_4_title"
+                      class="font-unbounded text-[17px] leading-5 font-black tracking-[-0.02em] uppercase transition duration-300 group-hover:text-bata"
                     >
                       School
-                    </h4>
-                    <p
-                      class="text-sm text-hijau/80"
-                      data-i18n="culture_matters_4_desc"
-                    >
-                      Handing in work
-                    </p>
+                    </h3>
+                    <p data-i18n="culture_matters_4_desc" class="mt-1 text-sm leading-5 font-medium text-hutan-redup">Handing in work</p>
                   </div>
                   <i
-                    class="ph-bold ph-arrow-up-right text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    class="ph-bold ph-arrow-up-right shrink-0 text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   ></i>
                 </a>
               </div>
             </aside>
           </div>
         </section>
+        <section
+          class="full-bleed-section flex w-full flex-col items-center gap-5.5 bg-hutan px-10 pt-33 pb-31 text-center text-matahari max-lg:pt-22 max-lg:pb-20 max-md:gap-3.5 max-md:px-6 max-md:py-16"
+        >
+          <p
+            class="text-xs font-bold tracking-widest"
+            data-cta-reveal="left"
+            data-i18n="cta_tagline"
+          >
+            NO SIGN-UP · NO APP · JUST OPEN IT
+          </p>
+          <h2
+            class="font-unbounded text-[124px] leading-[0.9] font-black tracking-[-0.05em] max-xl:text-[9vw] max-md:text-[46px] max-md:leading-[0.92]"
+            data-cta-reveal="right"
+          >
+            <span data-i18n="cta_title_1">Ready to</span> <br /><span
+              class="text-krem"
+              data-i18n="cta_title_2"
+              >ngobrol?</span
+            >
+          </h2>
+          <p
+            class="text-[21px] leading-7.5 font-medium max-md:text-base max-md:leading-5.75"
+            data-cta-reveal="left"
+            data-i18n="cta_subtitle"
+          >
+            Start with one phrase today. Tomorrow you will use it.
+          </p>
+          <div
+            class="flex justify-center gap-3 pt-7 max-md:w-full max-md:max-w-65 max-md:flex-col max-md:pt-2"
+            data-cta-reveal="right"
+          >
+            <a
+              href="/situations.html"
+              class="flex h-15 items-center justify-center gap-2.5 rounded-full border-2 border-matahari bg-matahari px-7.5 text-sm font-black tracking-[0.08em] text-hutan transition-colors duration-300 hover:bg-transparent hover:text-matahari max-md:h-14"
+            >
+              <span data-i18n="cta_btn_explore">START EXPLORING</span>
+              <i class="ph-bold ph-arrow-right text-lg"></i>
+            </a>
+            <button
+              type="button"
+              data-open-gali
+              class="flex h-15 cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-matahari px-7.5 text-sm font-black tracking-[0.08em] transition-colors duration-300 hover:bg-matahari hover:text-nila max-md:h-14"
+            >
+              <i class="ph-bold ph-chat-circle-dots text-lg"></i>
+              <span data-i18n="cta_btn_chat">CHAT WITH GALI</span>
+            </button>
+          </div>
+          <p
+            class="pt-6 text-[13px] leading-4.5 font-medium max-md:pt-4"
+            data-i18n="cta_note"
+          >
+            Gali can make mistakes. Check important things with a local.
+          </p>
+        </section>
       </div>
     </main>
     <footer
       id="site-footer"
-      class="site-footer bg-matahari text-nila relative w-full overflow-hidden px-16 py-16 max-lg:px-12 max-lg:py-12 max-md:px-6"
+      class="site-footer relative w-full overflow-hidden bg-matahari text-nila"
     >
-      <div
-        class="max-w-7xl mx-auto flex flex-col justify-between min-h-0 max-lg:min-h-[70vh] gap-12"
-      >
+      <div class="site-footer__grid">
+        <div class="[grid-area:contacts]" data-footer-reveal="fade-up">
+          <h3 class="text-sm font-medium" data-i18n="footer_contacts">
+            Contacts
+          </h3>
+          <div class="mt-6 flex flex-col gap-6.5 max-md:gap-5">
+            <div>
+              <p class="mb-1 text-xs font-medium">Email</p>
+              <a
+                href="mailto:gaulingoadz@gmail.com"
+                class="text-[21px] leading-7 font-semibold underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
+                >gaulingoadz@gmail.com</a
+              >
+            </div>
+            <div>
+              <p class="mb-1 text-xs font-medium" data-i18n="footer_based">
+                Based in
+              </p>
+              <p class="text-[21px] leading-7 font-semibold">
+                Bogor, Indonesia
+              </p>
+            </div>
+            <div>
+              <p class="mb-1 text-xs font-medium" data-i18n="footer_languages">
+                Languages
+              </p>
+              <p
+                class="text-[21px] leading-7 font-semibold"
+                data-i18n="footer_languages_val"
+              >
+                Indonesian &amp; English
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="[grid-area:nav]" data-footer-reveal="fade-up">
+          <h3 class="text-sm font-medium" data-i18n="footer_nav">
+            Navigation
+          </h3>
+          <nav aria-label="Footer navigation" class="mt-4">
+            <ul
+              class="flex flex-col items-start gap-2.75 text-[17px] leading-5.5 font-semibold"
+            >
+              <li>
+                <a
+                  href="/"
+                  class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
+                  data-i18n="footer_nav_home"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/situations.html"
+                  class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
+                  data-i18n="footer_nav_sit"
+                  >Situations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/culture.html"
+                  class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
+                  data-i18n="footer_nav_culture"
+                  >Culture</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/chatGali.html"
+                  class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
+                  data-i18n="footer_nav_chat"
+                  >Chat Gali</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/about.html"
+                  class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
+                  data-i18n="footer_nav_about"
+                  >About</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
         <div
-          class="grid grid-cols-4 max-lg:grid-cols-2 max-md:grid-cols-1 gap-12 max-lg:gap-10 items-start"
+          class="flex w-20 flex-col items-start gap-2.5 text-[13px] leading-4.5 font-semibold [grid-area:legal]"
+          data-footer-reveal="fade-up"
         >
-          <div
-            class="flex flex-col justify-between h-full gap-24 max-lg:gap-12"
-            data-footer-reveal="fade-up"
+          <a
+            href="#"
+            class="underline decoration-1 underline-offset-2 transition-all hover:text-biru-aksen"
+            data-i18n="footer_terms"
+            >Terms and Conditions</a
           >
-            <div class="flex flex-col gap-3 font-semibold text-base">
-              <a
-                href="#"
-                class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                data-i18n="footer_terms"
-                >Terms and Conditions</a
-              >
-              <a
-                href="#"
-                class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                data-i18n="footer_privacy"
-                >Privacy Policy</a
-              >
-            </div>
-            <div class="flex flex-col gap-3">
-              <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_socials">Socials</h3>
-              <div class="flex items-center gap-4 text-nila">
-                <a
-                  href="https://www.instagram.com/"
-                  aria-label="Instagram"
-                  class="hover:-translate-y-1 hover:text-biru-aksen transition-all duration-300"
-                >
-                  <i class="ph-bold ph-instagram-logo text-2xl"></i>
-                </a>
-                <a
-                  href="https://www.tiktok.com/"
-                  aria-label="TikTok"
-                  class="hover:-translate-y-1 hover:text-biru-aksen transition-all duration-300"
-                >
-                  <i class="ph-bold ph-tiktok-logo text-2xl"></i>
-                </a>
-                <a
-                  href="https://www.youtube.com/"
-                  aria-label="YouTube"
-                  class="hover:-translate-y-1 hover:text-biru-aksen transition-all duration-300"
-                >
-                  <i class="ph-bold ph-youtube-logo text-2xl"></i>
-                </a>
-                <a
-                  href="mailto:halo@gaulingo.id"
-                  aria-label="Email"
-                  class="hover:-translate-y-1 hover:text-biru-aksen transition-all duration-300"
-                >
-                  <i class="ph-bold ph-envelope text-2xl"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-col gap-6" data-footer-reveal="fade-up">
-            <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_contacts">Contacts</h3>
-            <div class="flex flex-col gap-5">
-              <div>
-                <p class="text-xs text-nila/60 font-medium mb-1">Email</p>
-                <a
-                  href="mailto:gaulingoadz@.gmail.com"
-                  class="text-2xl max-md:text-xl font-bold underline underline-offset-4 decoration-nila/40 hover:decoration-nila hover:text-biru-aksen transition-all break-all"
-                  >gaulingoadz@.gmail.com</a
-                >
-              </div>
-              <div>
-                <p class="text-xs text-nila/60 font-medium mb-1" data-i18n="footer_based">Based in</p>
-                <p class="text-2xl max-md:text-xl font-bold">
-                  Bogor, Indonesia
-                </p>
-              </div>
-              <div>
-                <p class="text-xs text-nila/60 font-medium mb-1" data-i18n="footer_languages">Languages</p>
-                <p class="text-2xl max-md:text-xl font-bold">
-                  Indonesian &amp; Sundanese
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-col gap-6" data-footer-reveal="fade-up">
-            <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_nav">Navigation</h3>
-            <nav aria-label="Footer navigation">
-              <ul
-                class="flex flex-col gap-3 font-semibold text-xl max-md:text-lg"
-              >
-                <li>
-                  <a
-                    href="/index.html"
-                    class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                    data-i18n="footer_nav_home"
-                    >Home</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/situations.html"
-                    class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                    data-i18n="footer_nav_sit"
-                    >Situations</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/culture.html"
-                    class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                    data-i18n="footer_nav_culture"
-                    >Culture</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/about.html"
-                    class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                    data-i18n="footer_nav_about"
-                    >About</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="/chatGali.html"
-                    class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
-                    data-i18n="footer_nav_chat"
-                    >Chat with Gali</a
-                  >
-                </li>
-              </ul>
-            </nav>
-          </div>
-          <div
-            class="flex flex-col justify-between items-end max-lg:items-start h-full gap-8"
-            data-footer-reveal="fade-up"
+          <a
+            href="#"
+            class="underline decoration-1 underline-offset-2 transition-all hover:text-biru-aksen"
+            data-i18n="footer_privacy"
+            >Privacy Policy</a
           >
-            <div
-              class="flex items-center gap-2 self-end max-lg:self-start text-xs font-medium text-nila/70"
+        </div>
+        <div
+          class="self-end [grid-area:social] xl:pb-11"
+          data-footer-reveal="fade-up"
+        >
+          <h3 class="text-sm font-medium" data-i18n="footer_socials">
+            Socials
+          </h3>
+          <div class="mt-3.5 flex items-center gap-5.5">
+            <a
+              href="https://www.instagram.com/"
+              aria-label="Instagram"
+              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
-              <span>Copyright © — 2026 Gaulingo</span>
-              <div
-                class="w-6 h-6 rounded-full bg-nila text-matahari flex items-center justify-center font-bold font-unbounded text-[10px]"
-              >
-                G
-              </div>
-            </div>
-            <div
-              class="flex items-center gap-8 max-lg:gap-6 my-auto self-end max-lg:self-start"
+              <i class="ph ph-instagram-logo block text-2xl"></i>
+            </a>
+            <a
+              href="https://www.tiktok.com/"
+              aria-label="TikTok"
+              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
-              <button
-                id="scroll-to-top"
-                type="button"
-                aria-label="Back to top"
-                class="w-16 h-16 max-md:w-14 max-md:h-14 rounded-full border border-nila/40 flex items-center justify-center text-nila hover:bg-nila hover:text-matahari hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer shrink-0"
-              >
-                <i class="ph-bold ph-arrow-up text-2xl max-md:text-xl"></i>
-              </button>
-
-              <h2
-                class="font-unbounded font-black text-nila text-[11rem] max-lg:text-9xl max-md:text-8xl leading-none select-none tracking-tighter relative"
-              >
-                G<sup
-                  class="text-2xl max-md:text-xl font-normal absolute top-4 -right-6 max-md:-right-5"
-                  >®</sup
-                >
-              </h2>
-            </div>
-            <p
-              class="text-right max-lg:text-left text-nila/70 text-sm max-md:text-xs font-medium leading-relaxed max-w-xs self-end max-lg:self-start"
-              data-i18n="footer_tagline"
+              <i class="ph ph-tiktok-logo block text-2xl"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/"
+              aria-label="YouTube"
+              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
-              Say it like a local.<br />
-              Everyday Indonesian phrases<br />
-              for real places.
-            </p>
+              <i class="ph ph-youtube-logo block text-2xl"></i>
+            </a>
+            <a
+              href="mailto:gaulingoadz@gmail.com"
+              aria-label="Email"
+              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
+            >
+              <i class="ph ph-envelope-simple block text-2xl"></i>
+            </a>
           </div>
+        </div>
+        <div class="self-end [grid-area:top] max-xl:[grid-area:meta] max-xl:justify-self-end max-md:[grid-area:top] max-md:justify-self-start xl:pb-11" data-footer-reveal="fade-up">
+          <button
+            id="scroll-to-top"
+            type="button"
+            aria-label="Back to top"
+            class="flex size-18.5 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.4px] border-nila text-nila transition-all duration-300 hover:scale-105 hover:bg-nila hover:text-matahari active:scale-95 max-md:size-15"
+          >
+            <i class="ph ph-arrow-up text-2xl"></i>
+          </button>
+        </div>
+        <div
+          class="flex items-end justify-self-end gap-10 self-end pr-18 [grid-area:mark] max-xl:flex-col-reverse max-xl:items-end max-xl:gap-3 max-xl:pr-8"
+          data-footer-reveal="fade-up"
+        >
+          <p
+            class="pb-10 text-xs leading-4 font-medium max-xl:pb-0 max-xl:text-right max-xl:text-[10px] max-xl:leading-3.25"
+            data-i18n="footer_tagline"
+          >
+            Everyday Indonesian<br />phrases for real places.
+          </p>
+          <h2
+            class="relative font-unbounded text-[320px] leading-[0.78] font-black tracking-[-0.04em] select-none max-xl:text-[214px] max-md:text-[166px]"
+          >
+            G<sup
+              class="absolute right-[-0.13em] bottom-[0.24em] top-auto text-[20px] leading-none font-normal max-xl:text-sm"
+              >®</sup
+            >
+          </h2>
+        </div>
+        <div
+          class="flex flex-col items-end gap-3 text-right text-xs leading-4.25 font-medium [grid-area:meta] max-xl:items-start max-xl:self-end max-xl:text-left"
+          data-footer-reveal="fade-up"
+        >
+          <span
+            class="flex size-6.5 items-center justify-center rounded-full bg-nila font-unbounded text-[11px] font-black text-matahari"
+            aria-hidden="true"
+            >G</span
+          >
+          <p>Copyright ©<br />— 2026 Gaulingo</p>
         </div>
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
     <script src="/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script src="/src/motion.js"></script>
   </body>
 </html>

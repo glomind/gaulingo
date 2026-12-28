@@ -1,16 +1,20 @@
 @import "tailwindcss";
 @source "../index.html";
+@source "../situations.html";
 @source "../culture.html";
+@source "../about.html";
+@source "../chatGali.html";
 @source "../script.js";
 @source "../situations/*.html";
 
 @theme {
   /* colors */
   --color-nila: #2f4c8a;
+  --color-nila-tua: #24407a;
   --color-biru-aksen: #5b80be;
   --color-biru-muda: #c9daf2;
   --color-biru-pucat: #d6e4f7;
-  --color-mint: #dcece6;
+  --color-mint: #ddf0e8;
   --color-pasir: #f2d2ae;
   --color-matahari: #fbe3b5;
   --color-bukit: #d98b5f;
@@ -19,6 +23,14 @@
   --color-krem-tua: #efe6d8;
   --color-hijau: #1f7a5a;
   --color-step-bar: #f4d38a;
+  --color-nila-redup: #44588a;
+  --color-jagung: #edcf8e;
+  --color-hutan: #17573f;
+  --color-hutan-redup: #3f6b5a;
+  --color-kopi: #3b2a22;
+  --color-kopi-redup: #6b5648;
+  --color-kopi-susu: #eadccb;
+  --color-bata: #9a4522;
 
   /* fonts */
   --font-unbounded: "Unbounded", "Figtree", sans-serif;
@@ -172,7 +184,7 @@
   }
 
   .site-header__glass {
-    @apply pointer-events-none absolute -z-1 rounded-full bg-white/30 inset-x-7 inset-y-3.5 transition-opacity duration-500;
+    @apply pointer-events-none absolute -z-1 rounded-full bg-white/60 backdrop-blur-xl inset-x-7 inset-y-3.5 transition-opacity duration-500;
   }
 
   .site-header.is-nav-open .site-header__glass {
@@ -198,7 +210,7 @@
   }
 
   .site-lang__item {
-    @apply grid size-12 place-items-center rounded-full bg-white/45 text-sm font-bold text-nila ring-[1.5px] ring-krem cursor-pointer border-[1.5px] border-nila transition-colors duration-300;
+    @apply grid size-12 place-items-center rounded-full bg-white text-sm font-bold text-nila ring-[1.5px] ring-krem cursor-pointer border-[1.5px] border-nila transition-colors duration-300;
   }
 
   .site-lang__item:hover {
@@ -225,12 +237,21 @@
     @apply bg-transparent text-krem;
   }
 
+  .site-header__brand img {
+    @apply transition-[filter] duration-300;
+  }
+
+  /* logo.svg is nila: this filter turns it krem (#f5eee4) on the open menu */
+  .site-header.is-nav-open .site-header__brand img {
+    filter: brightness(0) invert(0.904) sepia(0.179);
+  }
+
   .site-menu-toggle {
     @apply inline-flex cursor-pointer gap-0.5 border-0 bg-transparent p-0;
   }
 
   .site-menu-toggle__pill {
-    @apply relative inline-flex h-12 min-w-25 overflow-hidden rounded-full bg-white/45 text-sm font-bold uppercase text-nila border-[1.5px] border-nila tracking-wider transition-colors duration-300;
+    @apply relative inline-flex h-12 min-w-25 overflow-hidden rounded-full bg-white text-sm font-bold uppercase text-nila border-[1.5px] border-nila tracking-wider transition-colors duration-300;
   }
 
   .site-header.is-nav-open .site-menu-toggle__pill {
@@ -412,19 +433,110 @@
   }
 
   .faq-panel__content {
-    @apply min-h-0 overflow-hidden rounded-2xl border border-white/60 bg-pasir/70 p-5 shadow-sm flex items-center gap-4 transition-transform duration-500 ease-premium max-md:items-start max-md:gap-3 max-md:p-4;
+    @apply min-h-0 overflow-hidden border-l-2 border-terakota py-1 pl-8 flex items-start gap-5 transition-transform duration-500 ease-premium max-md:rounded-[20px] max-md:border-l-0 max-md:bg-pasir max-md:gap-3 max-md:p-4;
   }
 
   .faq-panel:not(.is-open) .faq-panel__content {
-    @apply -translate-y-2;
+    @apply -translate-y-2 py-0 max-md:py-0;
   }
 
   .faq-panel.is-open .faq-panel__content {
     @apply translate-y-0;
   }
 
+  /* Hero shared by every page except home */
+  .page-hero {
+    @apply sticky top-10 isolate w-[calc(100%-80px)] shrink-0 origin-bottom overflow-hidden rounded-[56px] will-change-transform max-lg:top-6 max-lg:w-[calc(100%-48px)] max-lg:rounded-[44px] max-md:top-3 max-md:w-[calc(100%-24px)] max-md:rounded-4xl;
+    transform: scale(calc(1 - var(--hero-p, 0) * 0.2));
+  }
+
+  .page-hero__body {
+    @apply relative flex w-full flex-col items-start px-14 pt-35 pb-25 max-lg:px-10 max-lg:pt-32 max-lg:pb-18 max-md:px-6 max-md:pt-25 max-md:pb-13;
+  }
+
+  .page-hero__crumbs {
+    @apply flex flex-wrap items-center gap-2.5 text-sm leading-5 font-medium;
+  }
+
+  .page-hero__title {
+    @apply mt-3.5 font-unbounded text-[112px] leading-[0.88] font-black tracking-[-0.04em] uppercase max-xl:text-[92px] max-lg:text-[80px] max-md:text-[clamp(38px,13vw,52px)];
+  }
+
+  .page-hero__title--long {
+    @apply text-[90px] leading-[0.9] max-xl:text-[72px] max-lg:text-[60px] max-md:text-[clamp(30px,9.2vw,36px)] max-md:leading-[0.92];
+  }
+
+  .page-hero__desc {
+    @apply mt-6 max-w-150 text-xl leading-[1.5] font-medium max-lg:mt-5 max-lg:text-lg max-md:mt-4 max-md:text-base;
+  }
+
+  .page-hero__disc {
+    @apply absolute top-37 left-14 -z-1 size-155 max-lg:max-w-[86%] max-md:size-90 max-md:left-30 max-md:max-w-none;
+  }
+
+  .page-hero__icon {
+    @apply absolute top-28 right-18 -z-1 -rotate-20 text-[208px] leading-none opacity-12 max-lg:top-27 max-lg:right-13 max-lg:text-[104px] max-md:hidden;
+  }
+
+  /* Content sheet that slides over the hero */
+  .page-sheet {
+    @apply relative z-1 -mt-10 w-full bg-krem max-lg:-mt-8 max-md:-mt-6;
+  }
+
+  .site-footer__grid {
+    @apply grid min-h-150 px-10 pt-24 pb-7;
+    grid-template-columns: 170px 330px 1fr auto;
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "legal contacts nav meta" "social social top mark";
+    column-gap: 0;
+  }
+
+  .site-footer__grid > :nth-child(6) {
+    margin-top: -40px;
+  }
+
+  /* Laptops: a lower footer, so part of the page stays on screen above it */
+  @media (width >= 80rem) and (height < 50rem) {
+    .site-footer__grid {
+      @apply min-h-0 pt-14 pb-5;
+    }
+  }
+
+  @media (width < 80rem) {
+    .site-footer__grid {
+      @apply gap-y-7 px-8 pt-20 pb-12;
+      grid-template-columns: 1fr minmax(0, 200px) minmax(80px, 130px);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "contacts nav legal"
+        "social mark mark"
+        "meta mark mark";
+    }
+
+    .site-footer__grid > :nth-child(6) {
+      margin-top: 36px;
+    }
+  }
+
+  @media (width < 48rem) {
+    .site-footer__grid {
+      @apply gap-y-9 px-6 pt-16 pb-28;
+      grid-template-columns: 1fr minmax(0, 130px);
+      grid-template-areas:
+        "contacts contacts"
+        "nav legal"
+        "social social"
+        "top mark"
+        "meta meta";
+    }
+
+    .site-footer__grid > :nth-child(6) {
+      margin-top: 0;
+    }
+  }
+
   .site-footer {
-    @apply sticky bottom-0 -z-1 w-full bg-matahari text-nila max-md:relative max-md:z-0;
+    @apply sticky bottom-0 -z-1 w-full bg-matahari text-nila;
   }
 
   [data-footer-reveal] {
@@ -546,14 +658,6 @@ dialog#modal-budaya[open] {
 
 .sit-drop-in {
   animation: sitDropIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Highlight kata kunci yang cocok */
-.sit-highlight mark {
-  background-color: #fef08a;
-  color: inherit;
-  padding: 0 2px;
-  border-radius: 3px;
 }
 
 /* Stepper Controls */
