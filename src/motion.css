@@ -12,10 +12,83 @@
   --m-slow: 0.6s;
 }
 
+/* Written on every scroll frame. Not inheriting it keeps the style update to
+   the hero box itself instead of every shape inside the illustration. */
+@property --hero-p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* ---------- Idle loops: run only while they can be seen ---------- */
+.m-paused {
+  animation-play-state: paused !important;
+}
+/* Covered by the page: stop, and start fresh when the visitor comes back. */
+.hero-rest svg * {
+  animation: none !important;
+}
+/* The whole illustration repaints while these move (SVG shapes get no layer of
+   their own), so they play for about 25s and settle. Gali keeps blinking. */
+#home .motion-safe\:animate-dune-a,
+#home .motion-safe\:animate-dune-b {
+  animation-iteration-count: 3;
+}
+#home .motion-safe\:animate-wave {
+  animation-iteration-count: 12;
+}
+@media (width < 48rem) {
+  #home .motion-safe\:animate-dune-a,
+  #home .motion-safe\:animate-dune-b {
+    animation: none;
+  }
+}
+.motion-lite :is(.m-blink, .m-tilt, #home svg *) {
+  animation: none !important;
+}
+.m-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: m-blink 3.6s linear infinite;
+}
+.m-tilt {
+  transform-box: view-box;
+  transform-origin: 680px 830px;
+  animation: m-tilt 6.4s ease-in-out 4;
+}
+@keyframes m-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes m-tilt {
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
 /* ---------- Pre-paint state (class set by motion-boot.js) ---------- */
-.motion-pre #home > *,
-.motion-pre #home + div > section {
+.motion-pre #home > :not(:has(h1)),
+.motion-pre #home > :has(h1) > :not(h1, :has(h1)),
+.motion-pre #home :has(> h1) > :not(h1),
+.motion-pre:not(.title-first) #home h1,
+:is(.motion-pre, .motion-wait) #home + div > section {
   opacity: 0;
+}
+
+/* Moves only: starting from opacity 0 would delay the title's first paint. */
+.title-first #home h1 {
+  animation: m-title 0.9s var(--m-out) backwards;
+}
+@keyframes m-title {
+  from {
+    transform: translateY(0.4em);
+  }
 }
 
 /* While GSAP drives an element, CSS transitions must not smooth it again. */
@@ -90,12 +163,33 @@
   }
 }
 
-/* ---------- Footer sits behind the page (desktop) ---------- */
-@media (width >= 64rem) and (height >= 40rem) {
-  .motion-on #site-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: -1;
+/* ---------- Footer sits behind the page ---------- */
+#site-footer {
+  position: sticky;
+  bottom: min(0px, calc(100svh - var(--footer-h, 0px)));
+  z-index: -1;
+}
+/* The page lies on it like a card with a round bottom edge. Only the parts with
+   their own background are rounded: clipping <main> leaves the corners unpainted
+   in Chrome. Its white stops short so the footer shows in the corners. */
+main {
+  --card-r: 80px;
+  background: linear-gradient(#fff, #fff) no-repeat top / 100%
+    calc(100% - var(--card-r));
+}
+main > :last-child,
+main > :last-child > .full-bleed-section:last-child {
+  border-bottom-left-radius: var(--card-r);
+  border-bottom-right-radius: var(--card-r);
+}
+@media (width < 64rem) {
+  main {
+    --card-r: 56px;
+  }
+}
+@media (width < 48rem) {
+  main {
+    --card-r: 40px;
   }
 }
 
@@ -197,17 +291,17 @@
       scale: 1.07;
     }
     /* The phrase previews step forward one after the other */
-    .situation-card:hover .space-y-2\.5 > * {
+    .situation-card:hover .card-phrases > * {
       translate: 6px 0;
     }
-    .situation-card:hover .space-y-2\.5 > :nth-child(2) {
+    .situation-card:hover .card-phrases > :nth-child(2) {
       transition-delay: 0.06s;
     }
     a:is(.situation-card, .rounded-4xl):hover .ph-arrow-up-right {
       animation: m-arrow-loop 0.5s var(--m-in-out);
     }
   }
-  .space-y-2\.5 > * {
+  .card-phrases > * {
     transition: translate 0.5s var(--m-out);
   }
 
@@ -218,7 +312,9 @@
       box-shadow var(--m-base) var(--m-out),
       border-color var(--m-base) ease;
   }
-  #home form:focus-within,
+  #home form:focus-within {
+    box-shadow: 0 0 0 2px var(--color-nila);
+  }
   div:has(> #input-cari-frasa):focus-within {
     box-shadow: 0 0 0 4px
       color-mix(in srgb, var(--color-biru-aksen) 28%, transparent);

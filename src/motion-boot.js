@@ -7,9 +7,26 @@
   const KEY = "gaulingo_nav";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  window.gaulingoMotion = true; // script.js leaves its basic reveal to motion.js
   root.classList.add("motion-pre");
+  // The hero title is the first thing people read, so CSS brings it in at the
+  // first paint instead of waiting for GSAP. In Indonesian script.js still has
+  // to swap the text, so there it waits to avoid flashing the English title.
+  let lang = "en";
+  try {
+    lang = localStorage.getItem("gaulingo_lang") || lang;
+  } catch {}
+  if (lang === "en") root.classList.add("title-first");
   // Failsafe: never leave content hidden if a script fails to load.
   setTimeout(() => root.classList.remove("motion-pre"), 2500);
+  addEventListener("load", () =>
+    setTimeout(() => {
+      if (root.classList.contains("motion-on")) return;
+      document
+        .querySelectorAll("[data-footer-reveal]")
+        .forEach((el) => el.classList.add("is-visible"));
+    }, 1000),
+  );
 
   const samePage = (a, b) => {
     const clean = (url) =>
@@ -23,7 +40,7 @@
     const link = e.target.closest?.(
       ".situation-card[href], #situations-section a[href^='/situations/']",
     );
-    clicked = link && { url: link.href, card: link.closest(".rounded-4xl") };
+    clicked = link && { url: link.href, card: link.closest(".situation-card, .rounded-4xl, .bg-terakota") };
   });
 
   addEventListener("pageswap", (e) => {

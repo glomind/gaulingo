@@ -14,8 +14,8 @@
     root.classList.remove("motion-pre");
     return;
   }
-  window.gaulingoMotion = true; // tells script.js to skip its basic reveal
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  ScrollTrigger.config({ limitCallbacks: true, ignoreMobileResize: true });
   gsap.defaults({ ease: "power3.out", duration: 0.8 });
 
   const $ = (s, c = document) => c.querySelector(s);
@@ -23,6 +23,38 @@
   const small = matchMedia("(max-width: 767px)").matches;
   const dist = small ? 0.55 : 1; // shorter travel on phones
   const smooth = () => (typeof lenis === "undefined" ? null : lenis);
+
+  // Weak devices get the light version: plain fades instead of split text, no
+  // scroll-linked depth, no idle loops. Known up front from the hardware, or
+  // found out by watchFrames() while the hero plays.
+  let lite =
+    navigator.connection?.saveData === true ||
+    (navigator.deviceMemory || 8) <= 2 ||
+    (navigator.hardwareConcurrency || 8) <= 2;
+  const extras = []; // decorative scroll timelines that can be dropped
+  const goLite = () => {
+    lite = true;
+    root.classList.add("motion-lite");
+    extras.splice(0).forEach((tl) => {
+      tl.scrollTrigger?.kill();
+      tl.progress(0).kill();
+    });
+  };
+  if (lite) goLite();
+  const watchFrames = () => {
+    if (lite) return;
+    const gaps = [];
+    let last = 0;
+    const tick = (now) => {
+      if (last) gaps.push(now - last);
+      last = now;
+      if (gaps.length < 75) return requestAnimationFrame(tick);
+      // Under ~35 fps for most of the sample; hidden tabs don't count.
+      const median = gaps.sort((a, b) => a - b)[37];
+      if (median > 28 && median < 400) goLite();
+    };
+    requestAnimationFrame(tick);
+  };
 
   // ---------- Reveal engine ----------
   const waiting = new WeakMap();
@@ -47,7 +79,13 @@
     }
   };
 
-  const PROPS = "opacity,transform,filter,clipPath";
+  // Everything GSAP leaves inline after a reveal. Removed directly: clearProps
+  // would re-read the computed style of every element.
+  const INLINE = ["opacity", "transform", "translate", "rotate", "scale", "clip-path"];
+  const clean = (el) => {
+    INLINE.forEach((p) => el.style.removeProperty(p));
+    el.classList.remove("is-animating");
+  };
   const list = (t) => 
     (!t ? [] : t.nodeType ? [t] : [...t]).filter(Boolean);
 
@@ -60,7 +98,6 @@
     const rest = {};
     for (const key in from)
       rest[key] = key === "scale" || key === "scaleX" || key === "scaleY" ? 1 : 0;
-    if (from.filter) rest.filter = "blur(0px)";
     if (from.clipPath) rest.clipPath = "inset(0% 0% 0% 0% round 0px)";
     delete rest.transformOrigin;
     return (delay = 0) =>
@@ -69,10 +106,7 @@
         opacity: 1,
         delay,
         ...to,
-        onComplete: () => {
-          gsap.set(els, { clearProps: PROPS });
-          els.forEach((el) => el.classList.remove("is-animating"));
-        },
+        onComplete: () => els.forEach(clean),
       });
   };
   const reveal = (targets, from, to, trigger) => {
@@ -95,12 +129,27 @@
     return () => (el.innerHTML = html);
   };
 
+  // Splitting changes a block's height by a few pixels. Holding the height
+  // until it is restored keeps everything below perfectly still.
+  const holdHeight = (el) => {
+    el.style.height = `${el.offsetHeight}px`;
+    return () => (el.style.height = "");
+  };
+  const fadeUp = (el, delay) =>
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.6, delay, clearProps: "opacity,transform" },
+    );
+
   // Masked text. It is split at the moment it plays (fonts are ready and the
   // width is final) and restored afterwards, so resizing stays safe.
   const text = (el, { by = "lines", delay = 0, ...to } = {}) => {
     if (!el) return () => {};
     gsap.set(el, { opacity: 0 });
     return (extra = 0) => {
+      if (lite) return fadeUp(el, delay + extra);
+      const release = holdHeight(el);
       const restore = dropHiddenBreaks(el);
       const split = SplitText.create(el, {
         type: by === "words" ? "lines,words" : "lines",
@@ -119,6 +168,7 @@
         onComplete: () => {
           split.revert();
           restore();
+          release();
           gsap.set(el, { clearProps: "opacity" });
         },
       });
@@ -129,6 +179,9 @@
     if (!el) return () => {};
     gsap.set(el, { opacity: 0 });
     return (delay = 0) => {
+      // Phones: one block instead of many staggered lines.
+      if (lite || small) return fadeUp(el, delay);
+      const release = holdHeight(el);
       const split = SplitText.create(el, { type: "lines", aria: "none" });
       gsap.set(el, { opacity: 1 });
       gsap.from(split.lines, {
@@ -139,6 +192,7 @@
         delay,
         onComplete: () => {
           split.revert();
+          release();
           gsap.set(el, { clearProps: "opacity" });
         },
       });
@@ -221,12 +275,19 @@
   };
 
   // ---------- Heroes ----------
+  // motion.css already played the title when .title-first is set.
+  const heroTitle = (title, options) =>
+    root.classList.contains("title-first") ? () => {} : text(title, options);
+
   const homeHero = () => {
     const hero = $("#home");
     const svg = $("svg", hero);
     const part = (n) => $$(`[data-m="${n}"]`, svg);
     const content = hero.firstElementChild;
-    const playTitle = text($("h1", content), { by: "words", duration: 1.15 });
+    const playTitle = heroTitle($("h1", content), {
+      by: "words",
+      duration: 1.15,
+    });
     const playSub = prepare($("p", content), { y: 18 });
     const playButtons = prepare(
       $$("a", content),
@@ -242,6 +303,19 @@
       return g;
     });
 
+    // Each pair of clouds gets a group: the group drifts on scroll while the
+    // shapes keep their own entrance. (Percentages would make GSAP measure the
+    // shape on every scroll frame.)
+    const clouds = $$("rect", part("clouds")[0]);
+    const [cloudLeft, cloudRight] = [clouds.slice(0, 2), clouds.slice(2)].map(
+      (pair) => {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        pair[0].before(g);
+        g.append(...pair);
+        return g;
+      },
+    );
+
     gsap.set(part("sun"), { svgOrigin: "680 740" });
     gsap.set(part("hand"), { svgOrigin: "860 800" });
     gsap.set(part("head"), { svgOrigin: "680 830" });
@@ -256,7 +330,7 @@
         0.05,
       )
       .from(
-        $$("rect", part("clouds")[0]),
+        clouds,
         { x: (i) => (i < 2 ? -160 : 160), opacity: 0, duration: 1.6 },
         0.2,
       )
@@ -289,17 +363,14 @@
     });
 
     // Depth on scroll: layers separate as the page slides over the hero.
-    gsap.matchMedia().add("(min-width: 768px)", () => {
+    gsap.matchMedia().add("(min-width: 1024px)", () => {
+      if (lite) return;
       const scrub = {
         trigger: root,
         start: 0,
         end: () => innerHeight,
         scrub: true,
       };
-      const [left, right] = [
-        $$("rect", part("clouds")[0]).slice(0, 2),
-        $$("rect", part("clouds")[0]).slice(2),
-      ];
       const depth = gsap.timeline({
         scrollTrigger: scrub,
         defaults: { ease: "none" },
@@ -307,12 +378,13 @@
       depth
         .to(content, { y: -46 }, 0)
         .to(part("ring"), { rotation: 24, svgOrigin: "680 730" }, 0)
-        // Separate property from the entrance (x), so they never fight
-        .to(left, { xPercent: -70 }, 0)
-        .to(right, { xPercent: 70 }, 0);
+        .to(cloudLeft, { x: -110 }, 0)
+        .to(cloudRight, { x: 110 }, 0);
+      extras.push(depth);
     });
 
     // Marquees pick up a little speed from the scroll, then settle.
+    if (small || lite) return;
     const strips = $$(".animate-text-jalan").flatMap((el) =>
       el.getAnimations(),
     );
@@ -320,7 +392,8 @@
     const setSpeed = () => strips.forEach((a) => (a.playbackRate = speed.v));
     smooth()?.on("scroll", ({ velocity }) => {
       const boost = 1 + Math.min(Math.abs(velocity) / 18, 2.5);
-      if (boost < speed.v + 0.15) return;
+      if (lite || boost < speed.v + 0.15) return;
+      if (scrollY > innerHeight * 1.5) return; // strips are off screen
       gsap.killTweensOf(speed);
       gsap
         .timeline({ onUpdate: setSpeed })
@@ -333,29 +406,12 @@
   const aliveGali = (hero, part) => {
     const eyes = part("eyes");
     const brows = part("brows");
-    const face = $$(":scope > *", eyes[0]);
-    gsap.set(face, { transformOrigin: "50% 50%" });
-    const idle = [
-      gsap
-        .timeline({ repeat: -1, repeatDelay: 3.4 })
-        .to(face, { scaleY: 0.08, duration: 0.07, ease: "power2.in" }, 0.6)
-        .to(face, { scaleY: 1, duration: 0.13, ease: "power2.out" }),
-      gsap.to(part("head"), {
-        rotation: 1.6,
-        duration: 3.2,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      }),
-    ];
-    // No work while the hero is covered or off screen.
-    ScrollTrigger.create({
-      start: 0,
-      end: () => innerHeight * 0.95,
-      onToggle: ({ isActive }) =>
-        idle.forEach((a) => (isActive ? a.play() : a.pause())),
-    });
+    // Browser-run loops: GSAP's ticker can sleep while Gali just idles.
+    // .hero-rest / .motion-lite in motion.css pause them.
+    $$(":scope > *", eyes[0]).forEach((el) => el.classList.add("m-blink"));
+    part("head").forEach((el) => el.classList.add("m-tilt"));
 
+    if (lite) return;
     if (matchMedia("(hover: hover) and (min-width: 1024px)").matches) {
       const lookX = gsap.quickTo(eyes, "x", { duration: 0.6 });
       const lookY = gsap.quickTo(eyes, "y", { duration: 0.6 });
@@ -398,7 +454,7 @@
       { x: -14 },
       { duration: 0.6 },
     );
-    const playTitle = text(title);
+    const playTitle = heroTitle(title);
     const playSub = copy(sub);
     const playExtras = prepare(
       extras,
@@ -418,20 +474,20 @@
       gsap.from(icon, {
         opacity: 0,
         rotation: 24,
-        scale: 0.8,
-        filter: small ? "none" : "blur(14px)",
+        scale: 0.7,
         duration: 1.2,
         delay: 0.15,
         ease: "expo.out",
-        clearProps: "filter",
       });
-    gsap.matchMedia().add("(min-width: 768px)", () => {
+    gsap.matchMedia().add("(min-width: 1024px)", () => {
+      if (lite) return;
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: { start: 0, end: 420, scrub: true },
       });
       if (disc) tl.to(disc, { yPercent: -14 }, 0);
       if (icon) tl.to(icon, { yPercent: 22 }, 0);
+      extras.push(tl);
     });
   };
 
@@ -503,7 +559,27 @@
         small ? "2px" : `${last.offsetTop + last.offsetHeight}px`,
       );
     };
-    new ResizeObserver(fitRail).observe(steps);
+    // The panels differ in height. While pinned, keep the tallest one's height so
+    // changing step never makes the page jump under the visitor.
+    const row = steps.parentElement;
+    let rowWidth = 0;
+    let tallest = 0;
+    const holdRow = () => {
+      if (row.offsetWidth !== rowWidth) {
+        rowWidth = row.offsetWidth;
+        tallest = 0;
+        row.style.minHeight = "";
+      }
+      if (!matchMedia("(min-width: 64rem) and (min-height: 44rem)").matches) return;
+      const height = row.offsetHeight;
+      if (height <= tallest) return;
+      tallest = height;
+      row.style.minHeight = `${height}px`;
+    };
+    new ResizeObserver(() => {
+      holdRow();
+      fitRail();
+    }).observe(steps);
 
     // script.js switches the step; this only animates what became visible.
     const enter = (step) => {
@@ -581,15 +657,17 @@
   const phraseOfTheDay = () => {
     const input = $("#input-cari-frasa");
     const phrase = $("#potd-phrase");
-    if (!input || !phrase) return;
-    const bar = input.parentElement;
-    reveal(bar, { y: 26, scale: 0.97 });
-    reveal(
-      $$(".btn-daerah"),
-      { y: 16, scale: 0.85 },
-      { stagger: 0.035, duration: 0.5, ease: "back.out(1.6)", delay: 0.12 },
-      bar,
-    );
+    if (!phrase) return;
+    const bar = input?.parentElement;
+    if (bar) {
+      reveal(bar, { y: 26, scale: 0.97 });
+      reveal(
+        $$(".btn-daerah"),
+        { y: 16, scale: 0.85 },
+        { stagger: 0.035, duration: 0.5, ease: "back.out(1.6)", delay: 0.12 },
+        bar,
+      );
+    }
     const card = phrase.closest("section");
     const label = $("#potd-label");
     const extras = [$("#potd-pronunciation"), $("#potd-meaning")];
@@ -785,12 +863,12 @@
 
   // "Question not listed here?" strip
   const galiBanner = (scope) => {
-    const banner = $$(".mt-10.bg-nila", scope).at(-1);
+    const banner = $$(".gali-banner", scope).at(-1);
     if (!banner) return;
     reveal(banner, { y: 36, scale: 0.97 }, { ease: "expo.out" });
     reveal(
       $("img", banner),
-      { scale: 0.4, rotation: -25, filter: "blur(6px)" },
+      { scale: 0.4, rotation: -25 },
       { delay: 0.25, ease: "back.out(1.7)" },
       banner,
     );
@@ -838,7 +916,7 @@
         { duration: 0.95, ease: "expo.out" },
       );
       const inner = prepare(
-        $$(".justify-between > :first-child, .space-y-2\\.5 > *", card),
+        $$(".justify-between > :first-child, .card-phrases > *", card),
         { y: 14, scale: 0.92 },
         { stagger: 0.07, duration: 0.55 },
       );
@@ -1102,7 +1180,7 @@
 
   // ---------- Chat Gali ----------
   const chatPage = () => {
-    const kinds = $$("main section .py-10");
+    const kinds = $$(".gali-kind");
     if (!/chatgali/i.test(location.pathname) || !kinds.length) return;
     sideCards($("main section:not(#home) > div:last-child"));
     const intro = kinds[0].parentElement.firstElementChild;
@@ -1127,38 +1205,32 @@
     const columns = $$("[data-footer-reveal]", foot);
     columns.forEach((c) => c.classList.add("is-visible"));
     const mark = $("h2", foot);
-    // Desktop: the footer waits behind the page and settles as it is uncovered.
-    gsap
-      .matchMedia()
-      .add("(min-width: 64rem) and (min-height: 40rem)", () => {
-        columns.forEach((c) => c.classList.add("is-animating"));
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: "main",
-            start: "bottom bottom",
-            end: () => `+=${foot.offsetHeight}`,
-            scrub: true,
-          },
-        });
-        tl.fromTo(
-          columns,
-          { y: (i) => 70 + i * 26, opacity: 0.2 },
-          { y: 0, opacity: 1, duration: 1 },
-          0,
-        );
-        if (mark)
-          tl.fromTo(
-            mark,
-            { yPercent: 40, rotation: 6 },
-            { yPercent: 0, rotation: 0, duration: 1 },
-            0,
-          );
-        return () => columns.forEach((c) => c.classList.remove("is-animating"));
-      })
-      .add("(max-width: 63.98rem), (max-height: 39.98rem)", () => {
-        columns.forEach((c) => reveal(c, { y: 28 }));
-      });
+    // The footer waits behind the page and settles as it is uncovered.
+    columns.forEach((c) => c.classList.add("is-animating"));
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: "main",
+        start: "bottom bottom",
+        end: () =>
+          `+=${Math.min(foot.offsetHeight, innerHeight * (small ? 0.6 : 1))}`,
+        invalidateOnRefresh: true,
+        scrub: true,
+      },
+    });
+    tl.fromTo(
+      columns,
+      { y: (i) => (70 + i * 26) * dist, opacity: 0.2 },
+      { y: 0, opacity: 1, duration: 1 },
+      0,
+    );
+    if (mark)
+      tl.fromTo(
+        mark,
+        { yPercent: 40, rotation: 6 },
+        { yPercent: 0, rotation: 0, duration: 1 },
+        0,
+      );
   };
 
   const floatingGali = () => {
@@ -1244,11 +1316,6 @@
 
   // Keep measurements right when content changes height (FAQ, chat, phrases).
   const housekeeping = () => {
-    const main = $("main");
-    // script.js scales <main> near the footer; measure without that transform.
-    ScrollTrigger.addEventListener("refreshInit", () => {
-      if (main) main.style.transform = "none";
-    });
     ScrollTrigger.addEventListener("refresh", () =>
       dispatchEvent(new Event("scroll")),
     );
@@ -1288,11 +1355,30 @@
     }
   };
 
+  // CSS loops stop while nobody can see them.
+  const pauseOffscreen = () => {
+    const seen = new IntersectionObserver((entries) =>
+      entries.forEach(({ target, isIntersecting }) =>
+        target.classList.toggle("m-paused", !isIntersecting),
+      ),
+    );
+    $$(".animate-text-jalan").forEach((el) => seen.observe(el));
+    // The hero stays stuck behind the page, so it never leaves the viewport.
+    const hero = $("#home");
+    if (hero)
+      ScrollTrigger.create({
+        start: () => innerHeight * 0.95,
+        end: "max",
+        toggleClass: { targets: hero, className: "hero-rest" },
+      });
+  };
+
   const start = () => {
     root.classList.add("motion-on");
     const isHome = $("#home [data-m]");
     const steps = [
       isHome ? homeHero : pageHero,
+      floatingGali,
       situations,
       howItWorks,
       phraseOfTheDay,
@@ -1302,7 +1388,7 @@
         const why = $("[data-i18n='why_label']")?.closest("section");
         if (!why) return;
         heading($("hgroup", why));
-        const usual = $(".bg-krem-tua", why);
+        const usual = $(".why-usual", why);
         versus(usual, usual?.nextElementSibling);
       },
       faq,
@@ -1314,19 +1400,32 @@
       chatPage,
       callToAction,
       footer,
-      floatingGali,
       reactions,
       housekeeping,
+      pauseOffscreen,
+      watchFrames,
     ];
-    // One broken section must never take the rest of the page down with it.
-    steps.forEach((step) => {
-      try {
-        step();
-      } catch (error) {
-        console.error("Motion:", error);
+    // Set up in slices of a few milliseconds, so opening the page never blocks
+    // on one long task. The hero must be released before the first frame: GSAP
+    // reads the values it animates to then. .motion-wait hides only the
+    // sections below until they are ready.
+    root.classList.add("motion-wait");
+    const next = () => {
+      const until = performance.now() + 8;
+      while (steps.length && performance.now() < until) {
+        const step = steps.shift();
+        // One broken section must never take the rest down with it.
+        try {
+          step();
+        } catch (error) {
+          console.error("Motion:", error);
+        }
       }
-    });
-    root.classList.remove("motion-pre");
+      root.classList.remove("motion-pre");
+      if (steps.length) setTimeout(next);
+      else root.classList.remove("motion-wait");
+    };
+    next();
   };
 
   // Listening on window runs this after every DOMContentLoaded handler in
