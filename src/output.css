@@ -1937,6 +1937,9 @@
   .pl-8 {
     padding-left: calc(var(--spacing) * 8);
   }
+  .pl-9\.5 {
+    padding-left: calc(var(--spacing) * 9.5);
+  }
   .pl-10 {
     padding-left: calc(var(--spacing) * 10);
   }
@@ -2263,9 +2266,6 @@
   .tracking-widest {
     --tw-tracking: var(--tracking-widest);
     letter-spacing: var(--tracking-widest);
-  }
-  .break-words {
-    overflow-wrap: break-word;
   }
   .wrap-anywhere {
     overflow-wrap: anywhere;
@@ -2634,6 +2634,9 @@
   .last\:border-b:last-child {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
+  }
+  .empty\:hidden:empty {
+    display: none;
   }
   @media (hover: hover) {
     .hover\:-translate-y-1:hover {
