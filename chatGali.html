@@ -17,7 +17,6 @@
     />
   </head>
   <body class="font-figtree relative scrollbar-none overflow-x-hidden -z-2 bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_100vh,#fbe3b5_100vh,#fbe3b5_100%)]">
-    <!-- Header -->
     <header id="site-header" class="site-header flex justify-between">
       <span class="site-header__glass" aria-hidden="true"></span>
       <div class="site-header__side">
@@ -64,7 +63,6 @@
       </div>
     </header>
 
-    <!-- Fullscreen Menu -->
     <div id="site-menu" class="site-menu">
       <nav class="site-menu__inner" aria-label="Main navigation">
         <ul class="site-menu__list" style="--last: 4">
@@ -160,7 +158,6 @@
     <main
       class="w-full bg-[#fff8f8] flex flex-col items-center pt-5 max-md:pt-2 pb-0 overflow-x-clip"
     >
-      <!-- Hero Section -->
       <section
         id="home"
         class="sticky top-5 transform-[scale(calc(1-var(--hero-p,0)*0.2))] origin-bottom will-change-transform min-h-88 md:min-h-112 w-[calc(100%-24px)] sm:w-[calc(100%-40px)] lg:w-[calc(100%-80px)] overflow-hidden rounded-[clamp(24px,3.5vw,48px)] bg-nila text-white isolate shadow-[0_0_0_1px_rgba(45,83,158,0.06),0_28px_50px_rgba(45,83,158,0.08)]"
@@ -172,18 +169,21 @@
             <a
               href="/index.html"
               class="rounded-sm underline-offset-4 hover:underline"
+              data-i18n="nav_home"
               >Home</a
             >
             <i class="ph-bold ph-caret-right"></i>
-            <a href="#" class="font-medium">Chat Gali</a>
+            <a href="#" class="font-medium" data-i18n="nav_chat">Chat Gali</a>
           </div>
           <h1
             class="font-unbounded text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.05] font-black tracking-tight uppercase"
+            data-i18n="gali_page_title"
           >
             Ask Gali
           </h1>
           <p
             class="mt-4 md:mt-5 text-sm sm:text-base max-w-xl leading-relaxed text-white/90"
+            data-i18n="gali_page_desc"
           >
             Ask how to say something, what a word means, or whether it sounds
             polite. Gali answers in English and Bahasa Indonesia, with audio.
@@ -201,7 +201,8 @@
           class="px-6 sm:px-10 md:px-12 lg:px-16 py-14 md:py-20 flex flex-col lg:flex-row items-start gap-6 lg:gap-8 w-full"
         >
           <div
-            class="w-full rounded-3xl bg-white shadow-sm border border-nila/10 overflow-hidden font-figtree text-nila flex flex-col h-140 sm:h-150"
+            style="height: 580px;"
+            class="w-full rounded-3xl bg-white shadow-sm border border-nila/10 overflow-hidden font-figtree text-nila flex flex-col"
           >
             <div
               class="flex items-center justify-between gap-3.5 px-5 sm:px-6 py-4 bg-white border-b border-nila/10 shrink-0"
@@ -222,7 +223,9 @@
                     <span
                       class="w-2 h-2 rounded-full bg-hijau inline-block"
                     ></span>
-                    <span>Online · replies in EN &amp; ID</span>
+                    <span data-i18n="gali_status"
+                      >Online · replies in EN &amp; ID</span
+                    >
                   </div>
                 </div>
               </div>
@@ -233,18 +236,22 @@
                 class="text-xs font-bold text-nila/70 hover:text-nila px-3 py-1.5 rounded-full hover:bg-krem transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
-                <span class="hidden sm:inline">Clear</span>
+                <span class="hidden sm:inline" data-i18n="gali_clear"
+                  >Clear</span
+                >
               </button>
             </div>
             <div
               id="gali-chat-body"
-              class="flex-1 overflow-y-auto px-5 sm:px-6 py-6 bg-[#fffcf7] flex flex-col gap-6 scrollbar-none"
+              data-lenis-prevent
+              style="height: 420px; max-height: 420px; overflow-y: scroll; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;"
+              class="flex-1 min-h-0 px-5 sm:px-6 py-6 bg-[#fffcf7] flex flex-col gap-6"
             >
               <div
                 class="flex items-center justify-center gap-1.5 text-xs font-bold tracking-widest uppercase text-nila/70"
               >
                 <i class="ph-bold ph-storefront text-sm"></i>
-                <span>Today</span>
+                <span data-i18n="chat_today">Today</span>
               </div>
               <div class="flex items-start gap-3 max-w-xl">
                 <img
@@ -252,7 +259,10 @@
                   alt="Gali"
                   class="w-8 h-8 rounded-full object-cover shrink-0 bg-pasir mt-0.5"
                 />
-                <p class="leading-relaxed font-medium text-nila">
+                <p
+                  class="leading-relaxed font-medium text-nila"
+                  data-i18n="chat_welcome"
+                >
                   Halo! I'm Gali. Ask me how to say something, what a word
                   means, or whether it sounds polite.
                 </p>
@@ -260,6 +270,7 @@
               <div class="flex justify-end">
                 <div
                   class="bg-nila text-white px-5 py-3 rounded-2xl rounded-br-sm font-medium max-w-md shadow-xs"
+                  data-i18n="chat_sample_q"
                 >
                   How do I bargain without sounding rude?
                 </div>
@@ -271,7 +282,12 @@
                   class="w-8 h-8 rounded-full object-cover shrink-0 bg-pasir mt-0.5"
                 />
                 <div class="flex flex-col gap-3 w-full">
-                  <p class="font-medium text-nila">Start soft, with a smile:</p>
+                  <p
+                    class="font-medium text-nila"
+                    data-i18n="chat_sample_intro"
+                  >
+                    Start soft, with a smile:
+                  </p>
                   <div
                     class="flex items-center justify-between gap-4 bg-krem rounded-2xl px-5 py-4 border border-nila/5"
                   >
@@ -281,7 +297,10 @@
                       >
                         Boleh kurang sedikit?
                       </h4>
-                      <p class="text-sm font-medium text-nila/80">
+                      <p
+                        class="text-sm font-medium text-nila/80"
+                        data-i18n="chat_sample_trans"
+                      >
                         "Could it be a little less?"
                       </p>
                     </div>
@@ -294,7 +313,10 @@
                       <i class="ph-fill ph-play text-sm ml-0.5"></i>
                     </button>
                   </div>
-                  <p class="text-xs font-medium text-nila/80">
+                  <p
+                    class="text-xs font-medium text-nila/80"
+                    data-i18n="chat_sample_tip"
+                  >
                     Tip: <span class="font-bold text-nila">sedikit</span> (a
                     little) turns it into a request, not a demand.
                   </p>
@@ -309,6 +331,7 @@
                 id="gali-chat-input"
                 type="text"
                 placeholder="Ask Gali anything..."
+                data-i18n-placeholder="gali_input_placeholder"
                 autocomplete="off"
                 class="flex-1 min-w-0 bg-krem text-nila placeholder:text-nila/60 text-sm font-medium px-4 py-3 rounded-2xl border border-transparent focus:border-nila/30 focus:outline-none transition-colors"
               />
@@ -336,7 +359,10 @@
             >
               <div class="pb-3.5 flex gap-2 items-center">
                 <i class="ph-bold ph-lightbulb text-base"></i>
-                <h3 class="text-xs font-bold leading-4 tracking-wide uppercase">
+                <h3
+                  class="text-xs font-bold leading-4 tracking-wide uppercase"
+                  data-i18n="gali_try_title"
+                >
                   Try Asking
                 </h3>
               </div>
@@ -345,10 +371,16 @@
                 data-prompt='How do I say "no spicy"?'
                 class="text-left flex flex-col gap-1 py-4 hover:opacity-75 transition-opacity cursor-pointer"
               >
-                <p class="text-base sm:text-lg font-bold leading-snug">
+                <p
+                  class="text-base sm:text-lg font-bold leading-snug"
+                  data-i18n="gali_try_q1"
+                >
                   How do I say “no spicy”?
                 </p>
-                <p class="text-xs sm:text-sm font-medium text-nila/80">
+                <p
+                  class="text-xs sm:text-sm font-medium text-nila/80"
+                  data-i18n="gali_try_q1_desc"
+                >
                   For ordering at a food stall
                 </p>
               </button>
@@ -357,10 +389,16 @@
                 data-prompt="Can I pay with QRIS?"
                 class="text-left flex flex-col gap-1 py-4 hover:opacity-75 transition-opacity cursor-pointer"
               >
-                <p class="text-base sm:text-lg font-bold leading-snug">
+                <p
+                  class="text-base sm:text-lg font-bold leading-snug"
+                  data-i18n="gali_try_q2"
+                >
                   How do I ask for QRIS?
                 </p>
-                <p class="text-xs sm:text-sm font-medium text-nila/80">
+                <p
+                  class="text-xs sm:text-sm font-medium text-nila/80"
+                  data-i18n="gali_try_q2_desc"
+                >
                   Paying at cafes and small shops
                 </p>
               </button>
@@ -369,10 +407,16 @@
                 data-prompt='What does "gas" mean?'
                 class="text-left flex flex-col gap-1 pt-4 hover:opacity-75 transition-opacity cursor-pointer"
               >
-                <p class="text-base sm:text-lg font-bold leading-snug">
+                <p
+                  class="text-base sm:text-lg font-bold leading-snug"
+                  data-i18n="gali_try_q3"
+                >
                   What does “gas” mean?
                 </p>
-                <p class="text-xs sm:text-sm font-medium text-nila/80">
+                <p
+                  class="text-xs sm:text-sm font-medium text-nila/80"
+                  data-i18n="gali_try_q3_desc"
+                >
                   Slang you hear on the minibus
                 </p>
               </button>
@@ -456,6 +500,7 @@
 
             <p
               class="text-xs font-medium text-nila/70 text-center max-lg:col-span-2 max-sm:col-span-1"
+              data-i18n="gali_disclaimer"
             >
               Gali can make mistakes. Check important things with a local.
             </p>
@@ -467,10 +512,14 @@
           <div class="flex flex-col gap-2.5 pb-8 md:pb-10">
             <p
               class="text-nila text-xs font-bold leading-4 tracking-wide uppercase"
+              data-i18n="gali_good_label"
             >
               WHAT GALI IS GOOD AT
             </p>
-            <h2 class="text-nila text-2xl sm:text-3xl font-bold leading-tight">
+            <h2
+              class="text-nila text-2xl sm:text-3xl font-bold leading-tight"
+              data-i18n="gali_good_title"
+            >
               Three kinds of questions
             </h2>
           </div>
@@ -484,11 +533,13 @@
               >
                 <h3
                   class="text-nila text-2xl sm:text-3xl lg:text-4xl font-black font-unbounded leading-tight md:w-64 shrink-0"
+                  data-i18n="gali_good1_title"
                 >
                   SAY IT
                 </h3>
                 <p
                   class="text-nila/80 text-base lg:text-lg font-medium leading-relaxed"
+                  data-i18n="gali_good1_desc"
                 >
                   Turn what you mean into a phrase people actually use.
                 </p>
@@ -497,6 +548,7 @@
                 type="button"
                 data-prompt='How do I say "thank you" naturally?'
                 class="w-fit text-nila font-bold text-sm leading-6 px-5 py-2.5 rounded-xl border border-nila/25 hover:bg-nila hover:text-white transition-colors cursor-pointer shrink-0"
+                data-i18n="gali_ask_this"
               >
                 Ask this
               </button>
@@ -509,11 +561,13 @@
               >
                 <h3
                   class="text-nila text-2xl sm:text-3xl lg:text-4xl font-black font-unbounded leading-tight md:w-64 shrink-0"
+                  data-i18n="gali_good2_title"
                 >
                   MEANING
                 </h3>
                 <p
                   class="text-nila/80 text-base lg:text-lg font-medium leading-relaxed"
+                  data-i18n="gali_good2_desc"
                 >
                   Slang, signs, and words you heard but did not catch.
                 </p>
@@ -522,6 +576,7 @@
                 type="button"
                 data-prompt='What does "gas" mean?'
                 class="w-fit text-nila font-bold text-sm leading-6 px-5 py-2.5 rounded-xl border border-nila/25 hover:bg-nila hover:text-white transition-colors cursor-pointer shrink-0"
+                data-i18n="gali_ask_this"
               >
                 Ask this
               </button>
@@ -534,11 +589,13 @@
               >
                 <h3
                   class="text-nila text-2xl sm:text-3xl lg:text-4xl font-black font-unbounded leading-tight md:w-64 shrink-0"
+                  data-i18n="gali_good3_title"
                 >
                   MANNERS
                 </h3>
                 <p
                   class="text-nila/80 text-base lg:text-lg font-medium leading-relaxed"
+                  data-i18n="gali_good3_desc"
                 >
                   Check whether it is polite before you say it.
                 </p>
@@ -547,6 +604,7 @@
                 type="button"
                 data-prompt="How do I bargain without sounding rude?"
                 class="w-fit text-nila font-bold text-sm leading-6 px-5 py-2.5 rounded-xl border border-nila/25 hover:bg-nila hover:text-white transition-colors cursor-pointer shrink-0"
+                data-i18n="gali_ask_this"
               >
                 Ask this
               </button>
@@ -554,7 +612,7 @@
           </div>
         </section>
       </div>
-    </main> 
+    </main>
     <footer
       id="site-footer"
       class="site-footer bg-matahari text-nila relative w-full overflow-hidden px-6 py-12 sm:px-10 md:px-12 lg:px-16 lg:py-16"
@@ -573,16 +631,20 @@
               <a
                 href="#"
                 class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                data-i18n="footer_terms"
                 >Terms and Conditions</a
               >
               <a
                 href="#"
                 class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                data-i18n="footer_privacy"
                 >Privacy Policy</a
               >
             </div>
             <div class="flex flex-col gap-3">
-              <h3 class="text-nila/70 font-medium text-sm">Socials</h3>
+              <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_socials">
+                Socials
+              </h3>
               <div class="flex items-center gap-4 text-nila">
                 <a
                   href="https://www.instagram.com/"
@@ -617,7 +679,9 @@
           </div>
 
           <div class="flex flex-col gap-6" data-footer-reveal="fade-up">
-            <h3 class="text-nila/70 font-medium text-sm">Contacts</h3>
+            <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_contacts">
+              Contacts
+            </h3>
             <div class="flex flex-col gap-5">
               <div>
                 <p class="text-xs text-nila/60 font-medium mb-1">Email</p>
@@ -628,11 +692,15 @@
                 >
               </div>
               <div>
-                <p class="text-xs text-nila/60 font-medium mb-1">Based in</p>
+                <p class="text-xs text-nila/60 font-medium mb-1" data-i18n="footer_based">
+                  Based in
+                </p>
                 <p class="text-xl lg:text-2xl font-bold">Bogor, Indonesia</p>
               </div>
               <div>
-                <p class="text-xs text-nila/60 font-medium mb-1">Languages</p>
+                <p class="text-xs text-nila/60 font-medium mb-1" data-i18n="footer_languages">
+                  Languages
+                </p>
                 <p class="text-xl lg:text-2xl font-bold">
                   Indonesian &amp; Sundanese
                 </p>
@@ -641,13 +709,16 @@
           </div>
 
           <div class="flex flex-col gap-6" data-footer-reveal="fade-up">
-            <h3 class="text-nila/70 font-medium text-sm">Navigation</h3>
+            <h3 class="text-nila/70 font-medium text-sm" data-i18n="footer_nav">
+              Navigation
+            </h3>
             <nav aria-label="Footer navigation">
               <ul class="flex flex-col gap-3 font-semibold text-lg lg:text-xl">
                 <li>
                   <a
                     href="/index.html"
                     class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                    data-i18n="footer_nav_home"
                     >Home</a
                   >
                 </li>
@@ -655,6 +726,7 @@
                   <a
                     href="/situations.html"
                     class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                    data-i18n="footer_nav_sit"
                     >Situations</a
                   >
                 </li>
@@ -662,6 +734,7 @@
                   <a
                     href="/culture.html"
                     class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                    data-i18n="footer_nav_culture"
                     >Culture</a
                   >
                 </li>
@@ -669,6 +742,7 @@
                   <a
                     href="/about.html"
                     class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                    data-i18n="footer_nav_about"
                     >About</a
                   >
                 </li>
@@ -676,6 +750,7 @@
                   <a
                     href="#home"
                     class="underline decoration-nila/40 underline-offset-4 hover:decoration-nila hover:text-biru-aksen transition-all"
+                    data-i18n="footer_nav_chat"
                     >Chat with Gali</a
                   >
                 </li>
