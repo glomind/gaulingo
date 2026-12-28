@@ -31,7 +31,7 @@
       {
         phrase: "Seru, ya, di sini.",
         phonetic: "seh-ROO yah dee SEE-nee",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Ramé nya di dieu.” (Sunda)",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -81,7 +81,7 @@
       {
         phrase: "Rami bana di siko, yo.",
         phonetic: "RAH-mee BAH-nah dee SEE-ko yo",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -131,7 +131,7 @@
       {
         phrase: "Rame pesan iriki, nggih.",
         phonetic: "RAH-meh PEH-sahn ee-REE-kee nggih",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -181,7 +181,7 @@
       {
         phrase: "Ramé nya di dieu.",
         phonetic: "RAH-may nyah dee DEE-yuh",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -231,7 +231,7 @@
       {
         phrase: "Marammé ladde' okkoe.",
         phonetic: "mah-RAHM-may LAHD-deh ok-KO-eh",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -281,7 +281,7 @@
       {
         phrase: "Rame nggih wonten mriki.",
         phonetic: "RAH-meh nggeeh WON-ten MREE-kee",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -331,7 +331,7 @@
       {
         phrase: "Rame hian dison, da.",
         phonetic: "RAH-meh HEE-ahn dee-SON dah",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -381,7 +381,7 @@
       {
         phrase: "Seru ye di mari.",
         phonetic: "seh-ROO yeh dee MAH-ree",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -431,7 +431,7 @@
       {
         phrase: "Rami banar di sini lah.",
         phonetic: "RAH-mee BAH-nar dee SEE-nee lah",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -481,7 +481,7 @@
       {
         phrase: "Asik skali di sini e.",
         phonetic: "AH-seek SKAH-lee dee SEE-nee eh",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",
@@ -531,7 +531,7 @@
       {
         phrase: "Rannu dudu ri anne.",
         phonetic: "RAHN-noo DOO-doo ree AHN-neh",
-        en: "“It is fun here, is it not.”",
+        en: "“It’s fun here, isn’t it?”",
         id: "“Seru, ya, di sini.”",
         tagEn: "Small talk",
         tagId: "Basa-basi",

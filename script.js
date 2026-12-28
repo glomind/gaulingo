@@ -133,13 +133,13 @@ const translations = {
       "No account needed! You can start learning and practicing all phrases right away.",
     faq_q3: "Which languages are included?",
     faq_a3:
-      "We feature everyday local languages across Indonesia, explained in English and Indonesian.",
+      "Indonesian + 10 local languages: Sunda, Jawa, Bali, Betawi, Minang, Batak, Bugis, Makassar, Banjar, and Papua.",
     faq_q4: "Does it work on my phone?",
     faq_a4:
       "Yes! Gaulingo is fully responsive and optimized for mobile screens.",
     faq_q5: "Who checks the translations?",
     faq_a5:
-      "All phrases and audio are curated and verified directly by native speakers.",
+      "Our team writes and checks the Indonesian phrases. The local language versions are still being reviewed, so tell us through Feedback if something sounds off.",
     faq_q6: "Is Gaulingo free?",
     faq_a6: "Yes, 100% free to use.",
     faq_footer_title: "Question not listed here?",
@@ -241,6 +241,8 @@ const translations = {
     culture_filter_eating: "Eating",
     culture_filter_money: "Money",
     culture_filter_speaking: "Speaking",
+    culture_filter_visiting: "Visiting",
+    culture_filter_time: "Time",
     culture_tip1_cat: "Visiting",
     culture_tip1_title: "Shoes off indoors",
     culture_tip1_desc: "Look at the doorway. If there are sandals outside a home or a prayer room, yours come off too.",
@@ -453,13 +455,13 @@ const translations = {
       "Tidak perlu akun! Kamu bisa langsung belajar dan latihan semua frasa secara gratis.",
     faq_q3: "Bahasa apa saja yang tersedia?",
     faq_a3:
-      "Tersedia berbagai bahasa daerah di Indonesia dengan penjelasan bahasa Indonesia dan Inggris.",
+      "Bahasa Indonesia + 10 bahasa daerah: Sunda, Jawa, Bali, Betawi, Minang, Batak, Bugis, Makassar, Banjar, dan Papua.",
     faq_q4: "Apakah bisa dibuka di HP?",
     faq_a4:
       "Bisa banget! Gaulingo dirancang responsif dan nyaman dibuka di layar HP.",
     faq_q5: "Siapa yang mengecek terjemahannya?",
     faq_a5:
-      "Semua frasa dan audio disusun serta diverifikasi langsung oleh penutur asli (native speaker).",
+      "Frasa Indonesianya kami susun dan cek sendiri. Versi bahasa daerahnya masih terus ditinjau, jadi kabari kami lewat Masukan kalau ada yang kurang pas.",
     faq_q6: "Apakah Gaulingo gratis?",
     faq_a6: "Ya, 100% gratis digunakan.",
     faq_footer_title: "Pertanyaan belum ada di sini?",
@@ -562,6 +564,8 @@ const translations = {
     culture_filter_eating: "Makan",
     culture_filter_money: "Uang",
     culture_filter_speaking: "Berbicara",
+    culture_filter_visiting: "Berkunjung",
+    culture_filter_time: "Waktu",
     culture_tip1_cat: "Berkunjung",
     culture_tip1_title: "Lepas alas kaki di dalam",
     culture_tip1_desc: "Perhatikan pintu masuk. Kalau ada sandal di depan rumah atau mushola, lepas sandalmu juga.",
@@ -654,6 +658,7 @@ const MENU_LABELS = {
 };
 
 const setLanguage = (lang) => {
+  document.documentElement.lang = lang;
   langButtons.forEach((btn) => {
     const isSelected = btn.textContent.trim().toLowerCase() === lang;
     btn.setAttribute("aria-pressed", String(isSelected));
@@ -2468,7 +2473,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_stat1_title: "situations",
       about_stat1_desc: "Where visitors get stuck",
       about_stat2_title: "phrases",
-      about_stat2_desc: "Checked by native speakers",
+      about_stat2_desc: "For real, everyday moments",
       about_stat3_title: "languages",
       about_stat3_desc: "Indonesian + 10 local languages",
       about_team_label: "THE TEAM",
@@ -2476,7 +2481,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_check_label: "HOW WE CHECKED IT",
       about_check_title: "Vetted for real-life conversations.",
       about_check_1: "Taken from real-life situations, not a dictionary.",
-      about_check_2: "Read aloud and refined by a native speaker.",
+      about_check_2: "Local language versions are still being reviewed.",
       about_check_3: "Cultural tips verified by a teacher.",
       about_built_label: "BUILT WITH",
       about_built_desc: "Deployed straight from GitHub via Vercel.",
@@ -2550,7 +2555,7 @@ document.addEventListener("DOMContentLoaded", () => {
       st_p1_meaning: "“Nice to meet you, I am Sam.”",
       st_p2_meaning: "“Where are you from?”",
       st_p3_meaning: "“Have you been here long?”",
-      st_p4_meaning: "“It is fun here, is it not.”",
+      st_p4_meaning: "“It’s fun here, isn’t it?”",
       st_p5_meaning: "“Can I get your contact?”",
       st_p6_meaning: "“See you again!”",
       st_tag_opening: "Opening",
@@ -2650,7 +2655,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_stat1_title: "situasi",
       about_stat1_desc: "Tempat pengunjung sering bingung",
       about_stat2_title: "frasa",
-      about_stat2_desc: "Dicek langsung oleh penutur asli",
+      about_stat2_desc: "Untuk situasi sehari-hari",
       about_stat3_title: "bahasa",
       about_stat3_desc: "Indonesia + 10 bahasa daerah",
       about_team_label: "TIM KAMI",
@@ -2658,7 +2663,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_check_label: "CARA KAMI MENGECEKNYA",
       about_check_title: "Teruji untuk obrolan nyata.",
       about_check_1: "Diambil dari situasi sehari-hari, bukan kamus.",
-      about_check_2: "Dibaca lantang dan disempurnakan penutur asli.",
+      about_check_2: "Versi bahasa daerahnya masih terus ditinjau.",
       about_check_3: "Tips budaya diverifikasi oleh guru.",
       about_built_label: "DIBANGUN DENGAN",
       about_built_desc: "Di-deploy langsung dari GitHub lewat Vercel.",

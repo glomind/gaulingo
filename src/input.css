@@ -150,6 +150,11 @@
   }
 }
 
+/* Sections slide in from the side: keep that from widening the page */
+main {
+  overflow-x: clip;
+}
+
 @layer components {
   .roll-char {
     @apply relative inline-block h-[1em] overflow-hidden leading-none;
@@ -460,6 +465,14 @@
 
   .page-hero__title {
     @apply mt-3.5 font-unbounded text-[112px] leading-[0.88] font-black tracking-[-0.04em] uppercase max-xl:text-[92px] max-lg:text-[80px] max-md:text-[clamp(38px,13vw,52px)];
+  }
+
+  /* One long word per language: sized to fit a phone screen */
+  .page-hero__title:is(
+      :lang(en)[data-i18n="em_hero_title"],
+      :lang(id)[data-i18n="food_hero_title"]
+    ) {
+    @apply max-md:text-[clamp(28px,9.4vw,52px)];
   }
 
   .page-hero__title--long {
