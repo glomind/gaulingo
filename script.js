@@ -4489,3 +4489,33 @@ if (chatBodyEl) {
   );
   chatBodyEl.addEventListener("touchmove", (e) => e.stopPropagation(), { passive: true });
 }
+(() => {
+  const filterBtns = document.querySelectorAll(".culture-filter-btn");
+  const grid = document.getElementById("cards-grid");
+  const countEl = document.getElementById("culture-count");
+  if (!filterBtns.length || !grid) return;
+
+  const cards = [...grid.querySelectorAll(".situation-card")];
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.cultureFilter;
+      let visible = 0;
+
+      filterBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+
+      if (countEl) {
+        const lang = localStorage.getItem("gaulingo_lang") || "en";
+        countEl.textContent = lang === "id" ? `${visible} tips` : `${visible} tips`;
+      }
+    });
+  });
+})();
