@@ -1,0 +1,519 @@
+/* Gaulingo motion layer.
+   Plain CSS, linked after output.css. It is not part of the Tailwind build.
+   Scroll and entrance choreography lives in motion.js; this file holds
+   micro-interactions, states and page transitions. */
+
+:root {
+  --m-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --m-back: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --m-fast: 0.2s;
+  --m-base: 0.35s;
+  --m-slow: 0.6s;
+}
+
+/* ---------- Pre-paint state (class set by motion-boot.js) ---------- */
+.motion-pre #home > *,
+.motion-pre #home + div > section {
+  opacity: 0;
+}
+
+/* While GSAP drives an element, CSS transitions must not smooth it again. */
+.is-animating {
+  transition: none !important;
+}
+
+/* SplitText masks: spare room so tight line-heights never crop letters. */
+.m-line-mask {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+/* ---------- How it works: progress rail ---------- */
+.how-steps {
+  position: relative;
+}
+.how-rail {
+  position: absolute;
+  left: -20px;
+  top: 0;
+  width: 2px;
+  height: var(--rail, 100%);
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-nila) 14%, transparent);
+}
+.how-rail i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-nila);
+  transform: scaleY(var(--p, 0.333));
+  transform-origin: 0 0;
+  transition: background-color var(--m-base) ease;
+}
+.how-steps[data-active="2"] .how-rail i {
+  background: var(--color-terakota);
+}
+.how-steps[data-active="3"] .how-rail i {
+  background: var(--color-hijau);
+}
+@media (width < 48rem) {
+  .how-rail {
+    inset: auto 0 -10px;
+    width: 100%;
+    height: 2px;
+  }
+  .how-rail i {
+    transform: scaleX(var(--p, 0.333));
+  }
+}
+/* Outside the pinned desktop version the rail eases between steps. */
+@media (width < 64rem), (height < 44rem) {
+  .how-rail i {
+    transition:
+      transform var(--m-slow) var(--m-out),
+      background-color var(--m-base) ease;
+  }
+}
+@media (width >= 64rem) and (height >= 44rem) {
+  .motion-on .how-pin {
+    position: sticky;
+    top: max(5.75rem, calc(50vh - 18rem));
+  }
+  /* Scroll distance for the three steps */
+  .motion-on #how-section::after {
+    content: "";
+    display: block;
+    height: 150vh;
+  }
+}
+
+/* ---------- Footer sits behind the page (desktop) ---------- */
+@media (width >= 64rem) and (height >= 40rem) {
+  .motion-on #site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Buttons & links ---------- */
+  button.rounded-full,
+  a.rounded-full,
+  .btn-daerah,
+  .how-step-btn,
+  .site-menu-toggle__pill {
+    transition-property:
+      color, background-color, border-color, opacity, box-shadow, transform,
+      translate, scale;
+    transition-duration: var(--m-base);
+    transition-timing-function: var(--m-out);
+  }
+  button.rounded-full:active,
+  a.rounded-full:active,
+  .how-step-btn:active,
+  .site-lang__item:active,
+  .site-menu-toggle:active {
+    scale: 0.95;
+    transition-duration: 0.08s;
+  }
+  :is(a, button) > .ph-arrow-right,
+  :is(a, button) > .ph-arrow-left,
+  :is(a, button) > .ph-chat-circle-dots,
+  :is(a, button) > .ph-arrow-clockwise {
+    transition: translate var(--m-base) var(--m-out),
+      rotate var(--m-slow) var(--m-out), scale var(--m-base) var(--m-back);
+  }
+
+  footer a.underline {
+    transition:
+      color var(--m-base) ease,
+      text-decoration-color var(--m-base) ease,
+      text-underline-offset var(--m-base) var(--m-out);
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover > .ph-arrow-right {
+      translate: 4px 0;
+    }
+    a:hover > .ph-arrow-left {
+      translate: -6px 0;
+    }
+    :is(a, button):hover > .ph-chat-circle-dots {
+      rotate: -10deg;
+      scale: 1.12;
+    }
+    footer a.underline:hover {
+      text-underline-offset: 7px;
+    }
+    /* Menu: focus on the page being pointed at */
+    .site-menu__list:has(.site-menu__link:hover) .site-menu__link:not(:hover) {
+      opacity: 0.45;
+    }
+  }
+  .site-menu__link {
+    transition:
+      color 0.45s ease,
+      opacity 0.45s ease;
+  }
+
+  /* ---------- Situation cards ---------- */
+  .situation-card,
+  #situations-section a.rounded-4xl {
+    transition:
+      translate 0.5s var(--m-out),
+      box-shadow 0.5s var(--m-out);
+  }
+  :is(.situation-card, #situations-section a.rounded-4xl)
+    :is(h2, h3, p, .rounded-2xl) {
+    transition:
+      translate 0.5s var(--m-out),
+      rotate 0.5s var(--m-out),
+      scale 0.5s var(--m-out),
+      background-color 0.5s ease;
+  }
+  @media (hover: hover) {
+    .situation-card:hover,
+    #situations-section a.rounded-4xl:hover {
+      translate: 0 -6px;
+      box-shadow: 0 22px 36px -22px rgb(47 76 138 / 0.45);
+    }
+    :is(a.situation-card, #situations-section a.rounded-4xl):hover
+      :is(h2, h3) {
+      translate: 6px 0;
+    }
+    #situations-section a.rounded-4xl:hover p {
+      translate: 6px 0;
+      transition-delay: 0.04s;
+    }
+    /* First child of the top row: the icon tile */
+    :is(.situation-card, #situations-section a.rounded-4xl):hover
+      .justify-between
+      > .rounded-2xl:first-child {
+      rotate: -7deg;
+      scale: 1.07;
+    }
+    /* The phrase previews step forward one after the other */
+    .situation-card:hover .space-y-2\.5 > * {
+      translate: 6px 0;
+    }
+    .situation-card:hover .space-y-2\.5 > :nth-child(2) {
+      transition-delay: 0.06s;
+    }
+    a:is(.situation-card, .rounded-4xl):hover .ph-arrow-up-right {
+      animation: m-arrow-loop 0.5s var(--m-in-out);
+    }
+  }
+  .space-y-2\.5 > * {
+    transition: translate 0.5s var(--m-out);
+  }
+
+  /* ---------- Inputs ---------- */
+  form:has(> input),
+  div:has(> #input-cari-frasa) {
+    transition:
+      box-shadow var(--m-base) var(--m-out),
+      border-color var(--m-base) ease;
+  }
+  #home form:focus-within,
+  div:has(> #input-cari-frasa):focus-within {
+    box-shadow: 0 0 0 4px
+      color-mix(in srgb, var(--color-biru-aksen) 28%, transparent);
+  }
+  #inline-gali-input,
+  #gali-drawer-input {
+    transition: box-shadow var(--m-base) var(--m-out);
+  }
+  #inline-gali-input:focus,
+  #gali-drawer-input:focus {
+    box-shadow: inset 0 0 0 2px var(--color-biru-aksen);
+  }
+  form:focus-within > .ph-magnifying-glass,
+  div:focus-within > .ph-magnifying-glass {
+    scale: 1.15;
+    rotate: -8deg;
+  }
+  .ph-magnifying-glass {
+    transition:
+      scale var(--m-base) var(--m-back),
+      rotate var(--m-base) var(--m-back);
+  }
+
+  /* ---------- Audio: loading / playing feedback ---------- */
+  button:is([onclick*="playGaliAudio"], [data-gali-speak]),
+  #how-audio-play {
+    position: relative;
+  }
+  button:is([onclick*="playGaliAudio"], [data-gali-speak], .m-audio):disabled::after,
+  #how-audio-play:has(.ph-pause)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid currentColor;
+    border-color: var(--color-biru-aksen);
+    pointer-events: none;
+    animation: m-ring 1.3s ease-out infinite;
+  }
+  #how-audio-play:has(.ph-pause) ~ #how-waveform .wave-bar {
+    animation: m-wave 0.55s ease-in-out infinite alternate;
+  }
+  #how-waveform .wave-bar {
+    transition: opacity var(--m-fast) linear;
+  }
+  #how-waveform .wave-bar:nth-child(3n + 2) {
+    animation-delay: -0.2s !important;
+  }
+  #how-waveform .wave-bar:nth-child(3n) {
+    animation-delay: -0.4s !important;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-item [data-faq-icon] {
+    transition:
+      rotate 0.5s var(--m-out),
+      scale var(--m-base) var(--m-out),
+      background-color 0.5s ease,
+      color 0.5s ease;
+  }
+  .faq-item.is-open [data-faq-icon] {
+    rotate: 180deg;
+  }
+  .faq-item button h3 {
+    transition:
+      translate 0.5s var(--m-out),
+      color var(--m-base) ease;
+  }
+  .faq-panel__content img {
+    scale: 0.6;
+    transition: scale 0.6s var(--m-back) 0.12s;
+  }
+  .faq-panel.is-open .faq-panel__content img {
+    scale: 1;
+  }
+  @media (hover: hover) {
+    .faq-item button:hover h3 {
+      translate: 8px 0;
+    }
+    .faq-item button:hover [data-faq-icon] {
+      scale: 1.12;
+    }
+  }
+
+  /* ---------- Dropdowns ---------- */
+  #sort-menu.flex {
+    transform-origin: 100% 0;
+    animation: m-drop 0.25s var(--m-out);
+  }
+  #daerah-menu {
+    transition:
+      grid-template-rows var(--m-base) var(--m-out),
+      opacity var(--m-fast) ease,
+      visibility var(--m-fast);
+  }
+
+  /* ---------- Chat ---------- */
+  #inline-gali-messages,
+  #gali-drawer-body {
+    scroll-behavior: smooth;
+  }
+  .m-msg {
+    transform-origin: 0 100%;
+    animation: m-msg 0.45s var(--m-out) backwards;
+    animation-delay: calc(var(--n, 0) * 90ms);
+  }
+  .m-msg.justify-end {
+    transform-origin: 100% 100%;
+  }
+
+  #gali-drawer {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+    transform-origin: calc(100% - 40px) 100%;
+    pointer-events: none;
+    transition:
+      opacity 0.22s ease,
+      transform 0.4s var(--m-out),
+      display 0.4s allow-discrete;
+  }
+  #gali-drawer[aria-hidden="false"] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  #gali-drawer-backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      display 0.3s allow-discrete;
+  }
+  #gali-drawer-backdrop:has(~ #gali-drawer[aria-hidden="false"]) {
+    opacity: 1;
+  }
+  @starting-style {
+    #gali-drawer[aria-hidden="false"] {
+      opacity: 0;
+      transform: translateY(28px) scale(0.94);
+    }
+    #gali-drawer-backdrop:has(~ #gali-drawer[aria-hidden="false"]) {
+      opacity: 0;
+    }
+  }
+
+  dialog#modal-budaya::backdrop {
+    animation: m-fade 0.35s ease;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+@keyframes m-msg {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+@keyframes m-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+@keyframes m-wave {
+  from {
+    transform: scaleY(0.55);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+@keyframes m-arrow-loop {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  45% {
+    transform: translate(12px, -12px);
+    opacity: 0;
+  }
+  46% {
+    transform: translate(-12px, 12px);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Page transitions (native, cross-document) ----------
+   Real navigations: URLs, history and back/forward are untouched. Browsers
+   without support simply navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Never block clicks while a transition is playing. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  html:active-view-transition-type(page, plain, card-in, card-out) .site-header {
+    view-transition-name: header;
+  }
+  html:active-view-transition-type(page, plain, card-in, card-out)
+    #gali-floating-trigger {
+    view-transition-name: gali;
+  }
+  html:active-view-transition-type(page, card-in) #home {
+    view-transition-name: hero;
+  }
+  html:active-view-transition-type(page, card-in) #home + div {
+    view-transition-name: sheet;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--m-out, ease-out);
+  }
+
+  /* Default: a quick fade with a small vertical lift */
+  ::view-transition-old(root) {
+    animation: m-vt-out 0.18s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: m-vt-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* The coloured hero panel is shared between pages, so it morphs */
+  ::view-transition-image-pair(hero) {
+    overflow: clip;
+    border-radius: clamp(24px, 3.5vw, 48px);
+  }
+  ::view-transition-old(hero),
+  ::view-transition-new(hero) {
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  ::view-transition-old(sheet) {
+    animation: m-vt-out 0.18s ease-in both;
+  }
+  ::view-transition-new(sheet) {
+    animation: m-vt-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  html:active-view-transition-type(page, card-in)::view-transition-new(root) {
+    animation: m-fade 0.3s ease both;
+  }
+
+  /* From the menu: the blue sheet lifts away like a curtain */
+  html:active-view-transition-type(menu)::view-transition-old(root) {
+    z-index: 1;
+    animation: m-vt-curtain 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+    mix-blend-mode: normal;
+  }
+  html:active-view-transition-type(menu)::view-transition-new(root) {
+    animation: m-vt-under 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+    mix-blend-mode: normal;
+  }
+}
+@keyframes m-vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes m-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes m-vt-curtain {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes m-vt-under {
+  from {
+    transform: translateY(12%);
+  }
+}

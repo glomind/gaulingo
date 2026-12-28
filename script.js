@@ -3228,7 +3228,11 @@ revealEls.forEach((el, index) => {
   el.style.setProperty("--reveal-delay", `${Math.min(index * 60, 240)}ms`);
 });
 
-if (!reduceMotion) {
+if (window.gaulingoMotion) {
+  document
+    .querySelectorAll(".reveal")
+    .forEach((el) => el.classList.remove("reveal"));
+} else if (!reduceMotion) {
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
