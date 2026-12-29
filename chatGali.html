@@ -4,15 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chat Gali || Gaulingo</title>
+    <meta name="description" content="Ask Gali how to say something in Indonesian or a local language, and whether it sounds polite." />
+    <link rel="canonical" href="https://gaulingobyglomind.vercel.app/chatGali" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gaulingo" />
+    <meta property="og:title" content="Chat Gali || Gaulingo" />
+    <meta property="og:description" content="Ask Gali how to say something in Indonesian or a local language, and whether it sounds polite." />
+    <meta property="og:url" content="https://gaulingobyglomind.vercel.app/chatGali" />
+    <meta property="og:image" content="https://gaulingobyglomind.vercel.app/src/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/output.css" />
     <link rel="stylesheet" href="/src/icons.css" />
     <link rel="stylesheet" href="/src/motion.css" />
+    <link rel="stylesheet" href="/src/preloader.css" />
+    <script src="/src/preloader.js"></script>
     <script src="/src/motion-boot.js"></script>
     <link rel="icon" type="image/svg+xml" href="/src/assets/icon.svg" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,7 +30,7 @@
     />
   </head>
   <body class="font-figtree relative scrollbar-none overflow-x-hidden -z-2 bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_100vh,#fbe3b5_100vh,#fbe3b5_100%)]">
-    <header id="site-header" class="site-header flex justify-between">
+    <header id="site-header" class="site-header site-header--on-dark flex justify-between">
       <span class="site-header__glass" aria-hidden="true"></span>
       <div class="site-header__side">
         <div class="site-lang" role="group" aria-label="Language">
@@ -33,7 +42,7 @@
           </button>
         </div>
       </div>
-      <a href="/index.html" class="site-header__brand">
+      <a href="/" class="site-header__brand">
         <img src="/src/assets/logo.svg" alt="Gaulingo Logo" />
       </a>
       <div class="site-header__side site-header__side--end">
@@ -72,10 +81,10 @@
         <ul class="site-menu__list" style="--last: 4">
           <li class="site-menu__item" style="--i: 0">
             <div class="site-menu__row">
-              <a href="/index.html" class="site-menu__link roll-host">
+              <a href="/" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">01</p>
-                  <h3 data-roll>Home</h3>
+                  <span data-roll>Home</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -83,7 +92,7 @@
           </li>
           <li class="site-menu__item" style="--i: 1">
             <div class="site-menu__row">
-              <a href="/situations.html" class="site-menu__link roll-host">
+              <a href="/situations" class="site-menu__link roll-host">
                 <span class="site-menu__rise">
                   <span class="site-menu__num">02</span>
                   <span data-roll>Situations</span>
@@ -94,10 +103,10 @@
           </li>
           <li class="site-menu__item" style="--i: 2">
             <div class="site-menu__row">
-              <a href="/culture.html" class="site-menu__link roll-host">
+              <a href="/culture" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">03</p>
-                  <h3 data-roll>Culture</h3>
+                  <span data-roll>Culture</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -105,10 +114,10 @@
           </li>
           <li class="site-menu__item" style="--i: 3">
             <div class="site-menu__row">
-              <a href="/about.html" class="site-menu__link roll-host">
+              <a href="/about" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">04</p>
-                  <h3 data-roll>About</h3>
+                  <span data-roll>About</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -117,13 +126,13 @@
           <li class="site-menu__item is-active" style="--i: 4">
             <div class="site-menu__row">
               <a
-                href="/chatGali.html"
+                href="/chatGali"
                 class="site-menu__link roll-host"
                 aria-current="page"
               >
                 <div class="site-menu__rise">
                   <p class="site-menu__num">05</p>
-                  <h3 data-roll>Chat Gali</h3>
+                  <span data-roll>Chat Gali</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -151,7 +160,7 @@
             </a>
           </li>
           <li>
-            <a href="https://tally.so/r/EqxPaB" class="roll-host">
+            <a href="https://tally.so/r/EqxPaB" target="_blank" class="roll-host">
               <p data-roll>Feedback</p>
             </a>
           </li>
@@ -171,7 +180,7 @@
         >
           <div class="page-hero__crumbs">
             <a
-              href="/index.html"
+              href="/"
               class="rounded-sm underline-offset-4 hover:underline"
               data-i18n="nav_home"
               >Home</a
@@ -186,7 +195,7 @@
             Ask Gali
           </h1>
           <p
-            class="page-hero__desc max-w-145 text-white/90 max-lg:max-w-110"
+            class="hero-text page-hero__desc max-w-145 text-white/90 max-lg:max-w-110"
             data-i18n="gali_page_desc"
           >
             Ask how to say something, what a word means, or whether it sounds
@@ -267,9 +276,9 @@
                   class="size-13 shrink-0 rounded-full bg-pasir object-cover"
                 />
                 <div class="flex flex-col">
-                  <h3 class="text-lg leading-6 font-bold">
+                  <h2 class="text-lg leading-6 font-bold">
                     Gali
-                  </h3>
+                  </h2>
                   <div
                     class="flex items-center gap-1.5 text-sm leading-5 font-medium text-nila-redup"
                   >
@@ -285,8 +294,8 @@
               <button
                 id="gali-reset-btn"
                 type="button"
-                title="Reset chat"
-                class="text-xs font-bold text-nila/70 hover:text-nila px-3 py-1.5 rounded-full hover:bg-krem transition-colors cursor-pointer flex items-center gap-1.5"
+                aria-label="Clear chat"
+                class="text-xs font-bold text-nila-redup hover:text-nila min-h-11 min-w-11 justify-center px-3 py-1.5 rounded-full hover:bg-krem transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
                 <span class="hidden sm:inline" data-i18n="gali_clear"
@@ -297,6 +306,9 @@
             <div
               id="gali-chat-body"
               data-lenis-prevent
+              role="log"
+              aria-label="Chat"
+              tabindex="0"
               class="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain bg-[#fbf8f3] px-8 py-6 max-md:gap-5 max-md:px-4"
             >
               <div
@@ -344,11 +356,11 @@
                     class="flex items-center justify-between gap-4 rounded-[14px] bg-krem px-5 py-4"
                   >
                     <div class="flex flex-col gap-0.5">
-                      <h4
+                      <p
                         class="text-2xl leading-7.5 font-bold tracking-[-0.01em] text-nila max-md:text-xl"
                       >
                         Boleh kurang sedikit?
-                      </h4>
+                      </p>
                       <p
                         class="text-sm leading-5 font-medium text-nila-redup"
                         data-i18n="chat_sample_trans"
@@ -390,6 +402,7 @@
               <button
                 type="button"
                 aria-label="Voice input"
+                data-voice-input
                 class="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-[14px] bg-krem text-nila transition-colors hover:bg-krem-tua"
               >
                 <i class="ph-bold ph-microphone text-lg"></i>
@@ -483,7 +496,7 @@
                 Learn the phrases first
               </h3>
               <a
-                href="/situations/stall.html"
+                href="/situations/stall"
                 class="group flex items-center justify-between gap-3 border-t border-nila/20 py-4"
               >
                 <div class="flex flex-col gap-1">
@@ -505,7 +518,7 @@
                 ></i>
               </a>
               <a
-                href="/situations/food.html"
+                href="/situations/food"
                 class="group flex items-center justify-between gap-3 border-t border-nila/20 py-4"
               >
                 <div class="flex flex-col gap-1">
@@ -527,7 +540,7 @@
                 ></i>
               </a>
               <a
-                href="/situations/minibus.html"
+                href="/situations/minibus"
                 class="group flex items-center justify-between gap-3 border-t border-nila/20 py-4"
               >
                 <div class="flex flex-col gap-1">
@@ -576,10 +589,10 @@
             </h2>
           </div>
             <div
-              class="gali-kind flex items-center justify-between gap-8 border-b border-nila/20 py-9 border-t max-md:gap-4 max-md:py-6"
+              class="gali-kind flex items-center justify-between gap-8 border-b border-nila/20 py-9 max-sm:flex-wrap border-t max-md:gap-4 max-md:py-6"
             >
               <div
-                class="flex flex-1 items-center gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-1.5"
+                class="flex min-w-0 flex-1 items-center gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-1.5 max-sm:basis-56"
               >
                 <h3
                   class="w-85 shrink-0 font-unbounded text-[34px] leading-none font-black tracking-[-0.03em] max-xl:w-76 max-lg:w-58 max-lg:text-[26px] max-md:w-auto"
@@ -597,17 +610,17 @@
               <button
                 type="button"
                 data-prompt='How do I say "thank you" naturally?' data-prompt-id='Gimana cara bilang "terima kasih" yang natural?'
-                class="w-fit shrink-0 cursor-pointer rounded-[10px] border border-nila/26 px-4.5 py-2.75 text-[17px] leading-6 font-bold transition-colors hover:bg-nila hover:text-white"
+                class="min-h-11 w-fit shrink-0 cursor-pointer rounded-[10px] border border-nila/26 px-4.5 py-2.75 text-[17px] leading-6 font-bold transition-colors hover:bg-nila hover:text-white"
                 data-i18n="gali_ask_this"
               >
                 Ask this
               </button>
             </div>
             <div
-              class="gali-kind flex items-center justify-between gap-8 border-b border-nila/20 py-9 max-md:gap-4 max-md:py-6"
+              class="gali-kind flex items-center justify-between gap-8 border-b border-nila/20 py-9 max-sm:flex-wrap max-md:gap-4 max-md:py-6"
             >
               <div
-                class="flex flex-1 items-center gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-1.5"
+                class="flex min-w-0 flex-1 items-center gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-1.5 max-sm:basis-56"
               >
                 <h3
                   class="w-85 shrink-0 font-unbounded text-[34px] leading-none font-black tracking-[-0.03em] max-xl:w-76 max-lg:w-58 max-lg:text-[26px] max-md:w-auto"
@@ -625,17 +638,17 @@
               <button
                 type="button"
                 data-prompt='What does "gas" mean?' data-prompt-id='Apa arti kata "gas"?'
-                class="w-fit shrink-0 cursor-pointer rounded-[10px] border border-nila/26 px-4.5 py-2.75 text-[17px] leading-6 font-bold transition-colors hover:bg-nila hover:text-white"
+                class="min-h-11 w-fit shrink-0 cursor-pointer rounded-[10px] border border-nila/26 px-4.5 py-2.75 text-[17px] leading-6 font-bold transition-colors hover:bg-nila hover:text-white"
                 data-i18n="gali_ask_this"
               >
                 Ask this
               </button>
             </div>
             <div
-              class="gali-kind flex items-center justify-between gap-8 border-b border-nila/20 py-9 max-md:gap-4 max-md:py-6"
+              class="gali-kind flex items-center justify-between gap-8 border-b border-nila/20 py-9 max-sm:flex-wrap max-md:gap-4 max-md:py-6"
             >
               <div
-                class="flex flex-1 items-center gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-1.5"
+                class="flex min-w-0 flex-1 items-center gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-1.5 max-sm:basis-56"
               >
                 <h3
                   class="w-85 shrink-0 font-unbounded text-[34px] leading-none font-black tracking-[-0.03em] max-xl:w-76 max-lg:w-58 max-lg:text-[26px] max-md:w-auto"
@@ -653,7 +666,7 @@
               <button
                 type="button"
                 data-prompt="How do I bargain without sounding rude?" data-prompt-id="Gimana cara nawar tanpa terdengar kasar?"
-                class="w-fit shrink-0 cursor-pointer rounded-[10px] border border-nila/26 px-4.5 py-2.75 text-[17px] leading-6 font-bold transition-colors hover:bg-nila hover:text-white"
+                class="min-h-11 w-fit shrink-0 cursor-pointer rounded-[10px] border border-nila/26 px-4.5 py-2.75 text-[17px] leading-6 font-bold transition-colors hover:bg-nila hover:text-white"
                 data-i18n="gali_ask_this"
               >
                 Ask this
@@ -707,7 +720,7 @@
           </h3>
           <nav aria-label="Footer navigation" class="mt-4">
             <ul
-              class="flex flex-col items-start gap-2.75 text-[17px] leading-5.5 font-semibold"
+              class="flex flex-col items-start gap-2.75 text-[17px] leading-5.5 font-semibold footer-links"
             >
               <li>
                 <a
@@ -719,7 +732,7 @@
               </li>
               <li>
                 <a
-                  href="/situations.html"
+                  href="/situations"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_sit"
                   >Situations</a
@@ -727,7 +740,7 @@
               </li>
               <li>
                 <a
-                  href="/culture.html"
+                  href="/culture"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_culture"
                   >Culture</a
@@ -735,7 +748,7 @@
               </li>
               <li>
                 <a
-                  href="/chatGali.html"
+                  href="/chatGali"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_chat"
                   >Chat Gali</a
@@ -743,7 +756,7 @@
               </li>
               <li>
                 <a
-                  href="/about.html"
+                  href="/about"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_about"
                   >About</a
@@ -757,14 +770,18 @@
           data-footer-reveal="fade-up"
         >
           <a
-            href="#"
-            class="underline decoration-1 underline-offset-2 transition-all hover:text-biru-aksen"
+            role="link"
+            aria-disabled="true"
+            data-soon
+            class="underline decoration-1 underline-offset-2"
             data-i18n="footer_terms"
             >Terms and Conditions</a
           >
           <a
-            href="#"
-            class="underline decoration-1 underline-offset-2 transition-all hover:text-biru-aksen"
+            role="link"
+            aria-disabled="true"
+            data-soon
+            class="underline decoration-1 underline-offset-2"
             data-i18n="footer_privacy"
             >Privacy Policy</a
           >
@@ -778,23 +795,26 @@
           </h3>
           <div class="mt-3.5 flex items-center gap-5.5">
             <a
-              href="https://www.instagram.com/"
+              role="link"
+              aria-disabled="true"
+              data-soon
               aria-label="Instagram"
-              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
               <i class="ph ph-instagram-logo block text-2xl"></i>
             </a>
             <a
-              href="https://www.tiktok.com/"
+              role="link"
+              aria-disabled="true"
+              data-soon
               aria-label="TikTok"
-              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
               <i class="ph ph-tiktok-logo block text-2xl"></i>
             </a>
             <a
-              href="https://www.youtube.com/"
+              role="link"
+              aria-disabled="true"
+              data-soon
               aria-label="YouTube"
-              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
               <i class="ph ph-youtube-logo block text-2xl"></i>
             </a>
@@ -850,13 +870,13 @@
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="/src/vendor/lenis-1.3.27.min.js"></script>
     <script src="/src/gali-audio.js"></script>
     <script src="/src/gali-chat.js"></script>
     <script src="/script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script src="/src/vendor/gsap-3.15.1.min.js"></script>
+    <script src="/src/vendor/ScrollTrigger-3.15.1.min.js"></script>
+    <script src="/src/vendor/SplitText-3.15.1.min.js"></script>
     <script src="/src/motion.js"></script>
   </body>
 </html>

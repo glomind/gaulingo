@@ -66,6 +66,17 @@ const translations = {
     how_step3_title: 'Ask <span class="max-md:hidden">Gali</span>',
     how_step3_desc: "Stuck? Ask how to say it, or whether it sounds polite.",
     how_panel_step1: "STEP 1 · PICK YOUR PLACE",
+    how_panel_step2: "STEP 2 · LISTEN &amp; REPEAT",
+    how_step2_meaning: "“How much is this?”",
+    how_speed_slow: "0.75x slow",
+    ai_sample_q1: "How do I ask for food that’s not spicy?",
+    ai_sample_a1_note: "“Not spicy, please.” Adding ya softens it.",
+    ai_sample_q2: "Is “Bang” polite?",
+    ai_sample_a2: "Yes — to a younger man.",
+    ai_sample_a2_note: "Use “Pak” if he looks older than you.",
+    nf_title: "WRONG<br />STREET",
+    nf_subtitle: "This page isn't here. Head home, or pick a situation below.",
+    nf_crumb: "Page not found",
     how_panel_step3: "STEP 3 · ASK GALI",
     how_chat_q: "How do I say “not spicy” at a food stall?",
     how_chat_intro: "Say it softly, with a smile:",
@@ -172,6 +183,7 @@ const translations = {
     sit_page_subtitle:
       "Pick the place you are in. Gali brings the phrases, the pronunciation, and the manners that go with it.",
     sit_page_search_ph: "Search a phrase or a place...",
+    sit_page_search_ph_short: "Phrase or place",
     sit_page_search_btn: "Search",
 
     // CTA
@@ -392,6 +404,17 @@ const translations = {
     how_step3_desc:
       "Bingung? Tanya saja cara mengatakannya, atau apakah terdengar sopan.",
     how_panel_step1: "LANGKAH 1 · PILIH TEMPATMU",
+    how_panel_step2: "LANGKAH 2 · DENGARKAN &amp; ULANGI",
+    how_step2_meaning: "Untuk menanyakan harga barang.",
+    how_speed_slow: "0.75x pelan",
+    ai_sample_q1: "Gimana minta makanan yang nggak pedas?",
+    ai_sample_a1_note: "Tambahan “ya” bikin permintaanmu lebih halus.",
+    ai_sample_q2: "“Bang” itu sopan nggak?",
+    ai_sample_a2: "Sopan — untuk laki-laki yang lebih muda.",
+    ai_sample_a2_note: "Pakai “Pak” kalau dia kelihatan lebih tua darimu.",
+    nf_title: "SALAH<br />JALAN",
+    nf_subtitle: "Halaman ini nggak ada. Balik ke beranda, atau pilih situasi di bawah.",
+    nf_crumb: "Halaman tidak ditemukan",
     how_panel_step3: "LANGKAH 3 · TANYA GALI",
     how_chat_q: "Gimana bilang “nggak pedas” di warung makan?",
     how_chat_intro: "Ucapkan pelan, sambil tersenyum:",
@@ -494,6 +517,7 @@ const translations = {
     sit_page_subtitle:
       "Pilih lokasi kamu. Gali memberikan frasa, pengucapan, dan tata krama yang sesuai.",
     sit_page_search_ph: "Cari frasa atau tempat...",
+    sit_page_search_ph_short: "Frasa atau tempat",
     sit_page_search_btn: "Cari",
 
     // CTA
@@ -648,13 +672,34 @@ const currentLang = localStorage.getItem("gaulingo_lang") || "en";
 const MENU_LABELS = {
   ".site-menu-toggle__label--menu": "menu_open",
   ".site-menu-toggle__label--close": "menu_close",
-  '#site-menu a:is([href*="index.html"], [href="/"]) [data-roll]': "menu_home",
-  '#site-menu a[href*="situations.html"] [data-roll]': "menu_situations",
-  '#site-menu a[href*="culture.html"] [data-roll]': "menu_culture",
-  '#site-menu a[href*="about.html"] [data-roll]': "menu_about",
-  '#site-menu a[href*="chatGali.html"] [data-roll]': "menu_chat",
+  '#site-menu a[href="/"] [data-roll]': "menu_home",
+  '#site-menu a[href="/situations"] [data-roll]': "menu_situations",
+  '#site-menu a[href="/culture"] [data-roll]': "menu_culture",
+  '#site-menu a[href="/about"] [data-roll]': "menu_about",
+  '#site-menu a[href="/chatGali"] [data-roll]': "menu_chat",
   '.site-menu__secondary a[href*="e5aBok"] [data-roll]': "menu_suggest",
   '.site-menu__secondary a[href*="EqxPaB"] [data-roll]': "menu_feedback",
+};
+
+// Labels only a screen reader reads. The HTML has them in English.
+const ARIA_ID = {
+  "Back to top": "Kembali ke atas",
+  Chat: "Obrolan",
+  "Clear chat": "Hapus obrolan",
+  "Close menu": "Tutup menu",
+  "Footer navigation": "Navigasi footer",
+  "Gali waving hello in front of the sunset": "Gali melambaikan tangan di depan matahari terbenam",
+  Language: "Bahasa",
+  "Local language": "Bahasa daerah",
+  "Main navigation": "Navigasi utama",
+  "Open menu": "Buka menu",
+  "Play audio": "Putar audio",
+  "Send message": "Kirim pesan",
+  "Voice input": "Input suara",
+};
+const ariaText = (en, lang = localStorage.getItem("gaulingo_lang")) => {
+  const [label, ...rest] = en.split(": "); // "Play audio: Permisi"
+  return [lang === "id" ? ARIA_ID[label] || label : label, ...rest].join(": ");
 };
 
 const setLanguage = (lang) => {
@@ -679,10 +724,20 @@ const setLanguage = (lang) => {
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
-    if (translations[lang] && translations[lang][key]) {
-      el.placeholder = translations[lang][key];
-    }
+    const texts = translations[lang] || {};
+    // The full sentence is cut off on a phone
+    const short = matchMedia("(max-width: 767px)").matches && texts[`${key}_short`];
+    if (short || texts[key]) el.placeholder = short || texts[key];
   });
+
+  document.querySelectorAll("[aria-label]").forEach((el) => {
+    el.dataset.ariaEn ||= el.getAttribute("aria-label");
+    el.setAttribute("aria-label", ariaText(el.dataset.ariaEn, lang));
+  });
+
+  // The hero is in the right language now, so it can show before GSAP runs
+  const root = document.documentElement;
+  if (root.classList.contains("motion-pre")) root.classList.add("title-first");
 
   localStorage.setItem("gaulingo_lang", lang);
 };
@@ -788,14 +843,17 @@ const header = document.getElementById("site-header");
 const menu = document.getElementById("site-menu");
 const menuToggle = document.getElementById("menu-toggle");
 
+let releaseMenuFocus = null;
 const setMenu = (open) => {
   if (!header || !menu || !menuToggle) return;
+  releaseMenuFocus?.();
+  releaseMenuFocus = open ? window.trapFocus(header, menu) : null;
   header.classList.toggle("is-nav-open", open);
   menu.classList.toggle("is-open", open);
   menu.toggleAttribute("inert", !open);
   menu.setAttribute("aria-hidden", String(!open));
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menuToggle.setAttribute("aria-label", ariaText(open ? "Close menu" : "Open menu"));
   document.documentElement.style.overflow = open ? "hidden" : "";
   if (lenis) open ? lenis.stop() : lenis.start();
 };
@@ -966,6 +1024,19 @@ function cariDanTampilkanFrasa() {
   }
 }
 
+const LANGUAGES = [
+  ["Minang", "West Sumatra"],
+  ["Bali", "Bali"],
+  ["Sunda", "West Java"],
+  ["Bugis", "South Sulawesi"],
+  ["Jawa", "Central & East Java"],
+  ["Batak", "North Sumatra"],
+  ["Betawi", "Jakarta"],
+  ["Banjar", "South Kalimantan"],
+  ["Papua", "Papua"],
+  ["Makassar", "South Sulawesi"],
+];
+
 function initKartuBahasaLokal() {
   const tombolDaerah = document.querySelectorAll(".btn-daerah");
   const inputCari = document.getElementById("input-cari-frasa");
@@ -989,17 +1060,68 @@ function initKartuBahasaLokal() {
   // Phrase of the day: Indonesian, or the same phrase in a local language
   const potdDefault = document.querySelector("[data-potd-default]");
   const potdRegion = document.getElementById("potd-region");
-  if (potdDefault && potdRegion) {
+  const potdMenu = document.getElementById("potd-menu");
+  if (potdDefault && potdRegion && potdMenu) {
+    const potdList = document.getElementById("potd-list");
+    potdList.innerHTML = LANGUAGES.map(
+      ([lang, region]) => `
+      <button type="button" data-lang="${lang}" aria-pressed="false" class="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm leading-5 transition-colors hover:bg-nila/5 aria-pressed:bg-nila aria-pressed:text-white">
+        <span class="font-medium">${lang}</span>
+        <span class="ml-auto text-xs">${region}</span>
+        <i class="ph-bold ph-check hidden text-sm group-aria-pressed:block" aria-hidden="true"></i>
+      </button>`,
+    ).join("");
+    const items = [...potdList.children];
+
+    const buka = (open) => {
+      potdMenu.toggleAttribute("data-open", open);
+      potdRegion.setAttribute("aria-expanded", String(open));
+    };
     const pilih = (daerah) => {
       daerahTerpilih = daerah;
       potdDefault.setAttribute("aria-pressed", String(!daerah));
       potdRegion.toggleAttribute("data-active", !!daerah);
+      if (daerah) document.getElementById("potd-region-label").textContent = daerah;
+      items.forEach((item) =>
+        item.setAttribute("aria-pressed", String(item.dataset.lang === daerah)),
+      );
+      buka(false);
       cariDanTampilkanFrasa();
     };
+
     potdDefault.addEventListener("click", () => pilih(null));
-    // "click" as well, so the region already shown can be picked
-    potdRegion.addEventListener("change", () => pilih(potdRegion.value));
-    potdRegion.addEventListener("click", () => pilih(potdRegion.value));
+    potdRegion.addEventListener("click", () => buka(!potdMenu.hasAttribute("data-open")));
+    items.forEach((item) =>
+      item.addEventListener("click", () => {
+        pilih(item.dataset.lang);
+        potdRegion.focus({ preventScroll: true });
+      }),
+    );
+
+    const switcher = potdMenu.parentElement;
+    switcher.addEventListener("keydown", (e) => {
+      const open = potdMenu.hasAttribute("data-open");
+      if (e.key === "Escape" && open) {
+        buka(false);
+        potdRegion.focus();
+      }
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!step || (!open && e.target !== potdRegion)) return;
+      e.preventDefault();
+      if (!open) {
+        buka(true);
+        potdMenu.offsetWidth; // visible now, so it can take focus
+      }
+      const now = items.indexOf(document.activeElement);
+      const next = now < 0 ? (step > 0 ? 0 : items.length - 1) : now + step;
+      items[(next + items.length) % items.length].focus();
+    });
+    switcher.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !switcher.contains(e.relatedTarget)) buka(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!switcher.contains(e.target)) buka(false);
+    });
   }
 
   renderKartuFrasa(frasaDefault);
@@ -1022,7 +1144,7 @@ if (hero && !reduceMotion) {
 }
 
 if (header) {
-  onScrollFrame((y) => header.classList.toggle("is-visible", y > 80));
+  onScrollFrame((y) => header.classList.toggle("is-scrolled", y > 80));
 }
 
 const howTrack = document.getElementById("how-track");
@@ -1255,6 +1377,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       filterButtons.forEach((item) => {
         const selected = item === button;
+        item.setAttribute("aria-pressed", String(selected));
         item.classList.toggle("bg-nila", selected);
         item.classList.toggle("text-white", selected);
         item.classList.toggle("border", !selected);
@@ -1449,18 +1572,6 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 // lang switcher in situation page
 (() => {
-  const LANGUAGES = [
-    ["Minang", "West Sumatra"],
-    ["Bali", "Bali"],
-    ["Sunda", "West Java"],
-    ["Bugis", "South Sulawesi"],
-    ["Jawa", "Central & East Java"],
-    ["Batak", "North Sumatra"],
-    ["Betawi", "Jakarta"],
-    ["Banjar", "South Kalimantan"],
-    ["Papua", "Papua"],
-    ["Makassar", "South Sulawesi"],
-  ];
 
   const switcher = document.getElementById("lang-switcher");
   const daerahMenu = document.getElementById("daerah-menu");
@@ -1525,18 +1636,25 @@ document.addEventListener("DOMContentLoaded", () => {
   window.selectDaerah = (lang) => {
     isDaerah = true;
     currentLang = lang;
+    localStorage.setItem("gaulingo_local_lang", lang);
     toggleDropdown(false);
   };
 
   document.addEventListener("click", (e) => {
     if (!switcher.contains(e.target) && isOpen) toggleDropdown(false);
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !isOpen) return;
+    toggleDropdown(false);
+    btnDaerah.focus();
+  });
 
-  // Start in the language picked in the search on the Situations page
+  // Start in the language picked last, here or in the search on the Situations
+  // page. DOMContentLoaded runs after watchDialectSwitcher() below is ready.
   const savedLang = localStorage.getItem("gaulingo_local_lang");
-  if (savedLang) {
-    window.addEventListener("load", () =>
-      list.querySelector(`[data-lang="${savedLang}"]`)?.click(),
+  if (LANGUAGES.some(([lang]) => lang === savedLang)) {
+    document.addEventListener("DOMContentLoaded", () =>
+      setTimeout(() => list.querySelector(`[data-lang="${savedLang}"]`)?.click()),
     );
   }
 })();
@@ -2064,12 +2182,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (playBtn) {
         playBtn.dataset.playPhrase = item.phrase;
         playBtn.dataset.playDialect = activeDialect;
+        playBtn.setAttribute("aria-label", `${ariaText("Play audio", uiLang)}: ${item.phrase}`);
       }
     });
   }
 
   function syncDropdownRegionSubtitles(uiLang) {
-    const daerahList = document.getElementById("daerah-list");
+    const daerahList = document.querySelector("#daerah-list, #potd-list");
     if (!daerahList) return;
     const subMap = regionSubtitles[uiLang] || regionSubtitles.en;
 
@@ -2179,18 +2298,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style");
     style.id = "hiw-clean-anim";
     style.textContent = `
-      /* Tombol kiri: responsif saat hover & klik */
+      /* Tombol kiri */
       .how-step-btn {
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
                     background-color 0.25s ease,
                     color 0.25s ease,
                     box-shadow 0.25s ease;
-      };
-      .how-step-btn:hover {
-        transform: translateX(4px);
-      };
-      .how-step-btn:active {
-        transform: scale(0.98);
       }
 
       /* Animasi masuk panel kanan */
@@ -2209,20 +2322,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       /* Animasi berurutan (stagger) untuk isi di dalam kartu kanan */
-      .how-step-panel.hiw-enter .grid > div,
+      .how-step-panel.hiw-enter .grid > a,
       .how-step-panel.hiw-enter [data-quiz-option] {
         opacity: 0;
         animation: hiwItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
-      .how-step-panel.hiw-enter .grid > div:nth-child(1),
+      .how-step-panel.hiw-enter .grid > a:nth-child(1),
       .how-step-panel.hiw-enter [data-quiz-option]:nth-child(1) { animation-delay: 0.05s; }
-      .how-step-panel.hiw-enter .grid > div:nth-child(2),
+      .how-step-panel.hiw-enter .grid > a:nth-child(2),
       .how-step-panel.hiw-enter [data-quiz-option]:nth-child(2) { animation-delay: 0.10s; }
-      .how-step-panel.hiw-enter .grid > div:nth-child(3),
+      .how-step-panel.hiw-enter .grid > a:nth-child(3),
       .how-step-panel.hiw-enter [data-quiz-option]:nth-child(3) { animation-delay: 0.15s; }
-      .how-step-panel.hiw-enter .grid > div:nth-child(4) { animation-delay: 0.20s; }
-      .how-step-panel.hiw-enter .grid > div:nth-child(5) { animation-delay: 0.25s; }
-      .how-step-panel.hiw-enter .grid > div:nth-child(6) { animation-delay: 0.30s; }
+      .how-step-panel.hiw-enter .grid > a:nth-child(4) { animation-delay: 0.20s; }
+      .how-step-panel.hiw-enter .grid > a:nth-child(5) { animation-delay: 0.25s; }
+      .how-step-panel.hiw-enter .grid > a:nth-child(6) { animation-delay: 0.30s; }
 
       @keyframes hiwItemIn {
         from {
@@ -2283,7 +2396,7 @@ document.addEventListener("DOMContentLoaded", () => {
       keywords: "stall warung kios kiosk toko shop pasar market store jajan snack belanja shopping",
       icon: "ph-storefront",
       color: "bg-terakota text-white",
-      href: "/situations/stall.html",
+      href: "/situations/stall",
     },
     {
       tag: "SCHOOL",
@@ -2293,7 +2406,7 @@ document.addEventListener("DOMContentLoaded", () => {
       keywords: "school sekolah kelas class kampus campus guru teacher murid student belajar study",
       icon: "ph-graduation-cap",
       color: "bg-biru-muda text-nila",
-      href: "/situations/school.html",
+      href: "/situations/school",
     },
     {
       tag: "MINIBUS",
@@ -2303,7 +2416,7 @@ document.addEventListener("DOMContentLoaded", () => {
       keywords: "minibus angkot ojek ojol bus transport transportasi travel perjalanan taxi taksi",
       icon: "ph-bus",
       color: "bg-pasir text-nila",
-      href: "/situations/minibus.html",
+      href: "/situations/minibus",
     },
     {
       tag: "FOOD",
@@ -2313,7 +2426,7 @@ document.addEventListener("DOMContentLoaded", () => {
       keywords: "food makanan makan eat warung restoran restaurant rumah makan cafe kafe kuliner",
       icon: "ph-fork-knife",
       color: "bg-mint text-nila",
-      href: "/situations/food.html",
+      href: "/situations/food",
     },
     {
       tag: "SMALL TALK",
@@ -2323,7 +2436,7 @@ document.addEventListener("DOMContentLoaded", () => {
       keywords: "small talk ngobrol obrolan chat kenalan teman friend friends",
       icon: "ph-hand",
       color: "bg-matahari text-nila",
-      href: "/situations/small-talk.html",
+      href: "/situations/small-talk",
     },
     {
       tag: "EMERGENCY",
@@ -2333,7 +2446,7 @@ document.addEventListener("DOMContentLoaded", () => {
       keywords: "emergency darurat urgent mendesak bahaya",
       icon: "ph-warning",
       color: "bg-nila text-white",
-      href: "/situations/emergency.html",
+      href: "/situations/emergency",
     },
   ];
   const situationOf = (tag) => SITUATIONS.find((s) => s.tag === tag);
@@ -2347,6 +2460,15 @@ document.addEventListener("DOMContentLoaded", () => {
       .split(/[^a-z0-9]+/)
       .filter(Boolean);
   const escapeHtml = window.esc; // src/gali-chat.js
+
+  // "bahasa bali" is a search for Bali: the word for "language" says nothing
+  // when there is another word next to it.
+  const GENERIC = ["bahasa", "basa", "language", "languages", "dialect", "dialek"];
+  const queryWords = (text) => {
+    const all = words(text);
+    const rest = all.filter((w) => !GENERIC.includes(w));
+    return rest.length ? rest : all;
+  };
 
   // 2 = every typed word is there, 1 = as the start of a word, 0 = no match
   const matchLevel = (query, list) => {
@@ -2466,8 +2588,13 @@ document.addEventListener("DOMContentLoaded", () => {
     "absolute z-40 rounded-3xl border border-nila/14 bg-white text-nila";
   panel.setAttribute("data-lenis-prevent", "");
   document.body.append(panel);
-  input.setAttribute("aria-controls", panel.id);
-  input.setAttribute("aria-expanded", "false");
+  panel.setAttribute("role", "region");
+  panel.setAttribute("aria-label", isId() ? "Hasil pencarian" : "Search results");
+  input.setAttribute("aria-label", input.placeholder);
+  const status = document.createElement("p"); // tells screen readers what was found
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  form.append(status);
   input.setAttribute("autocomplete", "off");
 
   let query = [];
@@ -2496,7 +2623,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const closePanel = () => {
     panel.hidden = true;
-    input.setAttribute("aria-expanded", "false");
+    status.textContent = "";
   };
 
   // Typed words in bold, everything else escaped
@@ -2703,7 +2830,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
         <button type="button" data-open-gali data-gali-question="${askQuestion(text)}" class="flex min-h-12 max-w-full cursor-pointer items-center gap-2 rounded-full bg-nila px-5 py-2 text-left text-[15px] leading-normal font-bold text-white transition-colors hover:bg-biru-aksen">
-          <i class="ph-bold ph-chat-circle text-lg"></i>
+          <i class="ph-bold ph-chat-circle-dots text-lg"></i>
           <span class="min-w-0 wrap-anywhere">${id ? "Tanya Gali soal" : "Ask Gali about"} “${escapeHtml(text)}”</span>
         </button>
         <div class="flex flex-wrap items-center gap-2">
@@ -2718,7 +2845,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `
       <div class="mt-0.5 flex items-center justify-between gap-2.5 border-t border-nila/10 px-3.5 pt-3.5 pb-2.5">
         <button type="button" data-open-gali data-gali-question="${askQuestion(text)}" class="flex min-w-0 cursor-pointer items-center gap-2.5 text-left text-[15px] leading-normal font-bold hover:text-biru-aksen">
-          <i class="ph-bold ph-chat-circle text-xl"></i>
+          <i class="ph-bold ph-chat-circle-dots text-xl"></i>
           <span class="min-w-0 wrap-anywhere">${id ? "Tanya Gali soal" : "Ask Gali about"} “${escapeHtml(text)}”</span>
         </button>
         ${
@@ -2735,7 +2862,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function render() {
     const text = input.value.trim();
-    query = words(text);
+    query = queryWords(text);
     if (!text) return closePanel();
 
     const found = query.length
@@ -2748,10 +2875,13 @@ document.addEventListener("DOMContentLoaded", () => {
           <div data-search-list class="overflow-y-auto overscroll-contain ${showAll ? "max-h-[min(60svh,480px)]" : ""}"><div class="flex flex-col gap-0.5">${showAll ? allHtml(found) : previewHtml(found)}</div></div>
           ${footerHtml(text)}
         </div>`;
+    const count = panel.querySelectorAll(".search-row").length;
+    status.textContent = isId()
+      ? count ? `${count} hasil ditampilkan` : "Belum ada hasil"
+      : count ? `${count} result${count === 1 ? "" : "s"} shown` : "No results yet";
     panel.querySelector(".search-row")?.setAttribute("data-active", "");
     if (panel.hidden) {
       panel.hidden = false;
-      input.setAttribute("aria-expanded", "true");
       panel.classList.remove("sit-drop-in");
       void panel.offsetWidth; // restart the entrance
       panel.classList.add("sit-drop-in");
@@ -2798,6 +2928,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape" && !panel.hidden) {
       if (panel.contains(document.activeElement)) input.focus();
       closePanel();
+    }
+  });
+  // The panel sits at the end of the page: let Tab step into it and back
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || panel.hidden) return;
+    const stops = [...panel.querySelectorAll("a, button")];
+    const isLeavingForm = form.contains(document.activeElement) && !e.shiftKey &&
+      document.activeElement === [...form.querySelectorAll("input, button")].at(-1);
+    if (isLeavingForm) {
+      e.preventDefault();
+      stops[0]?.focus();
+    } else if (e.shiftKey && document.activeElement === stops[0]) {
+      e.preventDefault();
+      input.focus();
     }
   });
   window.addEventListener("resize", placePanel);
@@ -3030,7 +3174,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (countEl) {
-          countEl.textContent = `${visibleCount} tips`;
+          const isOne = visibleCount === 1 && document.documentElement.lang !== "id";
+          countEl.textContent = `${visibleCount} ${isOne ? "tip" : "tips"}`;
         }
       });
     });
