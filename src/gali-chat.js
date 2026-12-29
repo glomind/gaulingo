@@ -2,6 +2,7 @@
 // One history, one API (/api/gali) and one set of backup answers for all three.
 (() => {
   const REQUEST_TIMEOUT_MS = 22000; // the server answers within 20 s
+  const MAX_RECORDING_MS = 60000;
   const SLOW_RATE = 0.75;
   const galiAvatarHTML =
     '<img src="/src/assets/Illustration.png" alt="Gali" class="h-full w-full rounded-full object-cover" />';
@@ -23,6 +24,36 @@
       '<strong class="font-bold text-nila">$1</strong>',
     );
 
+  // ---------- Focus in open layers (drawer here, menu in script.js) ----------
+  // Tab goes round inside `layers` until the returned function is called. What
+  // is behind them turns inert once they have opened: that restyles the whole
+  // page, which would hold up the first frame of the opening.
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select, [tabindex="0"]';
+  window.trapFocus = (...layers) => {
+    const behind = [...document.body.children].filter(
+      (el) => !layers.includes(el) && !el.inert && !el.matches("script, style"),
+    );
+    const timer = setTimeout(() => behind.forEach((el) => (el.inert = true)), 1000);
+    const onTab = (e) => {
+      if (e.key !== "Tab") return;
+      const stops = layers
+        .flatMap((layer) => [...layer.querySelectorAll(FOCUSABLE)])
+        .filter((el) => el.offsetParent && !el.closest("[inert]"));
+      const now = stops.indexOf(document.activeElement);
+      const isEdge = e.shiftKey ? now <= 0 : now === stops.length - 1;
+      if (now !== -1 && !isEdge) return;
+      e.preventDefault();
+      stops.at(e.shiftKey ? -1 : 0)?.focus();
+    };
+    document.addEventListener("keydown", onTab);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("keydown", onTab);
+      behind.forEach((el) => (el.inert = false));
+    };
+  };
+
   if (!document.getElementById("gali-chat-style")) {
     const style = document.createElement("style");
     style.id = "gali-chat-style";
@@ -39,6 +70,9 @@
       }
       .gali-dot:nth-child(2) { animation-delay: 0.2s; }
       .gali-dot:nth-child(3) { animation-delay: 0.4s; }
+      @media (prefers-reduced-motion: reduce) {
+        .gali-dot { animation: none; }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -210,7 +244,7 @@
                 ? `<div style="background-color: var(--color-krem, #f8f1e5)" class="p-3 rounded-xl flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <p class="font-bold text-nila text-sm">${esc(reply.phrase)}</p>
-                <p class="text-xs text-nila/65 mt-0.5">${esc(reply.meaning)}</p>
+                <p class="text-xs text-nila-redup mt-0.5">${esc(reply.meaning)}</p>
               </div>
               <button
                 type="button"
@@ -218,17 +252,17 @@
                 data-play-dialect="${esc(reply.language || "Indonesia")}"
                 style="background-color: var(--color-nila, #243b7a); color: #ffffff"
                 class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center hover:opacity-90 cursor-pointer"
-                aria-label="${isId() ? "Dengarkan pengucapan" : "Play audio"}"
+                aria-label="${isId() ? "Putar audio" : "Play audio"}: ${esc(reply.phrase)}"
               >
                 <i class="ph-fill ph-play text-xs"></i>
               </button>
             </div>`
                 : ""
             }
-            <p class="text-[11px] text-nila/70 leading-relaxed">${rich(reply.tip)}</p>
+            <p class="text-[11px] text-nila-redup leading-relaxed">${rich(reply.tip)}</p>
           </div>
         </div>
-        <div class="flex flex-col gap-2 pl-9.5 empty:hidden">${reply.note ? `<p class="text-[11px] leading-relaxed text-nila/70">${esc(reply.note)}</p>` : ""}${withActions ? actionsHTML(reply, true) : ""}</div>
+        <div class="flex flex-col gap-2 pl-9.5 empty:hidden">${reply.note ? `<p class="text-[11px] leading-relaxed text-nila-redup">${esc(reply.note)}</p>` : ""}${withActions ? actionsHTML(reply, true) : ""}</div>
       </div>
     `,
     page: (reply) => `
@@ -244,14 +278,14 @@
             reply.phrase
               ? `<div class="flex items-center justify-between gap-4 rounded-[14px] bg-krem px-5 py-4">
             <div class="flex min-w-0 flex-col gap-0.5">
-              <h4 class="text-2xl leading-7.5 font-bold tracking-[-0.01em] text-nila max-md:text-xl">${esc(reply.phrase)}</h4>
+              <p class="text-2xl leading-7.5 font-bold tracking-[-0.01em] text-nila max-md:text-xl">${esc(reply.phrase)}</p>
               <p class="text-sm leading-5 font-medium text-nila-redup">${esc(reply.meaning)}</p>
             </div>
             <button
               type="button"
               data-play-phrase="${esc(reply.phrase)}"
               data-play-dialect="${esc(reply.language || "Indonesia")}"
-              aria-label="${isId() ? "Dengarkan pengucapan" : "Play audio"}"
+              aria-label="${isId() ? "Putar audio" : "Play audio"}: ${esc(reply.phrase)}"
               class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition-colors hover:bg-biru-aksen"
             >
               <i class="ph-fill ph-play text-sm"></i>
@@ -269,7 +303,7 @@
 
   const typingHTML = {
     compact: () => `
-      <div class="gali-typing-row flex items-center gap-2.5">
+      <div aria-hidden="true" class="gali-typing-row flex items-center gap-2.5">
         <div class="w-7 h-7 shrink-0">${galiAvatarHTML}</div>
         <div class="border border-nila/15 rounded-2xl px-4 py-3 bg-white flex items-center gap-1.5">
           <span class="gali-dot"></span>
@@ -279,7 +313,7 @@
       </div>
     `,
     page: () => `
-      <div class="gali-typing-row flex items-center gap-3 max-w-xl opacity-70">
+      <div aria-hidden="true" class="gali-typing-row flex items-center gap-3 max-w-xl opacity-70">
         <img
           src="/src/assets/Illustration.png"
           alt="Gali"
@@ -377,12 +411,12 @@
             type="button"
             aria-controls="gali-drawer"
             aria-expanded="false"
-            aria-label="${isId ? "Buka chat dengan Gali" : "Open chat with Gali"}"
-            class="group fixed right-7 bottom-15 z-50 flex cursor-pointer flex-row-reverse items-center gap-2 border-0 bg-transparent p-0 text-left transition-opacity duration-200 max-md:right-4 max-md:bottom-4"
+            aria-label="${isId ? "Tanya Gali, buka chat" : "Ask Gali, open chat"}"
+            class="group gali-float fixed right-7 z-50 flex cursor-pointer flex-row-reverse items-center gap-2 border-0 bg-transparent p-0 text-left max-md:right-4"
             data-open-gali
           >
-            <span class="gali-avatar-slot h-15 w-15 shrink-0 overflow-hidden rounded-full border-4 border-nila bg-pasir shadow-xl transition-transform group-hover:scale-105"></span>
-            <span class="rounded-full bg-white px-4 py-2 text-sm font-bold text-nila shadow-xl transition-colors group-hover:bg-nila group-hover:text-white">
+            <span class="gali-avatar-slot h-15 w-15 shrink-0 overflow-hidden rounded-full border-4 border-nila bg-pasir shadow-xl transition-transform group-hover:scale-105 max-md:size-13 max-md:border-3"></span>
+            <span class="rounded-full bg-white px-4 py-2 text-sm font-bold text-nila shadow-xl transition-colors group-hover:bg-nila group-hover:text-white max-md:hidden">
               ${isId ? "Tanya Gali" : "Ask Gali"}
             </span>
           </button>
@@ -393,7 +427,7 @@
     if (!document.getElementById("gali-drawer-backdrop")) {
       document.body.insertAdjacentHTML(
         "beforeend",
-        '<div id="gali-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-nila/35"></div>',
+        '<div id="gali-drawer-backdrop" class="fixed inset-0 z-110 hidden bg-nila/35"></div>',
       );
     }
 
@@ -401,20 +435,21 @@
       document.body.insertAdjacentHTML(
         "beforeend",
         `
-          <aside
+          <div
             id="gali-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="${isId ? "Chat dengan Gali" : "Chat with Gali"}"
             aria-hidden="true"
-            class="fixed right-6 bottom-6 z-60 hidden h-160 w-100 max-h-[86vh] flex-col overflow-hidden rounded-3xl border border-nila/10 bg-white shadow-2xl max-md:inset-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:rounded-none"
+            tabindex="-1"
+            class="fixed right-6 bottom-6 z-120 hidden h-160 w-100 max-h-[86vh] flex-col overflow-hidden rounded-3xl border border-nila/10 bg-white shadow-2xl max-md:inset-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:rounded-none outline-none"
           >
             <div class="flex shrink-0 items-center justify-between border-b border-nila/10 bg-white px-5 py-4">
               <div class="flex items-center gap-3">
                 <div class="gali-avatar-slot h-10 w-10 shrink-0"></div>
                 <div>
                   <p class="text-sm font-bold leading-tight text-nila">Gali</p>
-                  <p class="mt-0.5 flex items-center gap-1.5 text-xs text-nila/65">
+                  <p class="mt-0.5 flex items-center gap-1.5 text-xs text-nila-redup">
                     <span class="inline-block h-2 w-2 rounded-full bg-hijau"></span>
                     ${isId ? "Online · membalas dalam ID & EN" : "Online · replies in EN & ID"}
                   </p>
@@ -423,40 +458,42 @@
               <button
                 type="button"
                 id="gali-drawer-close"
-                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-krem text-sm font-bold text-nila hover:opacity-80"
+                class="flex size-11 -mr-2 cursor-pointer items-center justify-center rounded-full bg-krem text-sm font-bold text-nila hover:opacity-80"
                 aria-label="${isId ? "Tutup chat" : "Close chat"}"
               >
                 ✕
               </button>
             </div>
-            <div id="gali-drawer-body" class="flex flex-1 flex-col gap-3.5 overflow-y-auto bg-white p-5"></div>
+            <div id="gali-drawer-body" role="log" aria-label="Chat" tabindex="0" class="flex flex-1 flex-col gap-3.5 overflow-y-auto bg-white p-5"></div>
             <form id="gali-drawer-form" class="flex shrink-0 items-center gap-2 border-t border-nila/10 bg-white p-3.5">
               <input
                 id="gali-drawer-input"
                 type="text"
+                aria-label="${isId ? "Pertanyaan untuk Gali" : "Your question for Gali"}"
+                autocomplete="off"
                 placeholder="${isId ? "Tanya apa aja ke Gali..." : "Ask Gali anything..."}"
                 style="background-color: var(--color-krem, #f8f1e5); border-radius: 9999px;"
-                class="w-full rounded-full bg-krem px-4 py-2.5 text-sm text-nila outline-none placeholder:text-nila/45"
+                class="w-full rounded-full bg-krem px-4 py-2.5 text-sm text-nila outline-none placeholder:text-nila-redup max-md:text-base"
               />
               <button
                 type="button"
                 data-gali-mic="drawer"
                 style="background-color: var(--color-krem, #f8f1e5); border-radius: 9999px;"
-                class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-krem text-nila hover:opacity-80"
-                aria-label="Voice input"
+                class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-krem text-nila hover:opacity-80"
+                aria-label="${isId ? "Input suara" : "Voice input"}"
               >
                 <i class="ph ph-microphone text-base"></i>
               </button>
               <button
                 type="submit"
                 style="background-color: var(--color-nila, #243b7a); color: #ffffff; border-radius: 9999px;"
-                class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white hover:opacity-90"
-                aria-label="Send message"
+                class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white hover:opacity-90"
+                aria-label="${isId ? "Kirim pesan" : "Send message"}"
               >
                 <i class="ph ph-arrow-right text-base"></i>
               </button>
             </form>
-          </aside>
+          </div>
         `,
       );
     }
@@ -472,7 +509,7 @@
           Tanya aku cara ngomong apa aja. Beberapa contoh yang bisa kamu coba:
         </p>
         <div class="w-full flex flex-col gap-2 mt-2">
-          <p class="text-[10px] font-bold tracking-wider text-nila/55 uppercase text-left">
+          <p class="text-[11px] font-bold tracking-wider text-nila-redup uppercase text-left">
             COBA TANYAKAN
           </p>
           <button type="button" data-gali-ask="Gimana cara menawar harga dengan sopan?" class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
@@ -488,7 +525,7 @@
             Apa arti kata "kembalian"?
           </button>
         </div>
-        <p class="text-[10px] text-nila/55 mt-2">
+        <p class="text-[11px] text-nila-redup mt-2">
           Gali bisa saja salah. Pastikan informasi penting dengan warga lokal.
         </p>
       </div>
@@ -501,7 +538,7 @@
           Ask me how to say anything. A few good ones to start with on this page:
         </p>
         <div class="w-full flex flex-col gap-2 mt-2">
-          <p class="text-[10px] font-bold tracking-wider text-nila/55 uppercase text-left">
+          <p class="text-[11px] font-bold tracking-wider text-nila-redup uppercase text-left">
             TRY ASKING
           </p>
           <button type="button" data-gali-ask="How do I bargain politely?" class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
@@ -517,7 +554,7 @@
             What does "kembalian" mean?
           </button>
         </div>
-        <p class="text-[10px] text-nila/55 mt-2">
+        <p class="text-[11px] text-nila-redup mt-2">
           Gali can make mistakes. Check important info with a local.
         </p>
       </div>
@@ -531,13 +568,14 @@
   `;
 
   // ---------- Microphone of the drawer and the inline chat ----------
+  let isMicBusy = false; // asking for permission, or turning a recording into text
   function recordQuestion(micBtn, targetInput) {
     const currentUiLang = localStorage.getItem("gaulingo_lang") || "en";
+    // Not read from the input: that may still show a message from last time
     const oldPlaceholder =
-      targetInput?.placeholder ||
-      (currentUiLang === "id"
+      currentUiLang === "id"
         ? "Tanya apa aja ke Gali..."
-        : "Ask Gali anything...");
+        : "Ask Gali anything...";
 
     if (window._galiActiveRecorder) {
       window._galiActiveRecorder.stop();
@@ -548,25 +586,33 @@
       window._galiActiveRec.stop();
       return;
     }
+    if (isMicBusy) return;
 
     const startMediaRecorder = async () => {
       if (!navigator.mediaDevices?.getUserMedia) {
         if (targetInput) {
           targetInput.placeholder =
-            "Browser ini tidak mendukung akses mikrofon";
+            currentUiLang === "id"
+              ? "Browser ini tidak mendukung mikrofon"
+              : "This browser has no microphone access";
         }
         return;
       }
 
+      isMicBusy = true;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
           audio: true,
         });
+        if (micBtn.closest('[aria-hidden="true"]')) {
+          stream.getTracks().forEach((t) => t.stop()); // closed meanwhile
+          return;
+        }
         const chunks = [];
         const recorder = new MediaRecorder(stream);
         window._galiActiveRecorder = recorder;
 
-        micBtn.style.backgroundColor = "#b54927";
+        micBtn.style.backgroundColor = "var(--color-terakota)";
         micBtn.style.color = "#ffffff";
         if (targetInput) {
           targetInput.value = "";
@@ -582,9 +628,10 @@
 
         recorder.onstop = async () => {
           window._galiActiveRecorder = null;
+          clearTimeout(limit);
           stream.getTracks().forEach((t) => t.stop());
-          micBtn.style.backgroundColor = "#f8f1e5";
-          micBtn.style.color = "#243b7a";
+          micBtn.style.backgroundColor = "var(--color-krem)";
+          micBtn.style.color = "var(--color-nila)";
 
           const rawMime = recorder.mimeType || "audio/webm";
           const audioBlob = new Blob(chunks, { type: rawMime });
@@ -601,6 +648,7 @@
                 : "Transcribing your voice...";
           }
 
+          isMicBusy = true;
           try {
             const audioBase64 = await new Promise((resolve, reject) => {
               const reader = new FileReader();
@@ -618,6 +666,7 @@
                 audioBase64,
                 mimeType: rawMime,
               }),
+              signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
             });
 
             const data = await res.json().catch(() => ({}));
@@ -634,19 +683,33 @@
           } catch (_) {
             if (targetInput) {
               targetInput.placeholder =
-                "Suara belum ketangkep, coba ulang atau ketik ya";
+                currentUiLang === "id"
+                  ? "Suara belum ketangkep, coba ulang atau ketik ya"
+                  : "Didn't catch that, try again or type it";
             }
+          } finally {
+            isMicBusy = false;
           }
         };
 
         recorder.start();
+        const limit = setTimeout(
+          () => recorder.state === "recording" && recorder.stop(),
+          MAX_RECORDING_MS,
+        );
       } catch (permErr) {
         if (targetInput) {
           targetInput.placeholder =
             permErr.name === "NotFoundError"
-              ? "Mikrofon nggak kedeteksi di perangkat ini"
-              : "Izin mic ditolak — aktifin browser di System Settings Mac";
+              ? currentUiLang === "id"
+                ? "Mikrofon nggak kedeteksi di perangkat ini"
+                : "No microphone found on this device"
+              : currentUiLang === "id"
+                ? "Izinkan mikrofon di browser kamu"
+                : "Allow the microphone in your browser";
         }
+      } finally {
+        isMicBusy = false;
       }
     };
 
@@ -722,7 +785,23 @@
       });
     }
 
+    let opener = null; // gets the focus back when the drawer closes
+    let releaseFocus = null;
     const setDrawer = (open) => {
+      if (open === !!releaseFocus) return;
+      if (open) {
+        opener = document.activeElement;
+        releaseFocus = window.trapFocus(drawer, backdrop);
+      } else {
+        window._galiActiveRecorder?.stop(); // never record behind a closed chat
+        releaseFocus();
+        releaseFocus = null;
+        const target = opener?.isConnected && opener.offsetParent !== null ? opener : null;
+        (target && target !== document.body
+          ? target
+          : document.getElementById("gali-floating-trigger")
+        )?.focus({ preventScroll: true });
+      }
       backdrop.style.display = open ? "block" : "none";
       drawer.style.display = open ? "flex" : "none";
       drawer.setAttribute("aria-hidden", String(!open));
@@ -732,8 +811,11 @@
     };
     const openDrawer = (question = "") => {
       setDrawer(true);
-      if (question) drawerChat.send(question);
-      else drawerInput.focus();
+      // With a question the answer comes first: no keyboard over it on phones
+      if (question) {
+        drawer.focus({ preventScroll: true });
+        drawerChat.send(question);
+      } else drawerInput.focus();
     };
 
     document.getElementById("gali-drawer-form").addEventListener("submit", (e) => {
@@ -752,7 +834,8 @@
       const openBtn = e.target.closest("[data-open-gali]");
       if (openBtn) {
         e.preventDefault();
-        openDrawer(openBtn.dataset.galiQuestion);
+        const { galiQuestion, galiQuestionId } = openBtn.dataset;
+        openDrawer((isId() && galiQuestionId) || galiQuestion);
         return;
       }
 
@@ -798,7 +881,12 @@
       btn.addEventListener("click", () => {
         document
           .getElementById("chat-section")
-          .scrollIntoView({ behavior: "smooth", block: "start" });
+          .scrollIntoView({
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+            block: "start",
+          });
         chat.send((isId() && btn.dataset.promptId) || btn.dataset.prompt);
       });
     });
@@ -827,7 +915,7 @@
 
   // Voice input: hold the microphone while speaking, let go when done.
   function initHoldToTalk(chatForm, chatInput) {
-    const chatMicBtn = chatForm.querySelector('[aria-label="Voice input"]');
+    const chatMicBtn = chatForm.querySelector("[data-voice-input]");
     if (!chatMicBtn) return;
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -916,9 +1004,49 @@
     }
   }
 
+  // ---------- Floating button ----------
+  // It can come to rest on a play button. Once scrolling stops it moves up a
+  // little to where it covers no control, or steps aside when there is no room.
+  function keepControlsFree() {
+    const trigger = document.getElementById("gali-floating-trigger");
+    if (!trigger) return;
+    const MAX_LIFT = 112;
+    const place = () => {
+      // offset sizes: the entrance animation scales the button
+      const { offsetWidth: width, offsetHeight: height } = trigger;
+      const style = getComputedStyle(trigger);
+      const left = innerWidth - parseFloat(style.right) - width;
+      const base = innerHeight - parseFloat(style.getPropertyValue("--rest"));
+      const controls = [
+        ...document.querySelectorAll(
+          "main :is(button, input, select, a.rounded-full, a.rounded-xl), footer button",
+        ),
+      ]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width && r.bottom > 0 && r.top < innerHeight && r.right > left);
+      const isFree = (up) =>
+        controls.every((r) => r.top > base - up || r.bottom < base - up - height);
+      let lift = 0;
+      while (lift <= MAX_LIFT && !isFree(lift)) lift += 8;
+      const hasRoom = lift <= MAX_LIFT;
+      trigger.style.setProperty("--lift", `${hasRoom ? lift : 0}px`);
+      trigger.toggleAttribute("data-aside", !hasRoom);
+    };
+    let timers = [];
+    const later = () => {
+      timers.forEach(clearTimeout);
+      // Again once the sections have finished sliding in
+      timers = [140, 1300].map((ms) => setTimeout(place, ms));
+    };
+    addEventListener("scroll", later, { passive: true });
+    addEventListener("resize", later, { passive: true });
+    later();
+  }
+
   const init = () => {
     initGaliChats();
     initGaliPage();
+    keepControlsFree();
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

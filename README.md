@@ -8,6 +8,12 @@ npm run dev      # Tailwind, watch
 npm run build    # Tailwind, minify
 ```
 
+- Link internal ditulis tanpa `.html` (`/situations/stall`). Buka situs lewat `npx vercel dev --local`, bukan sebagai file.
+- GSAP dan Lenis disimpan di `src/vendor/` dengan nomor versi di nama filenya. Untuk memperbarui, salin file `.min.js` baru dari `node_modules` dan ganti namanya di semua halaman.
+- Ikon Phosphor diambil dari `src/icons.css`, yang hanya berisi ikon yang dipakai. Tidak ada cadangan dari CDN.
+- Link dengan `data-soon` (Terms, Privacy, media sosial) belum punya tujuan. Isi `href`, lalu hapus `data-soon`, `role`, dan `aria-disabled`.
+- Layar pembuka ada di `src/preloader.js` dan `src/preloader.css`. Muncul sekali per sesi browser. Untuk melihatnya lagi, hapus `gaulingo_intro` dari sessionStorage atau buka tab baru. Setiap halaman baru perlu kedua file itu di `<head>`, sebelum `motion-boot.js`.
+
 ## Audio & Gali
 
 ### Audio

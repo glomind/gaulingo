@@ -4,15 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Culture || Gaulingo</title>
+    <meta name="description" content="Small Indonesian manners that matter: greetings, eating, bargaining and what to skip, before you walk in." />
+    <link rel="canonical" href="https://gaulingobyglomind.vercel.app/culture" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gaulingo" />
+    <meta property="og:title" content="Culture || Gaulingo" />
+    <meta property="og:description" content="Small Indonesian manners that matter: greetings, eating, bargaining and what to skip, before you walk in." />
+    <meta property="og:url" content="https://gaulingobyglomind.vercel.app/culture" />
+    <meta property="og:image" content="https://gaulingobyglomind.vercel.app/src/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/output.css" />
     <link rel="stylesheet" href="/src/icons.css" />
     <link rel="stylesheet" href="/src/motion.css" />
+    <link rel="stylesheet" href="/src/preloader.css" />
+    <script src="/src/preloader.js"></script>
     <script src="/src/motion-boot.js"></script>
     <link rel="icon" type="image/svg+xml" href="/src/assets/icon.svg" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,7 +30,7 @@
     />
   </head>
   <body class="font-figtree relative scrollbar-none overflow-x-hidden -z-2 bg-[linear-gradient(to_bottom,#ffffff_0%,#ffffff_100vh,#fbe3b5_100vh,#fbe3b5_100%)]">
-    <header id="site-header" class="site-header flex justify-between">
+    <header id="site-header" class="site-header site-header--on-dark flex justify-between">
       <span class="site-header__glass" aria-hidden="true"></span>
       <div class="site-header__side">
         <div class="site-lang" role="group" aria-label="Language">
@@ -33,7 +42,7 @@
           </button>
         </div>
       </div>
-      <a href="/index.html" class="site-header__brand">
+      <a href="/" class="site-header__brand">
         <img src="/src/assets/logo.svg" alt="Gaulingo Logo" />
       </a>
       <div class="site-header__side site-header__side--end">
@@ -72,13 +81,13 @@
           <li class="site-menu__item" style="--i: 0">
             <div class="site-menu__row">
               <a
-                href="/index.html"
+                href="/"
                 class="site-menu__link roll-host"
                 aria-current="page"
               >
                 <div class="site-menu__rise">
                   <p class="site-menu__num">01</p>
-                  <h3 data-roll>Home</h3>
+                  <span data-roll>Home</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -86,7 +95,7 @@
           </li>
           <li class="site-menu__item" style="--i: 1">
             <div class="site-menu__row">
-              <a href="/situations.html" class="site-menu__link roll-host">
+              <a href="/situations" class="site-menu__link roll-host">
                 <span class="site-menu__rise">
                   <span class="site-menu__num">02</span>
                   <span data-roll>Situations</span>
@@ -97,10 +106,10 @@
           </li>
           <li class="site-menu__item is-active" style="--i: 2">
             <div class="site-menu__row">
-              <a href="/culture.html" class="site-menu__link roll-host">
+              <a href="/culture" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">03</p>
-                  <h3 data-roll>Culture</h3>
+                  <span data-roll>Culture</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -108,10 +117,10 @@
           </li>
           <li class="site-menu__item" style="--i: 3">
             <div class="site-menu__row">
-              <a href="/about.html" class="site-menu__link roll-host">
+              <a href="/about" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">04</p>
-                  <h3 data-roll>About</h3>
+                  <span data-roll>About</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -119,10 +128,10 @@
           </li>
           <li class="site-menu__item" style="--i: 4">
             <div class="site-menu__row">
-              <a href="/chatGali.html" class="site-menu__link roll-host">
+              <a href="/chatGali" class="site-menu__link roll-host">
                 <div class="site-menu__rise">
                   <p class="site-menu__num">05</p>
-                  <h3 data-roll>Chat Gali</h3>
+                  <span data-roll>Chat Gali</span>
                   <span class="site-menu__marker" aria-hidden="true"></span>
                 </div>
               </a>
@@ -150,7 +159,7 @@
             </a>
           </li>
           <li>
-            <a href="https://tally.so/r/EqxPaB" class="roll-host">
+            <a href="https://tally.so/r/EqxPaB" target="_blank" class="roll-host">
               <p data-roll>Feedback</p>
             </a>
           </li>
@@ -169,7 +178,7 @@
         >
           <div class="page-hero__crumbs">
             <a data-i18n="nav_home"
-              href="/index.html"
+              href="/"
               class="rounded-sm underline-offset-4 hover:underline"
               >Home</a
             >
@@ -181,7 +190,7 @@
           >
             Manners that matter
           </h1>
-          <p data-i18n="culture_page_desc" class="page-hero__desc">
+          <p data-i18n="culture_page_desc" class="hero-text page-hero__desc">
             Saying the words right is half of it. These are the small habits
             that make people answer you warmly.
           </p>
@@ -459,7 +468,7 @@
             </div>
           </div>
           <div class="flex w-100 shrink-0 flex-col gap-6 max-xl:w-80 max-lg:contents">
-            <aside
+            <div
               class="rounded-3xl bg-[#ddf0e8] p-8 max-xl:p-7 max-lg:order-2 max-md:rounded-[20px] max-md:p-5"
             >
               <p data-i18n="culture_before_label"
@@ -509,8 +518,8 @@
                   <span data-i18n="culture_skip_4">Raising your voice to be understood</span>
                 </li>
               </ul>
-            </aside>
-            <aside
+            </div>
+            <div
               class="h-fit rounded-3xl border-[1.5px] border-hutan/20 p-7 pb-3 max-lg:order-3 max-md:order-4 max-md:rounded-[20px] max-md:p-5 max-md:pb-2"
             >
               <p data-i18n="culture_matters_label"
@@ -521,7 +530,7 @@
 
               <div class="divide-y divide-hutan/18 border-t border-hutan/18">
                 <a
-                  href="/situations/stall.html"
+                  href="/situations/stall"
                   class="group flex items-center justify-between py-4"
                 >
                   <div>
@@ -537,7 +546,7 @@
                   ></i>
                 </a>
                 <a
-                  href="/situations/food.html"
+                  href="/situations/food"
                   class="group flex items-center justify-between py-4"
                 >
                   <div>
@@ -553,7 +562,7 @@
                   ></i>
                 </a>
                 <a
-                  href="/situations/small-talk.html"
+                  href="/situations/small-talk"
                   class="group flex items-center justify-between py-4"
                 >
                   <div>
@@ -569,7 +578,7 @@
                   ></i>
                 </a>
                 <a
-                  href="/situations/school.html"
+                  href="/situations/school"
                   class="group flex items-center justify-between py-4"
                 >
                   <div>
@@ -585,7 +594,7 @@
                   ></i>
                 </a>
               </div>
-            </aside>
+            </div>
           </div>
         </section>
         <section
@@ -620,7 +629,7 @@
             data-cta-reveal="right"
           >
             <a
-              href="/situations.html"
+              href="/situations"
               class="flex h-15 items-center justify-center gap-2.5 rounded-full border-2 border-matahari bg-matahari px-7.5 text-sm font-black tracking-[0.08em] text-hutan transition-colors duration-300 hover:bg-transparent hover:text-matahari max-md:h-14"
             >
               <span data-i18n="cta_btn_explore">START EXPLORING</span>
@@ -629,7 +638,7 @@
             <button
               type="button"
               data-open-gali
-              class="flex h-15 cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-matahari px-7.5 text-sm font-black tracking-[0.08em] transition-colors duration-300 hover:bg-matahari hover:text-nila max-md:h-14"
+              class="flex h-15 cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-matahari px-7.5 text-sm font-black tracking-[0.08em] whitespace-nowrap transition-colors duration-300 hover:bg-matahari hover:text-nila max-md:h-14"
             >
               <i class="ph-bold ph-chat-circle-dots text-lg"></i>
               <span data-i18n="cta_btn_chat">CHAT WITH GALI</span>
@@ -689,7 +698,7 @@
           </h3>
           <nav aria-label="Footer navigation" class="mt-4">
             <ul
-              class="flex flex-col items-start gap-2.75 text-[17px] leading-5.5 font-semibold"
+              class="flex flex-col items-start gap-2.75 text-[17px] leading-5.5 font-semibold footer-links"
             >
               <li>
                 <a
@@ -701,7 +710,7 @@
               </li>
               <li>
                 <a
-                  href="/situations.html"
+                  href="/situations"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_sit"
                   >Situations</a
@@ -709,7 +718,7 @@
               </li>
               <li>
                 <a
-                  href="/culture.html"
+                  href="/culture"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_culture"
                   >Culture</a
@@ -717,7 +726,7 @@
               </li>
               <li>
                 <a
-                  href="/chatGali.html"
+                  href="/chatGali"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_chat"
                   >Chat Gali</a
@@ -725,7 +734,7 @@
               </li>
               <li>
                 <a
-                  href="/about.html"
+                  href="/about"
                   class="underline decoration-1 underline-offset-4 transition-all hover:text-biru-aksen"
                   data-i18n="footer_nav_about"
                   >About</a
@@ -739,14 +748,18 @@
           data-footer-reveal="fade-up"
         >
           <a
-            href="#"
-            class="underline decoration-1 underline-offset-2 transition-all hover:text-biru-aksen"
+            role="link"
+            aria-disabled="true"
+            data-soon
+            class="underline decoration-1 underline-offset-2"
             data-i18n="footer_terms"
             >Terms and Conditions</a
           >
           <a
-            href="#"
-            class="underline decoration-1 underline-offset-2 transition-all hover:text-biru-aksen"
+            role="link"
+            aria-disabled="true"
+            data-soon
+            class="underline decoration-1 underline-offset-2"
             data-i18n="footer_privacy"
             >Privacy Policy</a
           >
@@ -760,23 +773,26 @@
           </h3>
           <div class="mt-3.5 flex items-center gap-5.5">
             <a
-              href="https://www.instagram.com/"
+              role="link"
+              aria-disabled="true"
+              data-soon
               aria-label="Instagram"
-              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
               <i class="ph ph-instagram-logo block text-2xl"></i>
             </a>
             <a
-              href="https://www.tiktok.com/"
+              role="link"
+              aria-disabled="true"
+              data-soon
               aria-label="TikTok"
-              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
               <i class="ph ph-tiktok-logo block text-2xl"></i>
             </a>
             <a
-              href="https://www.youtube.com/"
+              role="link"
+              aria-disabled="true"
+              data-soon
               aria-label="YouTube"
-              class="transition-all duration-300 hover:-translate-y-1 hover:text-biru-aksen"
             >
               <i class="ph ph-youtube-logo block text-2xl"></i>
             </a>
@@ -831,13 +847,13 @@
         </div>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="/src/vendor/lenis-1.3.27.min.js"></script>
     <script src="/src/gali-audio.js"></script>
     <script src="/src/gali-chat.js"></script>
     <script src="/script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script src="/src/vendor/gsap-3.15.1.min.js"></script>
+    <script src="/src/vendor/ScrollTrigger-3.15.1.min.js"></script>
+    <script src="/src/vendor/SplitText-3.15.1.min.js"></script>
     <script src="/src/motion.js"></script>
   </body>
 </html>

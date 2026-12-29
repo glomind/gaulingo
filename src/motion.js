@@ -22,6 +22,9 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const small = matchMedia("(max-width: 767px)").matches;
   const dist = small ? 0.55 : 1; // shorter travel on phones
+  // The opening screen, on the first page of a session (preloader.js).
+  const intro = window.gaulingoIntro;
+  if (intro) intro.claimed = true;
   const smooth = () => (typeof lenis === "undefined" ? null : lenis);
 
   // Weak devices get the light version: plain fades instead of split text, no
@@ -276,8 +279,9 @@
 
   // ---------- Heroes ----------
   // motion.css already played the title when .title-first is set.
+  const titleFirst = () => root.classList.contains("title-first");
   const heroTitle = (title, options) =>
-    root.classList.contains("title-first") ? () => {} : text(title, options);
+    titleFirst() ? () => {} : text(title, options);
 
   const homeHero = () => {
     const hero = $("#home");
@@ -288,7 +292,9 @@
       by: "words",
       duration: 1.15,
     });
-    const playSub = prepare($("p", content), { y: 18 });
+    const playSub = titleFirst()
+      ? () => {}
+      : prepare($("p", content), { y: 18 });
     const playButtons = prepare(
       $$("a", content),
       { y: 22, scale: 0.94 },
@@ -455,7 +461,7 @@
       { duration: 0.6 },
     );
     const playTitle = heroTitle(title);
-    const playSub = copy(sub);
+    const playSub = titleFirst() ? () => {} : copy(sub);
     const playExtras = prepare(
       extras,
       { y: 16, scale: 0.95 },
@@ -496,7 +502,7 @@
     const section = $("#situations-section");
     if (!section) return;
     heading($("hgroup", section));
-    $$("a[href*='situations.html']", section).forEach((a) =>
+    $$("a[href='/situations']", section).forEach((a) =>
       reveal(a, { x: 24 * dist }, { duration: 0.7, delay: 0.25 }),
     );
 
@@ -545,7 +551,7 @@
     reveal(rail, {}, { delay: 0.5 }, steps);
     reveal(panels[0], { y: 60 * dist, scale: 0.97 }, { ease: "expo.out" });
     reveal(
-      $$(".grid > div", panels[0]),
+      $$(".grid > a", panels[0]),
       { y: 24, scale: 0.94 },
       { stagger: 0.06, delay: 0.25, duration: 0.6 },
       panels[0],
@@ -758,7 +764,7 @@
               .add(() => playQuestion(), 0)
               .add(() => playFace(), 0.6)
               .add(() => answer.prepend(dots), 0.85)
-              .to(dots, { opacity: 0, scale: 0.7, duration: 0.18 }, 2.35)
+              .to(dots, { opacity: 0, scale: 0.7, duration: 0.18 }, 1.6)
               .add(() => {
                 dots.remove();
                 playLine();
@@ -1376,9 +1382,11 @@
   const start = () => {
     root.classList.add("motion-on");
     const isHome = $("#home [data-m]");
+    // What the visitor sees first. Behind the opening it has to wait until the
+    // page comes into view; everything below is set up in the meantime.
+    const first = [isHome ? homeHero : pageHero, floatingGali];
     const steps = [
-      isHome ? homeHero : pageHero,
-      floatingGali,
+      ...(intro ? [] : first),
       situations,
       howItWorks,
       phraseOfTheDay,
@@ -1403,27 +1411,34 @@
       reactions,
       housekeeping,
       pauseOffscreen,
-      watchFrames,
+      () => (intro ? intro.opened.then(watchFrames) : watchFrames()),
     ];
     // Set up in slices of a few milliseconds, so opening the page never blocks
     // on one long task. The hero must be released before the first frame: GSAP
     // reads the values it animates to then. .motion-wait hides only the
     // sections below until they are ready.
     root.classList.add("motion-wait");
+    // One broken section must never take the rest down with it.
+    const run = (step) => {
+      try {
+        step();
+      } catch (error) {
+        console.error("Motion:", error);
+      }
+    };
+    intro?.opened.then(() => {
+      first.forEach(run);
+      root.classList.remove("motion-pre");
+    });
     const next = () => {
       const until = performance.now() + 8;
-      while (steps.length && performance.now() < until) {
-        const step = steps.shift();
-        // One broken section must never take the rest down with it.
-        try {
-          step();
-        } catch (error) {
-          console.error("Motion:", error);
-        }
-      }
-      root.classList.remove("motion-pre");
+      while (steps.length && performance.now() < until) run(steps.shift());
+      if (!intro) root.classList.remove("motion-pre");
       if (steps.length) setTimeout(next);
-      else root.classList.remove("motion-wait");
+      else {
+        root.classList.remove("motion-wait");
+        intro?.settle("page");
+      }
     };
     next();
   };

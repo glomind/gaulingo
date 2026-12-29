@@ -1,0 +1,215 @@
+/* Gaulingo opening: Gali says the name, then the page comes out of the mouth.
+   Markup, timing and loading checkpoints live in preloader.js. */
+
+.intro {
+  --pad: 40px;
+  /* One unit of logo.svg. The wordmark is 147.4 units wide, 17.3 tall. */
+  --u: min((100vw - 2 * var(--pad)) / 147.4, 34vh / 17.3);
+  --roll: cubic-bezier(0.22, 1, 0.36, 1);
+  --shade: #b87d54; /* the shadow side of Gali's face in the illustration */
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  contain: strict;
+  background: var(--shade);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* If every timer in preloader.js dies, CSS still lets the visitor in. */
+  animation: intro-failsafe 1ms linear 10s forwards;
+}
+.intro.is-leaving {
+  pointer-events: none;
+}
+
+/* ---------- Face ---------- */
+.intro__skin {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--mx, 50%) var(--my, 70%);
+}
+.intro__face {
+  position: absolute;
+  inset: -60vh 9vw -45vh -45vw;
+  border-radius: 50%;
+  background: var(--color-bukit);
+}
+.intro__mouth {
+  position: absolute;
+  left: 61%;
+  bottom: -5vh;
+  width: min(58vw, 88vh);
+  aspect-ratio: 5 / 4;
+  translate: -50% 0;
+}
+.intro__cheek {
+  position: absolute;
+  top: 6%;
+  width: 34%;
+  aspect-ratio: 2.1;
+  border-radius: 50%;
+  background: #e0836b;
+}
+.intro__cheek:first-child {
+  right: 104%;
+}
+.intro__cheek:nth-child(2) {
+  left: 104%;
+}
+
+/* Drawn at 600 x 480 and scaled to its slot, because path() only takes px. */
+.intro__lips {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 480px;
+  transform: scale(var(--k, 1));
+  transform-origin: 0 0;
+}
+.intro__lips div {
+  position: absolute;
+  inset: 0;
+}
+.intro__teeth,
+.intro__throat {
+  clip-path: var(--shape);
+  transition:
+    clip-path 0.3s var(--roll),
+    transform 0.3s var(--roll);
+}
+.intro__teeth {
+  background: var(--color-krem);
+}
+/* The same shape again, lower: what stays uncovered is an even row of teeth. */
+.intro__throat {
+  background: #5b1b1b;
+  transform: translateY(var(--teeth));
+}
+.intro__lips .intro__tongue {
+  inset: 270px 150px -30px;
+  border-radius: 50%;
+  background: #ff6b4a;
+  transform: translateY(var(--tongue));
+  transition: transform 0.4s var(--roll);
+}
+.is-waiting .intro__hum {
+  animation: intro-hum 1.1s ease-in-out infinite alternate;
+  transform-origin: 50% 40%;
+}
+
+/* ---------- Name ---------- */
+.intro__name {
+  position: absolute;
+  top: clamp(36px, 7vh, 72px);
+  left: var(--pad);
+  display: flex;
+  column-gap: calc(1.8 * var(--u));
+}
+.intro__syllable {
+  position: relative;
+  width: calc(var(--w) * var(--u));
+  height: calc(17.6 * var(--u));
+  clip-path: inset(0 -2%);
+}
+.intro__letter {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * var(--u));
+  width: calc(var(--lw) * var(--u));
+  height: 100%;
+}
+.intro__letter svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.55s var(--roll);
+}
+/* Not loaded yet: pressed into the skin. Loaded: rolls up in the logo blue. */
+.intro__letter svg:first-child {
+  fill: #c67a50;
+  animation: intro-rise 0.6s var(--roll) calc(var(--i) * 28ms) backwards;
+}
+.intro__letter svg:last-child {
+  fill: var(--color-nila);
+  transform: translateY(104%);
+}
+.intro__letter.is-said svg:first-child {
+  transform: translateY(-104%);
+}
+.intro__letter.is-said svg:last-child {
+  transform: none;
+}
+.is-leaving .intro__letter svg {
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1)
+    calc(var(--i) * 22ms);
+}
+.is-leaving .intro__letter svg:last-child {
+  transform: translateY(-104%);
+}
+.is-leaving .intro__letter svg:first-child {
+  transform: translateY(-208%);
+}
+
+/* ---------- Portrait: the name is stacked, one syllable per line ---------- */
+@media (max-aspect-ratio: 1) {
+  .intro {
+    --pad: 24px;
+    /* GAU is the widest line: 58.8 units */
+    --u: min((100vw - 2 * var(--pad)) / 58.8, 15.5vh / 17.3);
+  }
+  .intro__name {
+    top: max(28px, 5vh);
+    flex-direction: column;
+    row-gap: calc(1.5 * var(--u));
+  }
+  .intro__face {
+    inset: -20vh 7vw -14vh -75vw;
+  }
+  .intro__mouth {
+    left: 56%;
+    bottom: 1vh;
+    width: min(88vw, 50vh);
+  }
+  .intro__cheek {
+    top: -4%;
+  }
+  .intro__cheek:first-child {
+    right: 88%;
+  }
+  .intro__cheek:nth-child(2) {
+    left: 88%;
+  }
+}
+
+/* ---------- The page underneath ---------- */
+/* The hero title waits for the mouth to open before it moves. */
+.intro-hold.title-first #home :is(h1, .hero-text) {
+  animation-play-state: paused;
+}
+
+@keyframes intro-failsafe {
+  from,
+  to {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(104%);
+  }
+}
+@keyframes intro-hum {
+  to {
+    transform: scale(0.94, 1.07);
+  }
+}
+@media print {
+  .intro {
+    display: none;
+  }
+}

@@ -74,15 +74,15 @@
 
 /* ---------- Pre-paint state (class set by motion-boot.js) ---------- */
 .motion-pre #home > :not(:has(h1)),
-.motion-pre #home > :has(h1) > :not(h1, :has(h1)),
-.motion-pre #home :has(> h1) > :not(h1),
-.motion-pre:not(.title-first) #home h1,
+.motion-pre #home > :has(h1) > :not(h1, .hero-text, :has(h1)),
+.motion-pre #home :has(> h1) > :not(h1, .hero-text),
+.motion-pre:not(.title-first) #home :is(h1, .hero-text),
 :is(.motion-pre, .motion-wait) #home + div > section {
   opacity: 0;
 }
 
 /* Moves only: starting from opacity 0 would delay the title's first paint. */
-.title-first #home h1 {
+.title-first #home :is(h1, .hero-text) {
   animation: m-title 0.9s var(--m-out) backwards;
 }
 @keyframes m-title {
@@ -490,9 +490,6 @@ main > :last-child > .full-bleed-section:last-child {
     }
   }
 
-  dialog#modal-budaya::backdrop {
-    animation: m-fade 0.35s ease;
-  }
 }
 
 /* ---------- Keyframes ---------- */

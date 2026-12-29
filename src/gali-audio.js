@@ -149,7 +149,7 @@
       toast.id = "gali-toast";
       toast.setAttribute("role", "status");
       toast.className =
-        "pointer-events-none fixed bottom-24 left-1/2 z-70 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full bg-nila px-5 py-2.5 text-center text-sm font-bold text-white shadow-xl transition-opacity duration-200";
+        "pointer-events-none fixed bottom-24 left-1/2 z-130 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full bg-nila px-5 py-2.5 text-center text-sm font-bold text-white shadow-xl transition-opacity duration-200";
       document.body.append(toast);
     }
     toast.textContent = localStorage.getItem("gaulingo_lang") === "id" ? id : en;

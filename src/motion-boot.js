@@ -5,13 +5,35 @@
 (() => {
   const root = document.documentElement;
   const KEY = "gaulingo_nav";
+
+  // Google Fonts blocks the first paint. If it has not answered by now, let the
+  // page show in the fallback font and swap when the real one arrives.
+  const FONTS = 'link[rel="stylesheet"][href*="fonts.googleapis"]';
+  const unblockFonts = () => {
+    const fonts = document.querySelector(FONTS);
+    if (!fonts || fonts.sheet) return;
+    const late = fonts.cloneNode();
+    late.media = "print";
+    late.onload = () => (late.media = "all");
+    fonts.replaceWith(late);
+  };
+  setTimeout(unblockFonts, 2000);
+  // The opening (preloader.js) needs no web font and covers the page while they
+  // load, so there the first paint never has to wait for Google.
+  if (window.gaulingoIntro)
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector(FONTS)) return;
+      observer.disconnect();
+      unblockFonts();
+    }).observe(document.head, { childList: true });
+
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   window.gaulingoMotion = true; // script.js leaves its basic reveal to motion.js
   root.classList.add("motion-pre");
-  // The hero title is the first thing people read, so CSS brings it in at the
-  // first paint instead of waiting for GSAP. In Indonesian script.js still has
-  // to swap the text, so there it waits to avoid flashing the English title.
+  // The hero title and its text are the first thing people read, so CSS brings
+  // them in at the first paint instead of waiting for GSAP. In Indonesian
+  // script.js still has to swap the text, so it adds this class right after.
   let lang = "en";
   try {
     lang = localStorage.getItem("gaulingo_lang") || lang;
@@ -19,13 +41,13 @@
   if (lang === "en") root.classList.add("title-first");
   // Failsafe: never leave content hidden if a script fails to load.
   setTimeout(() => root.classList.remove("motion-pre"), 2500);
-  addEventListener("load", () =>
+  addEventListener("DOMContentLoaded", () =>
     setTimeout(() => {
       if (root.classList.contains("motion-on")) return;
       document
         .querySelectorAll("[data-footer-reveal]")
         .forEach((el) => el.classList.add("is-visible"));
-    }, 1000),
+    }, 2500),
   );
 
   const samePage = (a, b) => {
