@@ -11,7 +11,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --minify"
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --minify",
+    "audio:generate": "node --env-file-if-exists=.env.local scripts/generate-audio.mjs",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

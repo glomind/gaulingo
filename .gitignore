@@ -2,3 +2,7 @@ node_modules/
 test.html
 .github/
 config.js
+
+# Secrets and local Vercel files
+.env*
+.vercel

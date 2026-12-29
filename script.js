@@ -133,13 +133,13 @@ const translations = {
       "No account needed! You can start learning and practicing all phrases right away.",
     faq_q3: "Which languages are included?",
     faq_a3:
-      "We feature everyday local languages across Indonesia, explained in English and Indonesian.",
+      "Indonesian + 10 local languages: Sunda, Jawa, Bali, Betawi, Minang, Batak, Bugis, Makassar, Banjar, and Papua.",
     faq_q4: "Does it work on my phone?",
     faq_a4:
       "Yes! Gaulingo is fully responsive and optimized for mobile screens.",
     faq_q5: "Who checks the translations?",
     faq_a5:
-      "All phrases and audio are curated and verified directly by native speakers.",
+      "Phrases are drafted with AI and reviewed by our team; audio is generated with text-to-speech.",
     faq_q6: "Is Gaulingo free?",
     faq_a6: "Yes, 100% free to use.",
     faq_footer_title: "Question not listed here?",
@@ -241,6 +241,8 @@ const translations = {
     culture_filter_eating: "Eating",
     culture_filter_money: "Money",
     culture_filter_speaking: "Speaking",
+    culture_filter_visiting: "Visiting",
+    culture_filter_time: "Time",
     culture_tip1_cat: "Visiting",
     culture_tip1_title: "Shoes off indoors",
     culture_tip1_desc: "Look at the doorway. If there are sandals outside a home or a prayer room, yours come off too.",
@@ -453,13 +455,13 @@ const translations = {
       "Tidak perlu akun! Kamu bisa langsung belajar dan latihan semua frasa secara gratis.",
     faq_q3: "Bahasa apa saja yang tersedia?",
     faq_a3:
-      "Tersedia berbagai bahasa daerah di Indonesia dengan penjelasan bahasa Indonesia dan Inggris.",
+      "Bahasa Indonesia + 10 bahasa daerah: Sunda, Jawa, Bali, Betawi, Minang, Batak, Bugis, Makassar, Banjar, dan Papua.",
     faq_q4: "Apakah bisa dibuka di HP?",
     faq_a4:
       "Bisa banget! Gaulingo dirancang responsif dan nyaman dibuka di layar HP.",
     faq_q5: "Siapa yang mengecek terjemahannya?",
     faq_a5:
-      "Semua frasa dan audio disusun serta diverifikasi langsung oleh penutur asli (native speaker).",
+      "Frasa disusun dengan bantuan AI dan ditinjau oleh tim kami; audionya dibuat dengan text-to-speech.",
     faq_q6: "Apakah Gaulingo gratis?",
     faq_a6: "Ya, 100% gratis digunakan.",
     faq_footer_title: "Pertanyaan belum ada di sini?",
@@ -562,6 +564,8 @@ const translations = {
     culture_filter_eating: "Makan",
     culture_filter_money: "Uang",
     culture_filter_speaking: "Berbicara",
+    culture_filter_visiting: "Berkunjung",
+    culture_filter_time: "Waktu",
     culture_tip1_cat: "Berkunjung",
     culture_tip1_title: "Lepas alas kaki di dalam",
     culture_tip1_desc: "Perhatikan pintu masuk. Kalau ada sandal di depan rumah atau mushola, lepas sandalmu juga.",
@@ -654,6 +658,7 @@ const MENU_LABELS = {
 };
 
 const setLanguage = (lang) => {
+  document.documentElement.lang = lang;
   langButtons.forEach((btn) => {
     const isSelected = btn.textContent.trim().toLowerCase() === lang;
     btn.setAttribute("aria-pressed", String(isSelected));
@@ -855,6 +860,10 @@ function renderKartuFrasa(frasa) {
   if (elMeaning) {
     elMeaning.textContent = `"${lang === "id" ? frasa.arti_id : frasa.arti_en}"`;
   }
+  document.querySelectorAll("[data-potd-play]").forEach((btn) => {
+    btn.dataset.playPhrase = frasa.asli;
+    btn.dataset.playDialect = frasa.daerah || "Indonesia";
+  });
 }
 
 if (!document.getElementById("btn-daerah-style")) {
@@ -994,11 +1003,6 @@ function initKartuBahasaLokal() {
   }
 
   renderKartuFrasa(frasaDefault);
-}
-
-function playPotd(rate, button) {
-  const phrase = document.getElementById("potd-phrase");
-  if (phrase) window.playGaliAudio?.(phrase.textContent.trim(), rate, button);
 }
 
 if (document.readyState === "loading") {
@@ -1306,7 +1310,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let waveTimer = null;
+  let isHowPlaying = false;
   let currentSpeed = 1;
+  let howPlay = null;
 
   const stopAudioSimulation = () => {
     if (waveTimer) {
@@ -1315,9 +1321,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const playIcon = document.getElementById("how-audio-icon");
     if (playIcon) playIcon.className = "ph-fill ph-play text-lg";
-    try {
-      window.speechSynthesis?.cancel();
-    } catch (_) {}
+    if (isHowPlaying) window.stopGaliAudio();
+    isHowPlaying = false;
   };
 
   document.addEventListener("click", (e) => {
@@ -1355,7 +1360,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 2. Klik Speed Toggle (1x / 0.5x slow) di Step 2
+    // 2. Klik Speed Toggle (1x / 0.75x slow) di Step 2
     const speedBtn = e.target.closest(".how-speed-btn");
     if (speedBtn) {
       currentSpeed = Number(speedBtn.dataset.speed) || 1;
@@ -1376,34 +1381,38 @@ document.addEventListener("DOMContentLoaded", () => {
       const playIcon = document.getElementById("how-audio-icon");
       const waveBars = document.querySelectorAll("#how-waveform .wave-bar");
 
-      if (waveTimer) {
+      if (isHowPlaying) {
         stopAudioSimulation();
         return;
       }
 
-      let idx = 0;
-      if (playIcon) playIcon.className = "ph-fill ph-pause text-lg";
+      stopAudioSimulation();
       waveBars.forEach((bar) => (bar.style.opacity = "0.3"));
+      if (playIcon) playIcon.className = "ph ph-spinner animate-spin text-lg";
 
-      try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance("Berapa harganya?");
-          utter.lang = "id-ID";
-          utter.rate = currentSpeed;
-          window.speechSynthesis.speak(utter);
-        }
-      } catch (_) {}
-
-      const intervalMs = currentSpeed === 0.5 ? 140 : 75;
-      waveTimer = setInterval(() => {
-        if (idx < waveBars.length) {
-          waveBars[idx].style.opacity = "1";
-          idx++;
-        } else {
-          stopAudioSimulation();
-        }
-      }, intervalMs);
+      const played = window.playGaliAudio(
+        "Berapa harganya?",
+        currentSpeed,
+        null,
+        "Indonesia",
+        (seconds) => {
+          let idx = 0;
+          if (playIcon) playIcon.className = "ph-fill ph-pause text-lg";
+          waveTimer = setInterval(
+            () => {
+              if (idx < waveBars.length) waveBars[idx++].style.opacity = "1";
+            },
+            ((seconds || 1.3 / currentSpeed) * 1000) / waveBars.length,
+          );
+        },
+      );
+      isHowPlaying = true;
+      const thisPlay = (howPlay = played);
+      played.then(() => {
+        if (thisPlay !== howPlay) return; // a newer press took over
+        isHowPlaying = false;
+        stopAudioSimulation();
+      });
       return;
     }
 
@@ -1438,809 +1447,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
-(() => {
-  const scriptUrl =
-    document.currentScript?.src || new URL("../script.js", location.href).href;
-  const galiAvatarUrl = new URL("./src/assets/Illustration.png", scriptUrl)
-    .href;
-  const galiAvatarHTML = `<img src="${galiAvatarUrl}" alt="Gali" class="h-full w-full rounded-full object-cover" />`;
-
-  if (!document.getElementById("gali-chat-style")) {
-    const style = document.createElement("style");
-    style.id = "gali-chat-style";
-    style.textContent = `
-      @keyframes galiBounce {
-        0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
-        40% { transform: translateY(-4px); opacity: 1; }
-      }
-      .gali-dot {
-        width: 6px; height: 6px; border-radius: 999px;
-        background-color: var(--color-nila, #243b7a);
-        display: inline-block;
-        animation: galiBounce 1.2s infinite ease-in-out;
-      }
-      .gali-dot:nth-child(2) { animation-delay: 0.2s; }
-      .gali-dot:nth-child(3) { animation-delay: 0.4s; }
-    `;
-    document.head.appendChild(style);
-  }
-  const galiFallbackList = [
-    {
-      keys: ["no spicy", "not spicy", "pedas", "pedes"],
-      intro: "Easy! Say this to the seller:",
-      phrase: "Nggak pedas, ya.",
-      meaning: '"Not spicy, please."',
-      tip: 'Tip: adding "ya" at the end makes it sound softer and friendlier.',
-      chips: [],
-      audioRequired: true,
-    },
-    {
-      keys: ["bargain", "tawar", "kurang", "cheaper", "murah"],
-      intro: "Start soft, with a smile:",
-      phrase: "Boleh kurang sedikit?",
-      meaning: '"Could it be a little less?"',
-      tip: "Tip: sedikit (a little) turns it into a request, not a demand.",
-      chips: [],
-      audioRequired: true,
-    },
-  ];
-
-  let galiAudioUrl = null;
-  let galiAudioPlayer = null;
-  let galiAudioReset = null;
-
-  async function playGaliAudio(text, rateOrButton = 1, maybeButton = null) {
-    if (!text) return;
-
-    let rate = 1;
-    let button = maybeButton;
-    if (typeof rateOrButton === "object" && rateOrButton !== null) {
-      button = rateOrButton;
-    } else if (typeof rateOrButton === "number") {
-      rate = rateOrButton;
-    }
-
-    if (galiAudioPlayer) {
-      galiAudioPlayer.pause();
-      galiAudioPlayer = null;
-    }
-    if (galiAudioUrl) {
-      URL.revokeObjectURL(galiAudioUrl);
-      galiAudioUrl = null;
-    }
-    // A newer clip takes over: give the previous button back first
-    galiAudioReset?.();
-
-    const original = button?.innerHTML;
-    const isCurrent = () => galiAudioReset === resetButton;
-    const resetButton = () => {
-      if (button && isCurrent()) {
-        button.disabled = false;
-        button.innerHTML = original;
-      }
-    };
-    galiAudioReset = resetButton;
-
-    if (button) {
-      button.disabled = true;
-      button.innerHTML = '<i class="ph ph-spinner animate-spin text-sm"></i>';
-    }
-
-    try {
-      const response = await fetch("/api/speech", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, rate }),
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || `Audio gagal (${response.status})`);
-      }
-      const clip = await response.blob();
-      if (!isCurrent()) return;
-      galiAudioUrl = URL.createObjectURL(clip);
-      galiAudioPlayer = new Audio(galiAudioUrl);
-      galiAudioPlayer.onended = resetButton;
-      galiAudioPlayer.onerror = resetButton;
-      await galiAudioPlayer.play();
-    } catch (error) {
-      if (!isCurrent()) return;
-      console.error("Gali audio error:", error);
-      resetButton();
-    }
-  }
-
-  window.playGaliAudio = playGaliAudio;
-
-  function jawabanFallback(question) {
-    const q = question.toLowerCase();
-    const found = galiFallbackList.find((item) =>
-      item.keys.some((k) => q.includes(k)),
-    );
-    if (found) return found;
-
-    return {
-      intro: "Here is a polite everyday phrase you can use:",
-      phrase: "Permisi, mau tanya...",
-      meaning: '"Excuse me, I\'d like to ask..."',
-      tip: 'Tip: starting with "Permisi" always makes locals happy to help.',
-      chips: ["Say it slower", "Sunda version", "Save phrase"],
-    };
-  }
-
-  async function tanyaGeminiGali(userMessage, historyArray) {
-    const lang = localStorage.getItem("gaulingo_lang") || "en";
-
-    historyArray.push({
-      role: "user",
-      parts: [{ text: userMessage }],
-    });
-
-    try {
-      const response = await fetch("/api/gali", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          lang,
-          history: historyArray.slice(-10),
-        }),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(data?.error || `HTTP ${response.status}`);
-      }
-
-      const parsed = data?.reply;
-
-      if (!parsed || typeof parsed !== "object") {
-        throw new Error("Invalid response from Gali API");
-      }
-
-      const reply = {
-        intro: parsed.intro || "Try saying this:",
-        phrase: parsed.phrase || "Permisi, mau tanya...",
-        meaning: parsed.meaning || '"Excuse me, I would like to ask..."',
-        tip: parsed.tip || "Say it with a warm smile!",
-        chips: Array.isArray(parsed.chips) ? parsed.chips.slice(0, 3) : [],
-        audioRequired: parsed.audioRequired !== false,
-      };
-
-      historyArray.push({
-        role: "model",
-        parts: [{ text: JSON.stringify(reply) }],
-      });
-
-      return reply;
-    } catch (err) {
-      console.error("Gemini Gali Error:", err);
-
-      return {
-        intro: "Oops, Gali had a connection hiccup:",
-        phrase: "Coba sebentar lagi, ya!",
-        meaning: '"Please try again in a moment!"',
-        tip: `Detail: ${err.message}`,
-        chips: [],
-        audioRequired: false,
-      };
-    }
-  }
-
-  function buatBubbleGaliHTML(reply) {
-    return `
-      <div class="flex items-end gap-2.5">
-        <div class="w-7 h-7 shrink-0">${galiAvatarHTML}</div>
-        <div class="flex-1 flex flex-col gap-2">
-          <div class="border border-nila/15 rounded-2xl rounded-bl-xs p-3.5 bg-white shadow-2xs flex flex-col gap-2.5">
-            <p class="text-xs text-nila/85">${reply.intro}</p>
-            <div style="background-color: var(--color-krem, #f8f1e5)" class="p-3 rounded-xl flex items-center justify-between gap-3">
-              <div>
-                <p class="font-bold text-nila text-sm">${reply.phrase}</p>
-                <p class="text-xs text-nila/65 mt-0.5">${reply.meaning}</p>
-              </div>
-              <button
-                type="button"
-                data-gali-speak="${(reply.phrase || "").replace(/"/g, "&quot;")}"
-                style="background-color: var(--color-nila, #243b7a); color: #ffffff"
-                class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center hover:opacity-90 cursor-pointer"
-                aria-label="Dengarkan pengucapan"
-                title="Dengarkan pengucapan"
-              >
-                <i class="ph-fill ph-play text-xs"></i>
-              </button>
-            </div>
-            <p class="text-[11px] text-nila/70 leading-relaxed">${reply.tip}</p>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function buatBubbleUserHTML(text) {
-    return `
-      <div class="flex justify-end">
-        <div
-          style="background-color: var(--color-nila, #243b7a); color: #ffffff"
-          class="px-4 py-2.5 rounded-2xl rounded-br-xs text-xs font-medium max-w-[82%] leading-relaxed"
-        >
-          ${text}
-        </div>
-      </div>
-    `;
-  }
-
-  function buatTypingHTML() {
-    return `
-      <div class="gali-typing-row flex items-center gap-2.5">
-        <div class="w-7 h-7 shrink-0">${galiAvatarHTML}</div>
-        <div class="border border-nila/15 rounded-2xl px-4 py-3 bg-white flex items-center gap-1.5">
-          <span class="gali-dot"></span>
-          <span class="gali-dot"></span>
-          <span class="gali-dot"></span>
-        </div>
-      </div>
-    `;
-  }
-
-  function ensureGaliChatUI() {
-    const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
-
-    if (!document.getElementById("gali-floating-trigger")) {
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        `
-          <button
-            id="gali-floating-trigger"
-            type="button"
-            aria-controls="gali-drawer"
-            aria-expanded="false"
-            aria-label="${isId ? "Buka chat dengan Gali" : "Open chat with Gali"}"
-            class="group fixed right-7 bottom-15 z-50 flex cursor-pointer flex-row-reverse items-center gap-2 border-0 bg-transparent p-0 text-left transition-opacity duration-200 max-md:right-4 max-md:bottom-4"
-            data-open-gali
-          >
-            <span class="gali-avatar-slot h-15 w-15 shrink-0 overflow-hidden rounded-full border-4 border-nila bg-pasir shadow-xl transition-transform group-hover:scale-105"></span>
-            <span class="rounded-full bg-white px-4 py-2 text-sm font-bold text-nila shadow-xl transition-colors group-hover:bg-nila group-hover:text-white">
-              ${isId ? "Tanya Gali" : "Ask Gali"}
-            </span>
-          </button>
-        `,
-      );
-    }
-
-    if (!document.getElementById("gali-drawer-backdrop")) {
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        '<div id="gali-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-nila/35"></div>',
-      );
-    }
-
-    if (!document.getElementById("gali-drawer")) {
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        `
-          <aside
-            id="gali-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="${isId ? "Chat dengan Gali" : "Chat with Gali"}"
-            aria-hidden="true"
-            class="fixed right-6 bottom-6 z-60 hidden h-160 w-100 max-h-[86vh] flex-col overflow-hidden rounded-3xl border border-nila/10 bg-white shadow-2xl max-md:inset-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:rounded-none"
-          >
-            <div class="flex shrink-0 items-center justify-between border-b border-nila/10 bg-white px-5 py-4">
-              <div class="flex items-center gap-3">
-                <div class="gali-avatar-slot h-10 w-10 shrink-0"></div>
-                <div>
-                  <p class="text-sm font-bold leading-tight text-nila">Gali</p>
-                  <p class="mt-0.5 flex items-center gap-1.5 text-xs text-nila/65">
-                    <span class="inline-block h-2 w-2 rounded-full bg-hijau"></span>
-                    ${isId ? "Online · membalas dalam ID & EN" : "Online · replies in EN & ID"}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                id="gali-drawer-close"
-                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-krem text-sm font-bold text-nila hover:opacity-80"
-                aria-label="${isId ? "Tutup chat" : "Close chat"}"
-              >
-                ✕
-              </button>
-            </div>
-            <div id="gali-drawer-body" class="flex flex-1 flex-col gap-3.5 overflow-y-auto bg-white p-5"></div>
-            <form id="gali-drawer-form" class="flex shrink-0 items-center gap-2 border-t border-nila/10 bg-white p-3.5">
-              <input
-                id="gali-drawer-input"
-                type="text"
-                placeholder="${isId ? "Tanya apa aja ke Gali..." : "Ask Gali anything..."}"
-                style="background-color: var(--color-krem, #f8f1e5); border-radius: 9999px;"
-                class="w-full rounded-full bg-krem px-4 py-2.5 text-sm text-nila outline-none placeholder:text-nila/45"
-              />
-              <button
-                type="button"
-                data-gali-mic="drawer"
-                style="background-color: var(--color-krem, #f8f1e5); border-radius: 9999px;"
-                class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-krem text-nila hover:opacity-80"
-                aria-label="Voice input"
-              >
-                <i class="ph ph-microphone text-base"></i>
-              </button>
-              <button
-                type="submit"
-                style="background-color: var(--color-nila, #243b7a); color: #ffffff; border-radius: 9999px;"
-                class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white hover:opacity-90"
-                aria-label="Send message"
-              >
-                <i class="ph ph-arrow-right text-base"></i>
-              </button>
-            </form>
-          </aside>
-        `,
-      );
-    }
-  }
-
-  function initChatbotGali() {
-    ensureGaliChatUI();
-
-    document.querySelectorAll(".gali-avatar-slot").forEach((slot) => {
-      slot.innerHTML = galiAvatarHTML;
-    });
-
-    const inlineContainer = document.getElementById("inline-gali-messages");
-    const inlineForm = document.getElementById("inline-gali-form");
-    const inlineInput = document.getElementById("inline-gali-input");
-    const inlineReset = document.getElementById("inline-gali-reset");
-
-    const drawer = document.getElementById("gali-drawer");
-    const backdrop = document.getElementById("gali-drawer-backdrop");
-    const drawerBody = document.getElementById("gali-drawer-body");
-    const drawerForm = document.getElementById("gali-drawer-form");
-    const drawerInput = document.getElementById("gali-drawer-input");
-    const drawerClose = document.getElementById("gali-drawer-close");
-    [inlineContainer, drawerBody].forEach((box) => {
-      if (!box) return;
-      box.setAttribute("data-lenis-prevent", "");
-      box.setAttribute("data-lenis-prevent-wheel", "");
-      box.setAttribute("data-lenis-prevent-touch", "");
-      box.style.overscrollBehavior = "contain";
-    });
-
-    let inlineHistory = [];
-    let drawerHistory = [];
-    let drawerHasMessages = false;
-
-    const renderInlineDefault = () => {
-      if (!inlineContainer) return;
-      inlineHistory = [];
-      const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
-
-      if (inlineInput) {
-        inlineInput.placeholder = isId
-          ? "Tanya apa aja ke Gali..."
-          : "Ask Gali anything...";
-      }
-
-      const defaultReply = isId
-        ? {
-            intro: "Gampang! Bilang aja gini ke penjualnya:",
-            phrase: "Nggak pedas, ya.",
-            meaning: '"Tidak pedas, tolong."',
-            tip: 'Tips: nambahin kata "ya" di akhir bikin kalimatnya terdengar lebih ramah.',
-          }
-        : galiFallbackList[0];
-
-      inlineContainer.innerHTML = `
-        <div class="flex items-end gap-2.5">
-          <div class="w-7 h-7 shrink-0">${galiAvatarHTML}</div>
-          <div class="border border-nila/15 rounded-2xl rounded-bl-xs p-3.5 text-xs text-nila/85 max-w-[82%]">
-            ${
-              isId
-                ? "Halo! Aku Gali. Tanya aku gimana cara ngomong apa pun dalam bahasa Indonesia atau daerah."
-                : "Halo! I'm Gali. Ask me how to say anything in Indonesian."
-            }
-          </div>
-        </div>
-        ${buatBubbleUserHTML(
-          isId
-            ? "Gimana cara pesan makanan yang nggak pedas?"
-            : "How do I ask for food that's not spicy?",
-        )}
-        ${buatBubbleGaliHTML(defaultReply)}
-      `;
-    };
-
-    const renderDrawerEmpty = () => {
-      if (!drawerBody) return;
-      drawerHistory = [];
-      drawerHasMessages = false;
-      const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
-
-      drawerBody.innerHTML = isId
-        ? `
-        <div class="my-auto flex flex-col items-center text-center gap-3 py-4">
-          <div class="w-16 h-16">${galiAvatarHTML}</div>
-          <h4 class="font-bold text-nila text-lg">Halo! Aku Gali.</h4>
-          <p class="text-xs text-nila/75 max-w-65 leading-relaxed">
-            Tanya aku cara ngomong apa aja. Beberapa contoh yang bisa kamu coba:
-          </p>
-          <div class="w-full flex flex-col gap-2 mt-2">
-            <p class="text-[10px] font-bold tracking-wider text-nila/55 uppercase text-left">
-              COBA TANYAKAN
-            </p>
-            <button type="button" data-drawer-preset="Gimana cara menawar harga dengan sopan?" class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              Gimana cara menawar harga dengan sopan?
-            </button>
-            <button type="button" data-drawer-preset="Panggilan Bu atau Mbak, kapan pakainya?" class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              Panggilan Bu atau Mbak, kapan pakainya?
-            </button>
-            <button type="button" data-drawer-preset='Gimana cara bilang "nggak usah pakai kantong plastik"?' class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              Gimana cara bilang "nggak usah pakai kantong plastik"?
-            </button>
-            <button type="button" data-drawer-preset='Apa arti kata "kembalian"?' class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              Apa arti kata "kembalian"?
-            </button>
-          </div>
-          <p class="text-[10px] text-nila/55 mt-2">
-            Gali bisa saja salah. Pastikan informasi penting dengan warga lokal.
-          </p>
-        </div>
-      `
-        : `
-        <div class="my-auto flex flex-col items-center text-center gap-3 py-4">
-          <div class="w-16 h-16">${galiAvatarHTML}</div>
-          <h4 class="font-bold text-nila text-lg">Hi! I'm Gali.</h4>
-          <p class="text-xs text-nila/75 max-w-65 leading-relaxed">
-            Ask me how to say anything. A few good ones to start with on this page:
-          </p>
-          <div class="w-full flex flex-col gap-2 mt-2">
-            <p class="text-[10px] font-bold tracking-wider text-nila/55 uppercase text-left">
-              TRY ASKING
-            </p>
-            <button type="button" data-drawer-preset="How do I bargain politely?" class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              How do I bargain politely?
-            </button>
-            <button type="button" data-drawer-preset="Bu or Mbak, which one do I use?" class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              Bu or Mbak, which one do I use?
-            </button>
-            <button type="button" data-drawer-preset='How do I say "no plastic bag"?' class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              How do I say "no plastic bag"?
-            </button>
-            <button type="button" data-drawer-preset='What does "kembalian" mean?' class="w-full text-left px-4 py-2.5 rounded-full border border-nila/40 text-xs font-semibold text-nila hover:bg-nila hover:text-white transition-colors cursor-pointer">
-              What does "kembalian" mean?
-            </button>
-          </div>
-          <p class="text-[10px] text-nila/55 mt-2">
-            Gali can make mistakes. Check important info with a local.
-          </p>
-        </div>
-      `;
-    };
-
-    renderInlineDefault();
-    renderDrawerEmpty();
-
-    const kirimPesanKe = async (container, text, isDrawer = false) => {
-      if (!container || !text.trim()) return;
-
-      if (isDrawer && !drawerHasMessages) {
-        drawerHasMessages = true;
-        const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
-        container.innerHTML = `
-          <div class="flex items-end gap-2.5">
-            <div class="w-7 h-7 shrink-0">${galiAvatarHTML}</div>
-            <div class="border border-nila/15 rounded-2xl rounded-bl-xs p-3.5 text-xs text-nila/85 max-w-[82%]">
-              ${
-                isId
-                  ? "Halo! Mau dibantu terjemahin atau belajar frasa apa hari ini?"
-                  : "Hi! What phrase would you like to learn or translate today?"
-              }
-            </div>
-          </div>
-        `;
-      }
-
-      container.insertAdjacentHTML("beforeend", buatBubbleUserHTML(text));
-      container.insertAdjacentHTML("beforeend", buatTypingHTML());
-      container.scrollTop = container.scrollHeight;
-
-      const historyRef = isDrawer ? drawerHistory : inlineHistory;
-      const reply = await tanyaGeminiGali(text, historyRef);
-
-      container.querySelector(".gali-typing-row")?.remove();
-      container.insertAdjacentHTML("beforeend", buatBubbleGaliHTML(reply));
-      container.scrollTop = container.scrollHeight;
-    };
-
-    const openDrawer = (initialQuestion = "") => {
-      if (!drawer || !backdrop) return;
-      backdrop.style.display = "block";
-      drawer.style.display = "flex";
-      drawer.setAttribute("aria-hidden", "false");
-      document
-        .querySelectorAll("[data-open-gali]")
-        .forEach((trigger) => trigger.setAttribute("aria-expanded", "true"));
-      if (initialQuestion) {
-        kirimPesanKe(drawerBody, initialQuestion, true);
-      } else {
-        drawerInput?.focus();
-      }
-    };
-
-    const closeDrawer = () => {
-      if (!drawer || !backdrop) return;
-      backdrop.style.display = "none";
-      drawer.style.display = "none";
-      drawer.setAttribute("aria-hidden", "true");
-      document
-        .querySelectorAll("[data-open-gali]")
-        .forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
-    };
-
-    let isSendingInline = false;
-    let isSendingDrawer = false;
-
-    const sendInline = async () => {
-      if (!inlineInput || isSendingInline) return;
-      const val = inlineInput.value.trim();
-      if (!val) {
-        inlineInput.focus();
-        return;
-      }
-      inlineInput.value = "";
-      isSendingInline = true;
-      try {
-        await kirimPesanKe(inlineContainer, val, false);
-      } finally {
-        isSendingInline = false;
-      }
-    };
-
-    const sendDrawer = async () => {
-      if (!drawerInput || isSendingDrawer) return;
-      const val = drawerInput.value.trim();
-      if (!val) {
-        drawerInput.focus();
-        return;
-      }
-      drawerInput.value = "";
-      isSendingDrawer = true;
-      try {
-        await kirimPesanKe(drawerBody, val, true);
-      } finally {
-        isSendingDrawer = false;
-      }
-    };
-
-    inlineForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendInline();
-    });
-
-    drawerForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendDrawer();
-    });
-
-    inlineReset?.addEventListener("click", renderInlineDefault);
-    drawerClose?.addEventListener("click", closeDrawer);
-    backdrop?.addEventListener("click", closeDrawer);
-
-    document.addEventListener("click", (e) => {
-      const openBtn = e.target.closest("[data-open-gali]");
-      if (openBtn) {
-        e.preventDefault();
-        openDrawer(openBtn.dataset.galiQuestion);
-        return;
-      }
-
-      const anyBtn = e.target.closest("button, a");
-      if (
-        anyBtn &&
-        !anyBtn.closest("#gali-drawer") &&
-        !anyBtn.closest("#ai-buddy-section")
-      ) {
-        const label = anyBtn.textContent.trim().toLowerCase();
-        if (
-          label === "ask gali" ||
-          label === "chat with gali" ||
-          label === "tanya gali" ||
-          label === "chat dengan gali"
-        ) {
-          e.preventDefault();
-          openDrawer();
-          return;
-        }
-      }
-
-      const presetBtn = e.target.closest("[data-gali-prompt]");
-      if (presetBtn) {
-        kirimPesanKe(inlineContainer, presetBtn.textContent.trim(), false);
-        return;
-      }
-
-      const drawerPreset = e.target.closest("[data-drawer-preset]");
-      if (drawerPreset) {
-        kirimPesanKe(drawerBody, drawerPreset.dataset.drawerPreset, true);
-        return;
-      }
-
-      const speakBtn = e.target.closest("[data-gali-speak]");
-      if (speakBtn) {
-        playGaliAudio(speakBtn.dataset.galiSpeak, 1, speakBtn);
-        return;
-      }
-
-      const clickedFormBtn = e.target.closest(
-        "#inline-gali-form button, #gali-drawer-form button",
-      );
-      if (clickedFormBtn) {
-        const isMicBtn =
-          clickedFormBtn.hasAttribute("data-gali-mic") ||
-          Boolean(clickedFormBtn.querySelector(".ph-microphone, .ph-mic"));
-
-        if (!isMicBtn) {
-          e.preventDefault();
-          if (clickedFormBtn.closest("#gali-drawer-form")) {
-            sendDrawer();
-          } else {
-            sendInline();
-          }
-          return;
-        }
-      }
-
-      const micBtn =
-        e.target.closest("[data-gali-mic]") ||
-        (clickedFormBtn?.querySelector(".ph-microphone, .ph-mic")
-          ? clickedFormBtn
-          : null);
-
-      if (micBtn) {
-        e.preventDefault();
-        const isDrawer =
-          micBtn.dataset.galiMic === "drawer" ||
-          Boolean(micBtn.closest("#gali-drawer-form"));
-        const targetInput = isDrawer ? drawerInput : inlineInput;
-        const currentUiLang = localStorage.getItem("gaulingo_lang") || "en";
-        const oldPlaceholder =
-          targetInput?.placeholder ||
-          (currentUiLang === "id"
-            ? "Tanya apa aja ke Gali..."
-            : "Ask Gali anything...");
-
-        if (window._galiActiveRecorder) {
-          window._galiActiveRecorder.stop();
-          return;
-        }
-
-        if (window._galiActiveRec) {
-          window._galiActiveRec.stop();
-          return;
-        }
-
-        const startMediaRecorder = async () => {
-          if (!navigator.mediaDevices?.getUserMedia) {
-            if (targetInput) {
-              targetInput.placeholder =
-                "Browser ini tidak mendukung akses mikrofon";
-            }
-            return;
-          }
-
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-              audio: true,
-            });
-            const chunks = [];
-            const recorder = new MediaRecorder(stream);
-            window._galiActiveRecorder = recorder;
-
-            micBtn.style.backgroundColor = "#b54927";
-            micBtn.style.color = "#ffffff";
-            if (targetInput) {
-              targetInput.value = "";
-              targetInput.placeholder =
-                currentUiLang === "id"
-                  ? "Lagi ngerekam... klik mic lagi kalau udah selesai"
-                  : "Recording... click mic again when done";
-            }
-
-            recorder.ondataavailable = (ev) => {
-              if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-            };
-
-            recorder.onstop = async () => {
-              window._galiActiveRecorder = null;
-              stream.getTracks().forEach((t) => t.stop());
-              micBtn.style.backgroundColor = "#f8f1e5";
-              micBtn.style.color = "#243b7a";
-
-              const rawMime = recorder.mimeType || "audio/webm";
-              const audioBlob = new Blob(chunks, { type: rawMime });
-
-              if (audioBlob.size < 500) {
-                if (targetInput) targetInput.placeholder = oldPlaceholder;
-                return;
-              }
-
-              if (targetInput) {
-                targetInput.placeholder =
-                  currentUiLang === "id"
-                    ? "Lagi ngubah suara jadi teks..."
-                    : "Transcribing your voice...";
-              }
-
-              try {
-                const audioBase64 = await new Promise((resolve, reject) => {
-                  const reader = new FileReader();
-                  reader.onloadend = () =>
-                    resolve(String(reader.result).split(",")[1]);
-                  reader.onerror = reject;
-                  reader.readAsDataURL(audioBlob);
-                });
-
-                const res = await fetch("/api/gali", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    mode: "transcribe",
-                    audioBase64,
-                    mimeType: rawMime,
-                  }),
-                });
-
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok)
-                  throw new Error(data.error || `HTTP ${res.status}`);
-
-                if (targetInput) {
-                  targetInput.placeholder = oldPlaceholder;
-                  if (data.transcript) {
-                    targetInput.value = data.transcript;
-                    targetInput.focus();
-                  }
-                }
-              } catch (_) {
-                if (targetInput) {
-                  targetInput.placeholder =
-                    "Suara belum ketangkep, coba ulang atau ketik ya";
-                }
-              }
-            };
-
-            recorder.start();
-          } catch (permErr) {
-            if (targetInput) {
-              targetInput.placeholder =
-                permErr.name === "NotFoundError"
-                  ? "Mikrofon nggak kedeteksi di perangkat ini"
-                  : "Izin mic ditolak — aktifin browser di System Settings Mac";
-            }
-          }
-        };
-
-        startMediaRecorder();
-        return;
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer?.style.display === "flex") {
-        closeDrawer();
-      }
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initChatbotGali);
-  } else {
-    initChatbotGali();
-  }
-})();
-// lang swicher in situation page
+// lang switcher in situation page
 (() => {
   const LANGUAGES = [
     ["Minang", "West Sumatra"],
@@ -2423,8 +1630,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })();
 (() => {
-  // Data: src/phrases/stall.js, loaded on the Stall page only
-  const stallPhrasesData = window.stallPhrasesData || {};
+  // Data: src/phrases/<page>.js, each loaded on its own page only
+  const pagePhrases =
+    window.stallPhrasesData ||
+    window.schoolPhrasesData ||
+    window.minibusPhrasesData ||
+    window.smallTalkPhrasesData ||
+    window.foodPhrasesData ||
+    window.emergencyPhrasesData;
 
   const regionSubtitles = {
     en: {
@@ -2468,7 +1681,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_stat1_title: "situations",
       about_stat1_desc: "Where visitors get stuck",
       about_stat2_title: "phrases",
-      about_stat2_desc: "Checked by native speakers",
+      about_stat2_desc: "For real, everyday moments",
       about_stat3_title: "languages",
       about_stat3_desc: "Indonesian + 10 local languages",
       about_team_label: "THE TEAM",
@@ -2476,7 +1689,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_check_label: "HOW WE CHECKED IT",
       about_check_title: "Vetted for real-life conversations.",
       about_check_1: "Taken from real-life situations, not a dictionary.",
-      about_check_2: "Read aloud and refined by a native speaker.",
+      about_check_2: "Local language versions are still being reviewed.",
       about_check_3: "Cultural tips verified by a teacher.",
       about_built_label: "BUILT WITH",
       about_built_desc: "Deployed straight from GitHub via Vercel.",
@@ -2550,7 +1763,7 @@ document.addEventListener("DOMContentLoaded", () => {
       st_p1_meaning: "“Nice to meet you, I am Sam.”",
       st_p2_meaning: "“Where are you from?”",
       st_p3_meaning: "“Have you been here long?”",
-      st_p4_meaning: "“It is fun here, is it not.”",
+      st_p4_meaning: "“It’s fun here, isn’t it?”",
       st_p5_meaning: "“Can I get your contact?”",
       st_p6_meaning: "“See you again!”",
       st_tag_opening: "Opening",
@@ -2650,7 +1863,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_stat1_title: "situasi",
       about_stat1_desc: "Tempat pengunjung sering bingung",
       about_stat2_title: "frasa",
-      about_stat2_desc: "Dicek langsung oleh penutur asli",
+      about_stat2_desc: "Untuk situasi sehari-hari",
       about_stat3_title: "bahasa",
       about_stat3_desc: "Indonesia + 10 bahasa daerah",
       about_team_label: "TIM KAMI",
@@ -2658,7 +1871,7 @@ document.addEventListener("DOMContentLoaded", () => {
       about_check_label: "CARA KAMI MENGECEKNYA",
       about_check_title: "Teruji untuk obrolan nyata.",
       about_check_1: "Diambil dari situasi sehari-hari, bukan kamus.",
-      about_check_2: "Dibaca lantang dan disempurnakan penutur asli.",
+      about_check_2: "Versi bahasa daerahnya masih terus ditinjau.",
       about_check_3: "Tips budaya diverifikasi oleh guru.",
       about_built_label: "DIBANGUN DENGAN",
       about_built_desc: "Di-deploy langsung dari GitHub lewat Vercel.",
@@ -2830,16 +2043,12 @@ document.addEventListener("DOMContentLoaded", () => {
       : "en";
   }
 
-  function renderStallPhrases() {
-    const listItems = document.querySelectorAll("ol > li");
-    if (!listItems.length) return;
-
+  function renderSituationPhrases() {
+    if (!pagePhrases) return;
     const uiLang = getActiveUiLang();
-    const phrases =
-      stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
 
-    listItems.forEach((li, idx) => {
-      const item = phrases[idx];
+    document.querySelectorAll("main ol > li").forEach((li, idx) => {
+      const item = pagePhrases[activeDialect][idx];
       if (!item) return;
 
       const heading = li.querySelector("h3");
@@ -2853,47 +2062,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (metaPs[2])
         metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
       if (playBtn) {
-        playBtn.onclick = (e) => {
-          e.stopPropagation();
-          if (window.playGaliAudio) {
-            window.playGaliAudio(item.phrase, 1, playBtn);
-          }
-        };
-      }
-
-      function renderStallPhrases() {
-        const listItems = document.querySelectorAll("main ol > li");
-        if (!listItems.length) return;
-
-        const uiLang = getUiLang();
-        const phrases =
-          stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
-
-        listItems.forEach((li, idx) => {
-          const item = phrases[idx];
-          if (!item) return;
-
-          const heading = li.querySelector("h3");
-          const metaPs = li.querySelectorAll("div > div > p");
-          const playBtn = li.querySelector("button"); // <-- tambahkan baris ini
-
-          if (heading) heading.textContent = item.phrase;
-          if (metaPs[0])
-            metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
-          if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-          if (metaPs[2])
-            metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
-
-          // <-- TARUH DI SINI
-          if (playBtn) {
-            playBtn.onclick = (e) => {
-              e.stopPropagation();
-              if (window.playGaliAudio) {
-                window.playGaliAudio(item.phrase, 1, playBtn);
-              }
-            };
-          }
-        });
+        playBtn.dataset.playPhrase = item.phrase;
+        playBtn.dataset.playDialect = activeDialect;
       }
     });
   }
@@ -2945,11 +2115,11 @@ document.addEventListener("DOMContentLoaded", () => {
         uiLang === "id" ? `${total} situasi` : `${total} situation${total === "1" ? "" : "s"}`;
     }
 
-    renderStallPhrases();
+    renderSituationPhrases();
     syncDropdownRegionSubtitles(uiLang);
   }
 
-  // Pantau pergantian tombol Indonesia vs Bahasa Daerah di stall.html
+  // Pantau pergantian tombol Indonesia vs Bahasa Daerah di halaman situasi
   function watchDialectSwitcher() {
     const btnIndo = document.getElementById("btn-indonesia");
     const daerahLabel = document.getElementById("daerah-label");
@@ -2958,7 +2128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnIndo) {
       btnIndo.addEventListener("click", () => {
         activeDialect = "Indonesia";
-        renderStallPhrases();
+        renderSituationPhrases();
       });
     }
 
@@ -2966,9 +2136,9 @@ document.addEventListener("DOMContentLoaded", () => {
       daerahList.addEventListener("click", () => {
         setTimeout(() => {
           const picked = daerahLabel ? daerahLabel.textContent.trim() : "Sunda";
-          if (stallPhrasesData[picked]) {
+          if (pagePhrases?.[picked]) {
             activeDialect = picked;
-            renderStallPhrases();
+            renderSituationPhrases();
           }
         }, 0);
       });
@@ -3001,41 +2171,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     watchDialectSwitcher();
     applyAllTranslations();
-  }
-  function renderStallPhrases() {
-    if (!window.location.pathname.includes("/stall")) return;
-
-    const listItems = document.querySelectorAll("main ol > li");
-    if (!listItems.length) return;
-
-    const uiLang = getActiveUiLang();
-    const phrases =
-      stallPhrasesData[activeDialect] || stallPhrasesData.Indonesia;
-
-    listItems.forEach((li, idx) => {
-      const item = phrases[idx];
-      if (!item) return;
-
-      const heading = li.querySelector("h3");
-      const metaPs = li.querySelectorAll("div > div > p");
-      const playBtn = li.querySelector("button");
-
-      if (heading) heading.textContent = item.phrase;
-      if (metaPs[0])
-        metaPs[0].textContent = uiLang === "id" ? item.id : item.en;
-      if (metaPs[1]) metaPs[1].textContent = item.phonetic;
-      if (metaPs[2])
-        metaPs[2].textContent = uiLang === "id" ? item.tagId : item.tagEn;
-
-      if (playBtn) {
-        playBtn.onclick = (e) => {
-          e.stopPropagation();
-          if (window.playGaliAudio) {
-            window.playGaliAudio(item.phrase, 1, playBtn);
-          }
-        };
-      }
-    });
   }
 })();
 // --- Button Manual Kiri + Animasi Masuk Smooth untuk Panel Kanan ---
@@ -3211,12 +2346,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/[\u0300-\u036f'’]/g, "")
       .split(/[^a-z0-9]+/)
       .filter(Boolean);
-  const escapeHtml = (text) =>
-    text.replace(
-      /[&<>"']/g,
-      (c) =>
-        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-    );
+  const escapeHtml = window.esc; // src/gali-chat.js
 
   // 2 = every typed word is there, 1 = as the start of a word, 0 = no match
   const matchLevel = (query, list) => {
@@ -3405,9 +2535,9 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>`;
   };
 
-  const phraseRow = (phrase, sub, chip) => `
+  const phraseRow = (phrase, sub, chip, dialect = "Indonesia") => `
       <div class="${ROW} cursor-pointer" data-search-row>
-        <button type="button" data-search-speak="${escapeHtml(phrase)}" aria-label="${isId() ? "Putar audio" : "Play audio"}: ${escapeHtml(phrase)}" class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition-transform hover:scale-105"><i class="ph-fill ph-play text-sm"></i></button>
+        <button type="button" data-search-speak="${escapeHtml(phrase)}" data-search-dialect="${dialect}" aria-label="${isId() ? "Putar audio" : "Play audio"}: ${escapeHtml(phrase)}" class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition-transform hover:scale-105"><i class="ph-fill ph-play text-sm"></i></button>
         ${rowText(phrase, sub)}
         ${chip}
       </div>`;
@@ -3428,6 +2558,7 @@ document.addEventListener("DOMContentLoaded", () => {
       p.phrase,
       mark(`“${id ? p.id : p.en}”${region}`),
       tagChip(p.lang, "bg-biru-pucat text-nila"),
+      p.lang,
     );
   };
   const cityRow = ({ name, lang }) => {
@@ -3688,8 +2819,13 @@ document.addEventListener("DOMContentLoaded", () => {
       closePanel();
     } else {
       const speak = e.target.closest("[data-search-row]")?.querySelector("[data-search-speak]");
-      if (speak && !speak.disabled)
-        window.playGaliAudio?.(speak.dataset.searchSpeak, 1, speak);
+      if (speak && !speak.hasAttribute("aria-busy"))
+        window.playGaliAudio(
+          speak.dataset.searchSpeak,
+          1,
+          speak,
+          speak.dataset.searchDialect,
+        );
     }
   });
   document.addEventListener("click", (e) => {
@@ -3915,295 +3051,3 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.backgroundColor = low ? "#fbe3b5" : "#ffffff"; // matahari : putih
   });
 }
-const chatForm = document.getElementById("gali-chat-form");
-const chatInput = document.getElementById("gali-chat-input");
-const chatBody = document.getElementById("gali-chat-body");
-const resetBtn = document.getElementById("gali-reset-btn");
-
-const dummyAnswers = [
-  {
-    match: ["spicy", "pedas"],
-    intro: "If you want it less spicy, say:",
-    phrase: "Jangan terlalu pedas, ya.",
-    meaning: '"Not too spicy, please."',
-    tip: 'The word <span class="font-bold text-nila">ya</span> at the end softens your tone.',
-  },
-  {
-    match: ["qris", "pay", "bayar"],
-    intro: "Easy way to ask about cashless payment:",
-    phrase: "Boleh pakai QRIS?",
-    meaning: '"Can I pay with QRIS?"',
-    tip: 'Most cafes and stalls in Indonesia accept <span class="font-bold text-nila">QRIS</span>.',
-  },
-  {
-    match: ["gas", "slang"],
-    intro: "In casual Indonesian, people use it to say let's go:",
-    phrase: "Gas!",
-    meaning: "\"Let's go! / I'm in!\"",
-    tip: 'It literally means stepping on the <span class="font-bold text-nila">gas pedal</span>.',
-  },
-  {
-    match: ["thank", "makasih", "terima kasih"],
-    intro: "Warm and natural way to say thanks:",
-    phrase: "Makasih banyak, ya!",
-    meaning: '"Thanks a lot!"',
-    tip: 'For formal situations, use <span class="font-bold text-nila">Terima kasih</span>.',
-  },
-  {
-    match: ["bargain", "rude", "tawar", "nawar", "kurang"],
-    intro: "Start soft, with a smile:",
-    phrase: "Boleh kurang sedikit?",
-    meaning: '"Could it be a little less?"',
-    tip: 'Tip: <span class="font-bold text-nila">sedikit</span> (a little) turns it into a request, not a demand.',
-  },
-];
-
-// Replies when the interface is in Indonesian, same order as dummyAnswers
-const dummyAnswersId = [
-  {
-    intro: "Kalau mau yang nggak terlalu pedas, bilang:",
-    tip: 'Kata <span class="font-bold text-nila">ya</span> di akhir bikin nadanya lebih halus.',
-  },
-  {
-    intro: "Cara gampang tanya pembayaran nontunai:",
-    tip: 'Kebanyakan kafe dan warung sudah menerima <span class="font-bold text-nila">QRIS</span>.',
-  },
-  {
-    intro: "Dalam obrolan santai, artinya ayo berangkat atau setuju:",
-    tip: 'Asalnya dari menginjak <span class="font-bold text-nila">pedal gas</span>.',
-  },
-  {
-    intro: "Cara yang hangat dan natural buat bilang terima kasih:",
-    tip: 'Di situasi formal, pakai <span class="font-bold text-nila">Terima kasih</span>.',
-  },
-  {
-    intro: "Mulai dengan santai sambil senyum:",
-    tip: 'Kata <span class="font-bold text-nila">sedikit</span> bikin kalimatnya terdengar kayak permintaan, bukan maksa.',
-  },
-];
-const fallbackReplyId = {
-  intro: "Ini kalimat pembuka sopan yang bisa kamu pakai:",
-  tip: 'Kata <span class="font-bold text-nila">Permisi</span> langsung bikin kamu terdengar sopan.',
-};
-const chatIsId = () => localStorage.getItem("gaulingo_lang") === "id";
-
-const fallbackReply = {
-  intro: "Here is a polite starter phrase you can use:",
-  phrase: "Permisi, mau tanya...",
-  meaning: '"Excuse me, I\'d like to ask..."',
-  tip: 'Adding <span class="font-bold text-nila">Permisi</span> instantly makes you sound polite.',
-};
-
-function getReply(text) {
-  const lower = text.toLowerCase();
-  const index = dummyAnswers.findIndex((item) =>
-    item.match.some((kw) => lower.includes(kw)),
-  );
-  const reply = dummyAnswers[index] || fallbackReply;
-  return chatIsId()
-    ? { ...reply, ...(dummyAnswersId[index] || fallbackReplyId) }
-    : reply;
-}
-function scrollToBottom() {
-  chatBody.scrollTop = chatBody.scrollHeight;
-}
-function sendMessage(text) {
-  const cleanText = text.trim();
-  if (!cleanText) return;
-  const userMsg = document.createElement("div");
-  userMsg.className = "flex justify-end";
-  userMsg.innerHTML = `
-          <div class="bg-nila text-white px-5 py-3 rounded-[18px] rounded-br-sm text-[17px] leading-6.5 font-medium max-w-110 break-words">
-            ${cleanText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
-          </div>
-        `;
-  chatBody.appendChild(userMsg);
-  chatInput.value = "";
-  scrollToBottom();
-  const typingEl = document.createElement("div");
-  typingEl.className = "flex items-center gap-3 max-w-xl opacity-70";
-  typingEl.innerHTML = `
-          <img
-            src="/src/assets/Illustration.png"
-            alt="Gali"
-            class="w-8 h-8 rounded-full object-cover shrink-0 bg-pasir"
-          />
-          <p class="text-sm font-medium text-nila italic">${chatIsId() ? "Gali lagi ngetik..." : "Gali is typing..."}</p>
-        `;
-  chatBody.appendChild(typingEl);
-  scrollToBottom();
-  setTimeout(() => {
-    typingEl.remove();
-    const reply = getReply(cleanText);
-    const botMsg = document.createElement("div");
-    botMsg.className = "flex max-w-160 items-start gap-3.5";
-    botMsg.innerHTML = `
-            <img
-              src="/src/assets/Illustration.png"
-              alt="Gali"
-              class="size-8 shrink-0 rounded-full bg-pasir object-cover"
-            />
-            <div class="flex w-full min-w-0 flex-col gap-3">
-              <p class="pt-1 text-[17px] leading-6.5 font-medium text-nila">${reply.intro}</p>
-              <div class="flex items-center justify-between gap-4 rounded-[14px] bg-krem px-5 py-4">
-                <div class="flex flex-col gap-0.5">
-                  <h4 class="text-2xl leading-7.5 font-bold tracking-[-0.01em] text-nila max-md:text-xl">
-                    ${reply.phrase}
-                  </h4>
-                  <p class="text-sm leading-5 font-medium text-nila-redup">
-                    ${reply.meaning}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  data-speak="${reply.phrase}"
-                  aria-label="Play audio"
-                  class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-nila text-white transition-colors hover:bg-biru-aksen"
-                >
-                  <i class="ph-fill ph-play text-sm"></i>
-                </button>
-              </div>
-              <p class="text-sm leading-5 font-medium text-nila-redup">
-                ${reply.tip}
-              </p>
-            </div>
-          `;
-    chatBody.appendChild(botMsg);
-    scrollToBottom();
-  }, 650);
-}
-
-chatForm?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  sendMessage(chatInput.value);
-});
-// Voice input: hold the microphone while speaking, let go when done.
-const chatMicBtn = chatForm?.querySelector('[aria-label="Voice input"]');
-if (chatMicBtn) {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-  const say = (en, id) => {
-    chatInput.placeholder = chatIsId() ? id : en;
-  };
-  const defaultPlaceholder = chatInput.placeholder;
-
-  if (!SpeechRecognition) {
-    chatMicBtn.addEventListener("click", () =>
-      say(
-        "Voice input needs Chrome or Edge",
-        "Input suara butuh Chrome atau Edge",
-      ),
-    );
-  } else {
-    const recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    let listening = false;
-    let failed = false;
-
-    const showListening = (on) => {
-      chatMicBtn.classList.toggle("bg-nila", on);
-      chatMicBtn.classList.toggle("text-white", on);
-      chatMicBtn.classList.toggle("bg-krem", !on);
-      chatMicBtn.classList.toggle("text-nila", !on);
-      chatMicBtn.classList.toggle("hover:bg-krem-tua", !on);
-    };
-    const start = () => {
-      if (listening) return;
-      recognition.lang = chatIsId() ? "id-ID" : "en-US";
-      try {
-        recognition.start();
-      } catch {
-        return; // the previous recording is still closing
-      }
-      listening = true;
-      failed = false;
-      chatInput.value = "";
-      showListening(true);
-      say("Listening... hold to speak", "Mendengarkan... tahan sambil bicara");
-    };
-    const stop = () => listening && recognition.stop();
-
-    chatMicBtn.style.touchAction = "none";
-    chatMicBtn.addEventListener("pointerdown", (e) => {
-      if (e.button === 0) start();
-    });
-    ["pointerup", "pointerleave", "pointercancel"].forEach((type) =>
-      chatMicBtn.addEventListener(type, stop),
-    );
-    chatMicBtn.addEventListener("contextmenu", (e) => e.preventDefault());
-    // Keyboard has no hold: press once to start, again to stop
-    chatMicBtn.addEventListener("click", (e) => {
-      if (e.detail === 0) listening ? stop() : start();
-    });
-
-    recognition.onresult = (e) => {
-      chatInput.value = [...e.results]
-        .map((result) => result[0].transcript.trim())
-        .join(" ");
-    };
-    recognition.onerror = (e) => {
-      failed = true;
-      if (e.error === "not-allowed") {
-        say(
-          "Allow the microphone in your browser",
-          "Izinkan mikrofon di browser kamu",
-        );
-      } else if (e.error === "no-speech") {
-        say("No speech detected, try again", "Suara tidak terdeteksi, coba lagi");
-      } else {
-        say(
-          "Voice input failed, try again",
-          "Input suara gagal, coba lagi",
-        );
-      }
-    };
-    recognition.onend = () => {
-      listening = false;
-      showListening(false);
-      if (!failed) chatInput.placeholder = defaultPlaceholder;
-      chatInput.focus();
-    };
-  }
-}
-
-resetBtn?.addEventListener("click", () => {
-  const text = translations[chatIsId() ? "id" : "en"];
-  chatBody.innerHTML = `
-          <div class="flex items-center justify-center gap-2 text-[13px] leading-4.5 font-bold tracking-[0.08em] uppercase">
-            <i class="ph-bold ph-storefront text-base"></i>
-            <span>${text.chat_today}</span>
-          </div>
-          <div class="flex max-w-160 items-start gap-3.5">
-            <img
-              src="/src/assets/Illustration.png"
-              alt="Gali"
-              class="size-8 shrink-0 rounded-full bg-pasir object-cover"
-            />
-            <p class="pt-1 text-[17px] leading-6.5 font-medium text-nila">
-              ${text.chat_welcome}
-            </p>
-          </div>
-        `;
-});
-document.querySelectorAll("[data-prompt]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const promptText =
-      (chatIsId() && btn.dataset.promptId) || btn.dataset.prompt;
-    document
-      .getElementById("chat-section")
-      .scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => sendMessage(promptText), 300);
-  });
-});
-
-// Audio pengucapan (Web Speech API)
-chatBody?.addEventListener("click", (e) => {
-  const speakBtn = e.target.closest("[data-speak]");
-  if (!speakBtn || !("speechSynthesis" in window)) return;
-  const phrase = speakBtn.getAttribute("data-speak");
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(phrase);
-  utter.lang = "id-ID";
-  window.speechSynthesis.speak(utter);
-});

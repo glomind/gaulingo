@@ -339,11 +339,12 @@ main > :last-child > .full-bleed-section:last-child {
   }
 
   /* ---------- Audio: loading / playing feedback ---------- */
-  button:is([onclick*="playGaliAudio"], [data-gali-speak]),
+  button[data-play-phrase],
+  button[data-search-speak],
   #how-audio-play {
     position: relative;
   }
-  button:is([onclick*="playGaliAudio"], [data-gali-speak], .m-audio):disabled::after,
+  button:is([aria-busy], [data-playing])::after,
   #how-audio-play:has(.ph-pause)::after {
     content: "";
     position: absolute;
