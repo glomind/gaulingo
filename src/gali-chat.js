@@ -365,7 +365,10 @@
   function ensureGaliChatUI() {
     const isId = (localStorage.getItem("gaulingo_lang") || "en") === "id";
 
-    if (!document.getElementById("gali-floating-trigger")) {
+    // Not on /chatGali: the chat is already open there, and on a phone the
+    // button covered its send button
+    const hasPageChat = document.getElementById("gali-chat-form");
+    if (!hasPageChat && !document.getElementById("gali-floating-trigger")) {
       document.body.insertAdjacentHTML(
         "beforeend",
         `
