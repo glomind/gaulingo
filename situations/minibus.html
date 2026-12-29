@@ -251,7 +251,7 @@
                 Phrases for minibus
               </h2>
 
-              <div class="relative" id="lang-switcher">
+              <div class="relative max-sm:static" id="lang-switcher">
                 <div
                   class="flex w-fit items-center gap-0.5 rounded-full border border-nila/22 p-0.75 max-lg:p-1"
                 >
@@ -279,7 +279,7 @@
                 </div>
                 <div
                   id="daerah-menu"
-                  class="absolute right-0 mt-2.5 w-100 max-sm:w-72 z-50 grid grid-rows-[0fr] opacity-0 invisible pointer-events-none duration-300 ease-out overflow-hidden rounded-2xl bg-white border border-nila/20 p-3"
+                  class="absolute right-0 max-sm:left-0 mt-2.5 w-100 max-sm:w-auto z-50 grid grid-rows-[0fr] opacity-0 invisible pointer-events-none duration-300 ease-out overflow-hidden rounded-2xl bg-white border border-nila/20 p-3"
                 >
                   <p
                     class="px-3 pt-1 pb-2.5 text-xs font-bold tracking-wider uppercase text-nila"
@@ -289,7 +289,8 @@
                   </p>
                   <div
                     id="daerah-list"
-                    class="flex flex-col gap-0.5 max-h-120 overflow-y-auto"
+                    data-lenis-prevent
+                    class="flex flex-col gap-0.5 max-h-[min(30rem,60svh)] overflow-y-auto overscroll-contain *:shrink-0"
                   ></div>
                 </div>
               </div>

@@ -797,6 +797,29 @@ if (lenis) {
   wake();
 }
 
+// The chat box sits inside the page. Each wheel gesture moves one of the two,
+// decided when it starts: the chat if the pointer is on it and it still has
+// messages that way, else the page. Touch does the same in the browser itself.
+const chatBody = document.getElementById("gali-chat-body");
+if (lenis && chatBody) {
+  let lastWheel = 0;
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      const newGesture = e.timeStamp - lastWheel > 200;
+      lastWheel = e.timeStamp;
+      if (!newGesture) return;
+      const { scrollTop, scrollHeight, clientHeight } = chatBody;
+      const left = e.deltaY < 0 ? scrollTop : scrollHeight - clientHeight - scrollTop;
+      chatBody.toggleAttribute(
+        "data-lenis-prevent",
+        chatBody.contains(e.target) && left > 1,
+      );
+    },
+    { capture: true, passive: true },
+  );
+}
+
 // One scroll handler for the page: at most once per frame, reading the scroll
 // position before anything is written.
 const onScrollFrame = (() => {
@@ -1626,6 +1649,9 @@ document.addEventListener("DOMContentLoaded", () => {
     chevron.classList.toggle("rotate-180", isOpen);
     btnDaerah.setAttribute("aria-expanded", String(isOpen));
     syncUI();
+    // Opened near the bottom of the screen: scroll until the whole list shows.
+    const hidden = daerahMenu.getBoundingClientRect().bottom + 16 - innerHeight;
+    if (isOpen && hidden > 0) scrollToY(window.scrollY + hidden);
   };
 
   window.selectIndonesia = () => {
@@ -1634,6 +1660,9 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleDropdown(false);
   };
   window.selectDaerah = (lang) => {
+    // Picked with the keyboard: the list closes, so focus goes back to its button.
+    if (list.contains(document.activeElement))
+      btnDaerah.focus({ preventScroll: true });
     isDaerah = true;
     currentLang = lang;
     localStorage.setItem("gaulingo_local_lang", lang);

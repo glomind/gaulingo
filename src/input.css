@@ -47,7 +47,7 @@
   --animate-dune-a: dune-a 7s ease-in-out infinite;
   --animate-dune-b: dune-b 9s ease-in-out infinite;
   --animate-muncul-turun: munculTurun 0.4s ease-out forwards;
-  --animate-text-jalan: text-jalan 50s linear infinite;
+  --animate-text-jalan: text-jalan 49s linear infinite;
   --animate-sitDropIn: sitDropIn 0.22s var(--ease-smooth) both;
   --animate-fill-step: fillStep 5s linear forwards;
   --animate-slide-in-left: slideInFromLeft 0.45s var(--ease-smooth) forwards;
@@ -157,6 +157,12 @@ main {
 }
 
 @layer components {
+  /* Moving strips: the end padding equals one space, so the loop has no gap */
+  .marquee-text {
+    padding-right: 0.196em;
+    word-spacing: -0.06em;
+  }
+
   .roll-char {
     @apply relative inline-block h-[1em] overflow-hidden leading-none;
   }
