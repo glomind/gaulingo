@@ -88,7 +88,7 @@
     --animate-wave: wave 2s ease-in-out infinite;
     --animate-dune-a: dune-a 7s ease-in-out infinite;
     --animate-dune-b: dune-b 9s ease-in-out infinite;
-    --animate-text-jalan: text-jalan 50s linear infinite;
+    --animate-text-jalan: text-jalan 49s linear infinite;
   }
 }
 @layer base {
@@ -240,9 +240,6 @@
   }
 }
 @layer utilities {
-  .\@container-size {
-    container-type: size;
-  }
   .pointer-events-auto {
     pointer-events: auto;
   }
@@ -693,14 +690,14 @@
   .h-px {
     height: 1px;
   }
-  .max-h-120 {
-    max-height: calc(var(--spacing) * 120);
-  }
   .max-h-\[86vh\] {
     max-height: 86vh;
   }
   .max-h-\[min\(27rem\,55vh\)\] {
     max-height: min(27rem, 55vh);
+  }
+  .max-h-\[min\(30rem\,60svh\)\] {
+    max-height: min(30rem, 60svh);
   }
   .max-h-\[min\(60svh\,480px\)\] {
     max-height: min(60svh, 480px);
@@ -1851,9 +1848,6 @@
   }
   .pr-4 {
     padding-right: calc(var(--spacing) * 4);
-  }
-  .pr-6 {
-    padding-right: calc(var(--spacing) * 6);
   }
   .pr-18 {
     padding-right: calc(var(--spacing) * 18);
@@ -3350,11 +3344,17 @@
     .max-md\:h-160 {
       height: calc(var(--spacing) * 160);
     }
-    .max-md\:h-\[calc\(100vh-24px\)\] {
-      height: calc(100vh - 24px);
+    .max-md\:h-\[calc\(62\.6vw\+40px\)\] {
+      height: calc(62.6vw + 40px);
+    }
+    .max-md\:h-auto {
+      height: auto;
     }
     .max-md\:h-full {
       height: 100%;
+    }
+    .max-md\:max-h-\[calc\(100vh-24px\)\] {
+      max-height: calc(100vh - 24px);
     }
     .max-md\:max-h-full {
       max-height: 100%;
@@ -3397,6 +3397,9 @@
     }
     .max-md\:flex-1 {
       flex: 1;
+    }
+    .max-md\:flex-initial {
+      flex: 0 auto;
     }
     .max-md\:shrink-0 {
       flex-shrink: 0;
@@ -3793,6 +3796,12 @@
     }
   }
   @media (width < 40rem) {
+    .max-sm\:static {
+      position: static;
+    }
+    .max-sm\:left-0 {
+      left: 0px;
+    }
     .max-sm\:size-10 {
       width: calc(var(--spacing) * 10);
       height: calc(var(--spacing) * 10);
@@ -3809,8 +3818,8 @@
     .max-sm\:w-52 {
       width: calc(var(--spacing) * 52);
     }
-    .max-sm\:w-72 {
-      width: calc(var(--spacing) * 72);
+    .max-sm\:w-auto {
+      width: auto;
     }
     .max-sm\:basis-56 {
       flex-basis: calc(var(--spacing) * 56);
@@ -3985,6 +3994,10 @@ main {
   overflow-x: clip;
 }
 @layer components {
+  .marquee-text {
+    padding-right: 0.196em;
+    word-spacing: -0.06em;
+  }
   .roll-char {
     position: relative;
     display: inline-block;
