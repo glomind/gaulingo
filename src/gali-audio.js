@@ -235,6 +235,7 @@
 
   window.playGaliAudio = playGaliAudio;
   window.stopGaliAudio = stopGaliAudio;
+  window.showGaliToast = showToast;
 
   document.addEventListener("click", (e) => {
     const button = e.target.closest("[data-play-phrase]");

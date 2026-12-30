@@ -392,6 +392,9 @@
       max-width: 96rem;
     }
   }
+  .-m-2\.5 {
+    margin: calc(var(--spacing) * -2.5);
+  }
   .mx-10 {
     margin-inline: calc(var(--spacing) * 10);
   }
@@ -1632,6 +1635,9 @@
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
   }
   .p-3 {
     padding: calc(var(--spacing) * 3);
@@ -2920,6 +2926,9 @@
     }
     .max-lg\:mx-8 {
       margin-inline: calc(var(--spacing) * 8);
+    }
+    .max-lg\:mt-2\.5 {
+      margin-top: calc(var(--spacing) * 2.5);
     }
     .max-lg\:mt-3 {
       margin-top: calc(var(--spacing) * 3);

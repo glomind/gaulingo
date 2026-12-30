@@ -162,6 +162,7 @@ const translations = {
     footer_terms: "Terms and Conditions",
     footer_privacy: "Privacy Policy",
     footer_socials: "Socials",
+    footer_pitch: "Watch Our Pitching Video",
     footer_contacts: "Contacts",
     footer_based: "Based in",
     footer_languages: "Languages",
@@ -496,6 +497,7 @@ const translations = {
     footer_terms: "Syarat dan Ketentuan",
     footer_privacy: "Kebijakan Privasi",
     footer_socials: "Media Sosial",
+    footer_pitch: "Tonton Video Pitching Kami",
     footer_contacts: "Kontak",
     footer_based: "Berbasis di",
     footer_languages: "Bahasa",
@@ -688,6 +690,9 @@ const ARIA_ID = {
   "Clear chat": "Hapus obrolan",
   "Close menu": "Tutup menu",
   "Footer navigation": "Navigasi footer",
+  "GloMind on Instagram": "GloMind di Instagram",
+  "GloMind on TikTok": "GloMind di TikTok",
+  "GloMind on YouTube": "GloMind di YouTube",
   "Gali waving hello in front of the sunset": "Gali melambaikan tangan di depan matahari terbenam",
   Language: "Bahasa",
   "Local language": "Bahasa daerah",
@@ -1349,6 +1354,20 @@ if (window.gaulingoMotion) {
     scrollTopBtn.addEventListener("click", () => scrollToY(0));
   }
 }
+
+// Email links open the mail app. Without one nothing happens, so the address is
+// copied as well. If copying is not allowed, the message shows the address.
+document.addEventListener("click", async (e) => {
+  const link = e.target.closest('a[href^="mailto:"]');
+  if (!link) return;
+  const email = link.href.slice("mailto:".length);
+  try {
+    await navigator.clipboard.writeText(email);
+    window.showGaliToast?.("Email copied", "Email disalin");
+  } catch {
+    window.showGaliToast?.(email, email);
+  }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
   const filterButtons = document.querySelectorAll(".filter-btn");
