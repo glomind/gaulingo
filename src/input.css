@@ -716,7 +716,7 @@ main {
   padding-block: 6px;
 }
 
-/* Links whose page does not exist yet (Terms, Privacy, social accounts) */
+/* Links whose page does not exist yet (Terms, Privacy) */
 [data-soon] {
   cursor: default;
 }
